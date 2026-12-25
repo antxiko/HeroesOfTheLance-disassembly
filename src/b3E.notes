@@ -1,0 +1,1814 @@
+B 0x8000 ===== BANCO 0x3E: el menu y sus once opciones, los conjuros, los puntos, guardar y recuperar, y el bucle principal =====
+L 0x8000 me_lineas
+L 0x8003 me_titulos
+L 0x8006 me_lista
+L 0x8009 me_once
+L 0x800E me_bucle  El menu principal: letra, arriba o abajo, espacio o ESC
+C 0x8013 la fila 7: ESC
+C 0x802D la opcion elegida, por la tabla de b01:7F1D
+D 0x803D 0x803F salto_muerto_1  Un `jr` al que no llega nadie
+L 0x803F me_mueve
+L 0x8047 me_letra  Si se aprieta la letra de una opcion, va a ella
+D 0x807D 0x8089 letras_menu  H, M, C, U, T, G, D, S, R, P y E, y un cero
+F 0x807D 12
+L 0x8089 me_cifra  En las listas, si se aprieta una cifra, va a esa linea
+L 0x80BE me_cierra  ESC o «Exit menu»: quita el letrero y lanza el conjuro elegido
+C 0x80DA la rutina del conjuro del baculo
+C 0x80E6 y la del de Raistlin, si le quedan cargas
+L 0x80F2 me_avisa
+L 0x80FB me_lanza
+L 0x80FF me_sube_y_baja  Arriba y abajo en el menu principal
+L 0x8108 ls_sube_y_baja  Cifras, arriba y abajo en una lista
+L 0x8114 sube_y_baja  Cambia de linea, dando la vuelta, y la pinta con la rutina HL
+L 0x8129 sb_pon
+L 0x8132 sb_vuelve
+L 0x8147 en_verde  Escribe el texto en el color 7
+L 0x8154 me_marca  La linea de antes en negro y la elegida en color
+L 0x8174 me_escribe
+L 0x8180 ls_marca  Lo mismo en una lista
+L 0x81A0 ls_escribe
+L 0x81B7 op_heroes  Opcion H: cambia de puesto a dos heroes y enseña sus numeros
+C 0x81D8 los cursores mueven el recuadro
+C 0x827E el espacio: el primero...
+C 0x8291 y el segundo: se cambian
+C 0x82AF los muertos no se mueven
+C 0x82C0 los dibujos del que quede delante
+L 0x82E2 sitio_recuadro  De fila y columna a puntos
+L 0x82FC ficha_heroe  Las seis caracteristicas y los puntos de golpe, en barras, y lo que lleva puesto
+C 0x832E esta muerto?
+C 0x834C cada barra, en su linea
+L 0x83BE barra_ficha  La barra de una caracteristica: valor entre maximo
+L 0x83E9 pinta_barra  Un rectangulo de E x 4 puntos
+L 0x8427 cargas_barra  Las cargas que quedan
+D 0x8448 0x8449 texto_cargas  «charges»
+L 0x8449 op_mago  Opcion M: los conjuros de Raistlin
+C 0x844F tiene que estar vivo y entre los cuatro primeros
+C 0x84FE la linea elegida
+C 0x8509 `Final strike`: solo si va delante
+C 0x8526 y pide confirmacion
+C 0x8556 seis bytes por conjuro
+C 0x8571 deja el pergamino o la varita
+C 0x8582 de los que se hacen al momento?
+C 0x85B1 Raistlin delante: lo lanzara con el disparo; si no, sale al cerrar
+L 0x85C1 varita_o_pergamino  Raistlin gasta un uso de lo que tiene
+L 0x8602 cj_charm  Charm: una carga
+L 0x8613 cj_sleep  Sleep: una carga
+L 0x8624 cj_misil  Magic missile: una carga
+L 0x8635 cj_web  Web: dos cargas
+L 0x8646 cj_magia  Detect magic: una carga; destellos en los objetos magicos de la sala
+L 0x86D9 cj_invisible  Detect invisible: dos cargas; enseña lo escondido
+C 0x870C ya se puede coger
+L 0x8780 cj_final  Final strike: mueren todos los heroes y se acaba la partida
+C 0x8780 los ocho, a cero
+C 0x8793 y perdidos
+C 0x87A4 cien pasos de nubes
+C 0x87DC y la cuenta del final
+L 0x87E2 cj_manos  Burning hands: una carga
+L 0x87F3 gasta_magia  Quita A cargas al baculo de Magius
+L 0x8800 lanza_conjuro  Suelta el proyectil del conjuro, si queda uno de sus dos libres
+L 0x8833 op_baculo  Opcion C: los conjuros del baculo azul
+C 0x8839 el que lo lleva tiene que ir entre los cuatro primeros
+C 0x887D los conjuros quitados no salen
+C 0x8931 la rutina del elegido
+C 0x893A si es de los que se hacen al momento
+C 0x8968 Goldmoon delante: lo lanzara con el disparo; si no, sale al cerrar
+L 0x8976 cb_leves  Cure light wounds: una carga, de 2 a 8 puntos
+C 0x899C de 20 a 80 decimas
+C 0x89D1 sin pasar de lo que puede tener
+L 0x89DA cb_leves_cobra  Una carga, cure o no
+L 0x89E2 cb_trampas  Find traps: dos cargas; un destello donde haya una trampa sin saltar
+L 0x8A7C cb_retiene  Hold person: dos cargas
+L 0x8A8D cb_martillo  Spiritual hammer: dos cargas
+L 0x8A9E cb_oracion  Prayer: tres cargas, y nada mas
+L 0x8AA6 cb_graves  Cure critical wounds: cinco cargas, de 6 a 31 puntos
+C 0x8ACF de 60 a 313 decimas
+L 0x8AFF cb_graves_cobra
+L 0x8B07 cb_resucita  Raise dead: cinco cargas; vuelve con la decima parte de su vida y un punto
+C 0x8B1E solo si el cuerpo sigue aqui: 0x80
+C 0x8B48 la decima parte de lo que puede tener, y un punto
+L 0x8B84 cb_desvia  Deflect dragon breath: diez cargas, 140 pasos
+L 0x8BA0 lanza_del_baculo  Suelta el proyectil del conjuro
+L 0x8BD3 gasta_cargas  Quita A cargas al baculo azul
+L 0x8BDF op_usar  Opcion U: usa o se pone un objeto
+C 0x8BF8 los que lleva el que va delante
+C 0x8CD3 y la ficha del elegido
+C 0x8D11 su clase
+C 0x8D30 este heroe puede usarlo?
+C 0x8D3F «... cannot use this item»
+C 0x8D64 menos de 7: se lo pone; lo de antes, fuera
+C 0x8D95 0x0B: el anillo; no hace nada
+C 0x8DC2 0x0D: la pocion verde, dos tragos de 4 a 9 puntos
+C 0x8DDF 0x09: la azul, de 10 a 19 puntos
+C 0x8DF4 0x07: la marron, solo un mensaje
+C 0x8E09 0x08: la roja para a los monstruos despiertos
+C 0x8E4A 0x0A: la amarilla, solo un mensaje
+C 0x8E5F 0x14: el baculo azul, y solo en la guarida
+C 0x8E70 Sturm
+C 0x8E83 Caramon
+C 0x8EA1 Riverwind
+C 0x8EBB 0x04: un pergamino de misiles
+C 0x8ECB 0x05: un pergamino de manos ardientes
+C 0x8EDB 0x06: la varita
+L 0x8DB4 us_avisa
+L 0x8DD4 us_cura
+L 0x8EE8 baculo_de_goldmoon  Nadie mas tiene el baculo para lanzarlo: todo como al principio
+L 0x8F1A cura_azar  Cura al que va delante una tirada de C puntos y B decimas
+L 0x8F5D op_coger  Opcion T: lo que hay a menos de cuatro casillas
+C 0x8FAB ni invisible ni mas lejos
+C 0x9033 nueve como mucho
+C 0x9094 el 0x64 es el baculo azul: solo Goldmoon, Sturm, Caramon y Riverwind
+C 0x9097 cogido
+C 0x90C7 el baculo de Magius quema: un punto menos
+L 0x9102 co_baculo
+L 0x9114 co_quema
+L 0x9119 co_demasiado
+L 0x9121 cuantos_lleva  Cuantas cosas lleva el heroe E
+L 0x9160 op_dar  Opcion G: da algo a otro
+C 0x927E lo que nadie suelta: el baculo de Goldmoon, su arma, el baculo de Magius, la espada de Sturm y las dos armas de Tasslehoff
+C 0x92F3 a quien
+C 0x9303 Raistlin no puede... ni nadie coger el baculo de Magius
+C 0x9311 el baculo azul solo quiere a cuatro
+C 0x932B los muertos no aceptan nada
+L 0x9360 da_no
+L 0x9377 a_quien  Elige un retrato: A = que heroe es
+L 0x938A elige_retrato  Mueve el recuadro hasta que se aprieta el espacio
+L 0x943B op_soltar  Opcion D: deja algo en el suelo
+C 0x95C9 en esta sala, a sus pies
+L 0x95F8 so_no
+L 0x9606 op_puntos  Opcion P: los monstruos de paso que ha matado cada clase, y la experiencia
+C 0x965E muertos por lo que da cada uno
+L 0x968B nombre_objeto  HL = donde esta el numero de texto del objeto que se mira
+L 0x969E op_guardar  Opcion S: guarda la partida en la RAM de pila
+L 0x96D2 op_recuperar  Opcion R: la recupera
+C 0x9700 la pagina que se ve no se toca
+C 0x971F y pinta la sala
+L 0x9738 en_guarida  Z si es la guarida del dragon: alli no se guarda
+D 0x974C 0x974E textos_guardar  «Press SPACE to save» y «Press SPACE to restore»
+L 0x974E programa  El juego: aqui salta el arranque
+C 0x9756 TAB y SELECT apretadas al encender: borra la RAM de pila
+C 0x975D japones, con sonido y con titulo
+C 0x9778 la presentacion, en la pagina 1
+C 0x979A y los records de la RAM de pila, si los hay
+C 0x97AB sala 1, casilla 2
+C 0x97C0 la musica 2, sin fin
+L 0x97D4 pr_sala  Pinta la sala y entra en ella
+C 0x97E8 por un pasadizo magico?
+L 0x9809 pr_sale_de_humo  Aparece de la nube: cuatro dibujos
+L 0x9850 pr_espera_suelta  Que se suelte arriba o abajo, para no volver a entrar
+L 0x9865 bucle  El bucle principal: una vuelta, un paso de todo
+C 0x986F la semilla del azar baja en cada vuelta
+C 0x9873 que puertas tiene a tiro
+C 0x9876 pisa una sima?
+C 0x9879 el heroe
+C 0x987C fondo y camara
+C 0x9888 las nubes
+C 0x988B los monstruos
+C 0x9894 el aliento del dragon
+C 0x9897 las trampas
+C 0x989D la marca del golpe
+C 0x98A3 el escudo contra el aliento
+C 0x98A6 objetos y proyectiles
+C 0x98AC lo del final, si Khisanth ha muerto
+C 0x98AF y a pintarlo todo
+C 0x98B2 a quien le ha dado que
+C 0x98B5 queda alguien?
+C 0x98CB pasadizo magico: se cruza sin apretar nada
+C 0x98DA cruza una puerta
+C 0x98E7 fuera de esta sala
+C 0x98EC bit 6: pasadizo magico, con humo
+C 0x9936 bit 5: la cascada
+C 0x995C bit 4: un agujero; hay 20 menos de suerte con los encuentros
+C 0x9976 bit 3: la guarida; suena la musica 4 y Goldmoon ya lanza el baculo
+L 0x999E pr_otra_sala
+L 0x99A9 lista_vacia  Vacia la lista de lo que hay que pintar, dejando el primer sitio para el heroe
+L 0x99B9 pinta_humo  Mete en la lista un dibujo de la nube, encima del heroe
+L 0x99D4 llama_17  Llama a la rutina HL de la pagina 0x17
+L 0x99DE mira_final  Con Khisanth muerto, cien pasos y se acaba
+D 0x9A0D 0x9A16 teclas_de_direccion  De 0 a 8 a bits: arriba 1, derecha 2, abajo 4, izquierda 8
+D 0x9A16 0x9B49 monstruos  Los 102 monstruos: clase, sala y casilla
+F 0x9A16 3
+D 0x9B49 0x9BF9 clases_objeto  Las 44 clases de objeto: que es, quien lo usa (un bit por heroe) y cuantos usos
+F 0x9B49 4
+D 0x9BF9 0x9C1F nombres_objeto  El numero de texto de cada nombre
+F 0x9BF9 16
+D 0x9C1F 0xA000 objetos  Los objetos, los cuerpos y los proyectiles: clase, que es, sala, casilla o dueño, altura, dibujo, banderas y donde esta el nombre
+F 0x9C1F 9
+# --- DATOS (tools/datos.py) ---
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8000 Escribe B textos seguidos desde HL
+C 0x8003 «Elegir héroe»
+C 0x8006 la lista del menu
+C 0x800b cuantas lineas tiene
+C 0x801a Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x8023 ESC o «Exit menu»
+C 0x8026 Teclas y mando, a 0xD475
+C 0x8030 la elegida antes
+C 0x8033 dos bytes por entrada
+C 0x803a una palabra, a DE
+C 0x803b la palabra que habia en la tabla
+C 0x803f Si se aprieta la letra de una opcion, va a ella
+C 0x8042 Arriba y abajo en el menu principal
+C 0x8045 otra vuelta
+C 0x8054 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x805b 11 veces
+C 0x805d H, M, C, U, T, G, D, S, R, P y E, y un cero
+C 0x8060 con el de la tabla: h, M, C, U, T, G, D, S, R, P y E, y un cero
+C 0x8066 la linea elegida
+C 0x806c la linea elegida
+C 0x806f La linea de antes en negro y la elegida en color
+C 0x8072 Espera a que se suelten las teclas y el mando
+C 0x8078 otra vuelta
+C 0x808b llamada a otra pagina, sin tocar los registros
+C 0x808c guarda los de repuesto
+C 0x808e la pagina de 0x4000 y la de 0x8000
+C 0x8091 b2E:804B: La letra que se aprieta
+C 0x8095 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x8098 los de repuesto, como estaban
+C 0x80a1 cuantas lineas tiene
+C 0x80a9 la linea elegida
+C 0x80b3 la linea elegida
+C 0x80b6 Lo mismo en una lista
+C 0x80b9 Espera a que se suelten las teclas y el mando
+C 0x80be Quita el pergamino y vuelve a pintar la sala
+C 0x80c1 1: revisar los muertos al cerrar el menu
+C 0x80c6 Revisa los muertos y busca los dibujos del que va delante
+C 0x80c9 1: conjuro de Raistlin al cerrar el menu
+C 0x80cd a: y la del de Raistlin, si le quedan cargas
+C 0x80cf 1: conjuro del baculo al cerrar el menu
+C 0x80d4 cargas del baculo azul
+C 0x80de Abre el pergamino en la pagina que se ve
+C 0x80e1 «El bastón de cristal azul / no tiene ningún poder / por ahora»
+C 0x80ec Abre el pergamino en la pagina que se ve
+C 0x80ef «El bastón de Magius no / tiene ningún poder / por ahora»
+C 0x80f2 Escribe el texto cuyo numero hay en
+C 0x80f5 Espera el disparo o ESC
+C 0x80f8 Quita el pergamino y vuelve a pintar la sala
+C 0x80fb la rutina del conjuro de Raistlin
+C 0x8103 Cambia de linea, dando la vuelta, y la pinta con la rutina HL
+C 0x8109 En las listas, si se aprieta una cifra, va a esa linea
+C 0x810f Cambia de linea, dando la vuelta, y la pinta con la rutina HL
+C 0x8115 Teclas y mando, a 0xD475
+C 0x811d cuantas lineas tiene
+C 0x8121 la linea elegida
+C 0x8128 a cero
+C 0x8129 la linea elegida
+C 0x8132 Espera a que se suelten las teclas y el mando
+C 0x813a la linea elegida
+C 0x8141 cuantas lineas tiene
+C 0x8147 verde
+C 0x8149 el color del texto
+C 0x814c Escribe el texto cuyo numero hay en
+C 0x814f negro
+C 0x8150 el color del texto
+C 0x8154 negro
+C 0x8155 el color del texto
+C 0x8158 la elegida antes
+C 0x815e blanco
+C 0x8160 el color del texto
+C 0x8163 la linea elegida
+C 0x8169 la linea elegida
+C 0x816c la elegida antes
+C 0x816f negro
+C 0x8170 el color del texto
+C 0x8174 la lista del menu
+C 0x817d Escribe el texto cuyo numero hay en
+C 0x8180 negro
+C 0x8181 el color del texto
+C 0x8184 la elegida antes
+C 0x818a blanco
+C 0x818c el color del texto
+C 0x818f la linea elegida
+C 0x8195 la linea elegida
+C 0x8198 la elegida antes
+C 0x819b negro
+C 0x819c el color del texto
+C 0x81a0 la lista del menu
+C 0x81a4 Los dos primeros bytes
+C 0x81ab 288 bytes
+C 0x81b2 otra vuelta
+C 0x81b4 Los dos primeros bytes
+C 0x81b7 Pinta el pergamino vacio
+C 0x81ba todavia ninguno
+C 0x81bc el primero elegido; 0xFF, ninguno
+C 0x81c0 6 veces
+C 0x81c2 la columna del recuadro
+C 0x81c7 otra vuelta
+C 0x81c9 la columna del recuadro
+C 0x81cc De fila y columna a puntos
+C 0x81cf Pinta el recuadro del retrato
+C 0x81d2 Las seis caracteristicas y los puntos de golpe, en barras, y lo que lleva puesto
+C 0x81d5 Espera a que se suelte el disparo
+C 0x81dd llamada a otra pagina, sin tocar los registros
+C 0x81de guarda los de repuesto
+C 0x81e0 la pagina de 0x4000 y la de 0x8000
+C 0x81e3 b2E:8039: Lee la fila A del teclado
+C 0x81e7 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x81ea los de repuesto, como estaban
+C 0x81f3 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x81f8 a: el espacio: el primero
+C 0x81fb las direcciones
+C 0x81fd solo a la derecha?
+C 0x81ff solo a la derecha: no
+C 0x8201 la columna del recuadro
+C 0x8204 uno mas
+C 0x8207 solo a la izquierda?
+C 0x8209 solo a la izquierda: no
+C 0x820b la columna del recuadro
+C 0x820e uno menos
+C 0x8211 solo abajo?
+C 0x8213 solo abajo: no
+C 0x8215 su fila
+C 0x8218 uno mas
+C 0x821b solo arriba?
+C 0x821d solo arriba: no
+C 0x821f su fila
+C 0x8222 uno menos
+C 0x8223 su fila
+C 0x8228 su fila
+C 0x822b la columna del recuadro
+C 0x8230 la columna del recuadro
+C 0x8234 su fila
+C 0x823e el puesto elegido
+C 0x8241 el primero elegido; 0xFF, ninguno
+C 0x8245 el de antes
+C 0x824b la columna de antes
+C 0x824e De fila y columna a puntos
+C 0x8251 Borra el recuadro del retrato
+C 0x8254 la columna del recuadro
+C 0x8257 De fila y columna a puntos
+C 0x825a Pinta el recuadro del retrato
+C 0x825d la columna del recuadro
+C 0x8260 la columna de antes
+C 0x8263 su fila
+C 0x8266 la fila de antes
+C 0x8269 el puesto elegido
+C 0x826c el de antes
+C 0x826f Las seis caracteristicas y los puntos de golpe, en barras, y lo que lleva puesto
+C 0x8272 Espera a que se suelten las teclas y el mando
+C 0x8275 a: los cursores mueven el recuadro
+C 0x8278 Pinta los ocho retratos y sus barras
+C 0x827b Vuelve al menu
+C 0x8281 todavia ninguno?
+C 0x8283 todavia ninguno: no
+C 0x8285 el puesto elegido
+C 0x8288 el primero elegido; 0xFF, ninguno
+C 0x828b Espera a que se suelte el disparo
+C 0x828e otra vuelta
+C 0x8296 el primero elegido; 0xFF, ninguno
+C 0x829e el puesto elegido
+C 0x82a7 como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x82b2 como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x82bb otra vuelta
+C 0x82c3 Pinta los ocho retratos y sus barras
+C 0x82c6 Vuelve al menu
+C 0x82c9 el puesto elegido
+C 0x82cd Pinta el retrato del puesto A
+C 0x82d0 el primero elegido; 0xFF, ninguno
+C 0x82d3 todavia ninguno?
+C 0x82d5 Vuelve al menu
+C 0x82d8 el primero elegido; 0xFF, ninguno
+C 0x82dc Pinta el retrato del puesto A
+C 0x82df Vuelve al menu
+C 0x82e3 La columna y la fila de los retratos, para el recuadro
+C 0x82ea el dato de esa tabla
+C 0x82eb columna del recuadro, en puntos
+C 0x82f7 el dato de esa tabla
+C 0x82f8 su linea
+C 0x82fc Pinta el pergamino vacio
+C 0x82ff el puesto elegido
+C 0x8302 el heroe que va delante, y detras los demas
+C 0x830b como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x8310 como esta el elegido
+C 0x8315 Donde esta el numero de su nombre
+C 0x831b una palabra, a DE
+C 0x831c la palabra que habia en la tabla
+C 0x831d como esta el elegido
+C 0x8323 «El personaje está muerto»
+C 0x8326 verde
+C 0x8328 el color del texto
+C 0x832b Escribe el texto cuyo numero hay en
+C 0x832f el color del texto
+C 0x8332 «             Mín.   Máx. / Fuerza       { / } / Inteligencia { / } / S»
+C 0x8335 Escribe el texto cuyo numero hay en
+C 0x833f por 16
+C 0x8341 menos dos: 30 bytes por ficha
+C 0x8347 como esta el elegido
+C 0x834e La barra de una caracteristica
+C 0x8353 La barra de una caracteristica
+C 0x8358 La barra de una caracteristica
+C 0x835d La barra de una caracteristica
+C 0x8362 La barra de una caracteristica
+C 0x8367 La barra de una caracteristica
+C 0x836c La barra de una caracteristica
+C 0x8371 la columna del texto
+C 0x8376 la linea del texto
+C 0x8380 una palabra, a DE
+C 0x8381 la palabra que habia en la tabla
+C 0x8382 entre 10
+C 0x8385 HL / DE
+C 0x8388 Escribe HL en decimal, sin ceros delante
+C 0x838b «/ »
+C 0x838e Escribe el texto cuyo numero hay en
+C 0x8397 una palabra, a DE
+C 0x8398 la palabra que habia en la tabla
+C 0x8399 entre 10
+C 0x839c HL / DE
+C 0x839f Escribe HL en decimal, sin ceros delante
+C 0x83a7 una palabra, a DE
+C 0x83a8 es cero?
+C 0x83ad «No range Weapon»
+C 0x83b2 la linea del texto
+C 0x83b7 la columna del texto
+C 0x83ba Como C8C2, pero sigue donde estaba
+C 0x83c2 una palabra, a DE
+C 0x83c4 es cero?
+C 0x83cf por 16
+C 0x83d0 HL / DE
+C 0x83d7 HL / DE
+C 0x83e0 Un rectangulo de E x 4 puntos
+C 0x83ea Espera a que el VDP acabe
+C 0x83f1 bufer de 16 bytes: ordenes del VDP y musica
+C 0x83fa 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x83fd la pagina que se pinta
+C 0x8400 la pagina 1 o la 2
+C 0x8412 bufer de 16 bytes: ordenes del VDP y musica
+C 0x8415 llamada a otra pagina, sin tocar los registros
+C 0x8416 guarda los de repuesto
+C 0x8418 la pagina de 0x4000 y la de 0x8000
+C 0x841b b2E:8024: LMMV con los once bytes de HL
+C 0x841f Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x8422 los de repuesto, como estaban
+C 0x842e la columna del recuadro
+C 0x8432 la columna de antes
+C 0x8435 «cargas       { / }»
+C 0x8438 Como C8C2, pero sigue donde estaba
+C 0x843b la linea del texto
+C 0x8441 la columna del recuadro
+C 0x8444 La barra de una caracteristica
+C 0x8449 Pinta el pergamino vacio
+C 0x844c como esta Raistlin
+C 0x8450 vivo: no
+C 0x8452 el heroe que va delante, y detras los demas
+C 0x8455 4 veces
+C 0x845d otra vuelta
+C 0x845f «Raistlin no está entre / los cuatro primeros héroes»
+C 0x8462 Escribe el texto cuyo numero hay en
+C 0x8465 Espera el disparo o ESC
+C 0x8468 Vuelve al menu
+C 0x846d cuantas lineas tiene
+C 0x8470 «CONJUROS DEL MAGO»
+C 0x8473 Escribe el texto en el color 7
+C 0x8476 Las listas de los menus se escriben a partir de 0x400 del bufer grande
+C 0x8479 los conjuros de Raistlin
+C 0x847c a cero
+C 0x847d la columna del recuadro
+C 0x8483 0xFF: el final o nada
+C 0x8488 Mete la columna y la linea
+C 0x848b la columna del recuadro
+C 0x8490 Mete A en la lista
+C 0x8493 el codigo 0x20
+C 0x8495 Mete A en la lista
+C 0x849b una palabra, a DE
+C 0x849c la palabra que habia en la tabla
+C 0x849d Mete el texto en la lista
+C 0x84a0 la linea del texto
+C 0x84a5 la linea del texto
+C 0x84aa la columna del texto
+C 0x84ad cuantas lineas tiene
+C 0x84b0 uno mas
+C 0x84b1 la columna del recuadro
+C 0x84b4 uno mas
+C 0x84ba otra vuelta
+C 0x84bc Mete la columna y la linea
+C 0x84bf «Salir del menú»
+C 0x84c2 Mete el texto en la lista
+C 0x84c5 Escribe la lista entera
+C 0x84ca cargas del baculo de Magius
+C 0x84cd Las cargas que quedan
+C 0x84d0 Lo mismo en una lista
+C 0x84d3 Espera a que se suelte el disparo
+C 0x84d8 llamada a otra pagina, sin tocar los registros
+C 0x84d9 guarda los de repuesto
+C 0x84db la pagina de 0x4000 y la de 0x8000
+C 0x84de b2E:8039: Lee la fila A del teclado
+C 0x84e2 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x84e5 los de repuesto, como estaban
+C 0x84eb Vuelve al menu
+C 0x84ee Teclas y mando, a 0xD475
+C 0x84f1 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x84f4 el disparo
+C 0x84f6 a: la linea elegida
+C 0x84f8 Cifras, arriba y abajo en una lista
+C 0x84fb otra vuelta
+C 0x8503 la elegida antes
+C 0x850e a: seis bytes por conjuro
+C 0x8510 el heroe que va delante, y detras los demas
+C 0x8513 Raistlin?
+C 0x8515 Raistlin: si
+C 0x8517 Pinta el pergamino vacio
+C 0x851a «Raistlin tiene que ir el / primero para este conjuro»
+C 0x851d Escribe el texto cuyo numero hay en
+C 0x8520 Espera el disparo o ESC
+C 0x8523 Vuelve al menu
+C 0x8529 «Pulsa ESPACIO para seguir / ESC para dejarlo»
+C 0x852c Escribe el texto cuyo numero hay en
+C 0x852f Espera a que se suelte el disparo
+C 0x8534 llamada a otra pagina, sin tocar los registros
+C 0x8535 guarda los de repuesto
+C 0x8537 la pagina de 0x4000 y la de 0x8000
+C 0x853a b2E:8039: Lee la fila A del teclado
+C 0x853e Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x8541 los de repuesto, como estaban
+C 0x8547 Vuelve al menu
+C 0x854a Teclas y mando, a 0xD475
+C 0x854d las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x8550 el disparo
+C 0x8552 otra vuelta
+C 0x8559 por tres
+C 0x855d los conjuros de Raistlin
+C 0x8563 su rutina
+C 0x8569 la rutina del conjuro de Raistlin
+C 0x856d lo que tiene puesto Raistlin
+C 0x8576 que objeto es
+C 0x857c lo que tiene puesto Raistlin
+C 0x857f lo que lanza Raistlin: 0, un conjuro; 1, un pergamino de misiles; 2, uno de los otros o la varita
+C 0x8586 a: Raistlin delante: lo lanzara con el disparo; si no, sale al cerrar
+C 0x8588 a cero
+C 0x8589 1: conjuro de Raistlin al cerrar el menu
+C 0x858c las subranuras de la ranura de la pagina 3
+C 0x858f la rutina del conjuro de Raistlin
+C 0x8592 cargas del baculo de Magius
+C 0x8598 Abre el pergamino en la pagina que se ve
+C 0x859b «El bastón de Magius no / tiene ningún poder / por ahora»
+C 0x859e Escribe el texto cuyo numero hay en
+C 0x85a1 Espera el disparo o ESC
+C 0x85a4 Quita el pergamino y vuelve a pintar la sala
+C 0x85a7 Vuelve al menu
+C 0x85aa su rutina
+C 0x85b4 Raistlin?
+C 0x85b6 Vuelve al menu
+C 0x85bb 1: conjuro de Raistlin al cerrar el menu
+C 0x85be Vuelve al menu
+C 0x85c1 lo que lanza Raistlin: 0, un conjuro; 1, un pergamino de misiles; 2, uno de los otros o la varita
+C 0x85c4 un pergamino de misiles?
+C 0x85c6 un pergamino de misiles: si
+C 0x85ca el primer objeto del conjuro
+C 0x85ce el segundo
+C 0x85d6 el primer objeto del conjuro
+C 0x85da el segundo
+C 0x85dd la clase de lo de Raistlin
+C 0x85e4 una palabra, a DE
+C 0x85e5 un uso menos
+C 0x85e9 se ha acabado?
+C 0x85ed lo que tiene puesto Raistlin
+C 0x85fc lo que lanza Raistlin: 0, un conjuro; 1, un pergamino de misiles; 2, uno de los otros o la varita
+C 0x85ff Suelta el proyectil del conjuro, si queda uno de sus dos libres
+C 0x8602 1 cargas
+C 0x8604 Quita A cargas al baculo de Magius
+C 0x8609 el primer objeto del conjuro
+C 0x860d el segundo
+C 0x8610 Suelta el proyectil del conjuro, si queda uno de sus dos libres
+C 0x8613 1 cargas
+C 0x8615 Quita A cargas al baculo de Magius
+C 0x861a el primer objeto del conjuro
+C 0x861e el segundo
+C 0x8621 Suelta el proyectil del conjuro, si queda uno de sus dos libres
+C 0x8624 1 cargas
+C 0x8626 Quita A cargas al baculo de Magius
+C 0x862b el primer objeto del conjuro
+C 0x862f el segundo
+C 0x8632 Suelta el proyectil del conjuro, si queda uno de sus dos libres
+C 0x8635 2 cargas
+C 0x8637 Quita A cargas al baculo de Magius
+C 0x863c el primer objeto del conjuro
+C 0x8640 el segundo
+C 0x8643 Suelta el proyectil del conjuro, si queda uno de sus dos libres
+C 0x8646 1 cargas
+C 0x8648 Quita A cargas al baculo de Magius
+C 0x864b los objetos: siete bytes cada uno
+C 0x864f el baculo de Magius
+C 0x8650 que objeto se mira
+C 0x8653 la clase
+C 0x8656 0xFF: el final o nada
+C 0x8659 que objeto se mira
+C 0x865c hasta el ultimo?
+C 0x8661 que objeto se mira
+C 0x8664 uno mas
+C 0x866a otra vuelta
+C 0x866c las banderas
+C 0x8671 otra vuelta
+C 0x8673 la sala
+C 0x8676 la sala
+C 0x8679 otra vuelta
+C 0x867b lo que le queda al primero
+C 0x8683 el destello elegido
+C 0x8688 lo que le queda al primero
+C 0x868e lo que le queda al segundo
+C 0x8695 el destello elegido
+C 0x869a lo que le queda al segundo
+C 0x869d el destello elegido
+C 0x86a9 por 8
+C 0x86ab menos uno: siete bytes por ficha
+C 0x86ad los objetos: siete bytes cada uno
+C 0x86b9 la sala
+C 0x86be la casilla o el dueño
+C 0x86c7 el destello elegido
+C 0x86cc dos bytes por entrada
+C 0x86d0 la casilla donde cae
+C 0x86d6 otra vuelta
+C 0x86d9 2 cargas
+C 0x86db Quita A cargas al baculo de Magius
+C 0x86de los objetos: siete bytes cada uno
+C 0x86e2 el baculo de Magius
+C 0x86e3 que objeto se mira
+C 0x86e6 la clase
+C 0x86e9 0xFF: el final o nada
+C 0x86ec que objeto se mira
+C 0x86ef hasta el ultimo?
+C 0x86f4 que objeto se mira
+C 0x86f7 uno mas
+C 0x86fd otra vuelta
+C 0x86ff las banderas
+C 0x8704 otra vuelta
+C 0x8706 la sala
+C 0x8709 la sala
+C 0x870e las banderas
+C 0x8713 las banderas
+C 0x8716 lo que le queda al primero
+C 0x871e el destello elegido
+C 0x8723 lo que le queda al primero
+C 0x8729 lo que le queda al segundo
+C 0x8730 el destello elegido
+C 0x8735 lo que le queda al segundo
+C 0x8738 el destello elegido
+C 0x8742 por 8
+C 0x8744 menos uno: siete bytes por ficha
+C 0x8746 los objetos: siete bytes cada uno
+C 0x8752 la sala
+C 0x8757 la casilla o el dueño
+C 0x875d el dibujo
+C 0x8763 el alto de cada dibujo de objeto
+C 0x8767 el dato de esa tabla
+C 0x876e el destello elegido
+C 0x8773 dos bytes por entrada
+C 0x8777 la casilla donde cae
+C 0x877d otra vuelta
+C 0x8784 8 veces
+C 0x878d otra vuelta
+C 0x878f 8 veces
+C 0x8798 otra vuelta
+C 0x879a no se le ve
+C 0x879c el dibujo del heroe
+C 0x879f Pinta los ocho retratos y sus barras
+C 0x87a2 100 veces
+C 0x87a9 Vacia la lista de lo que hay que pintar, dejando el primer sitio para el heroe
+C 0x87ac de 0 a eso menos uno: 35
+C 0x87ae Un numero al azar de 0 a A - 1
+C 0x87b2 la camara: la primera casilla que se ve
+C 0x87b7 Empieza una de las tres nubes en la casilla E
+C 0x87bc Orden 3
+C 0x87bf Khisanth ha muerto
+C 0x87c1 1: Khisanth ha muerto
+C 0x87c4 Las tres nubes, un dibujo mas cada paso
+C 0x87c7 Mueve los proyectiles y mete en la lista los objetos que se ven
+C 0x87ca Pinta el heroe solo y espera al cuadro siguiente
+C 0x87cf otra vuelta
+C 0x87d1 1: Khisanth ha muerto
+C 0x87d6 el limite de abajo, en c000:CB78
+C 0x87d9 y en c000:CC6E
+C 0x87df Llama a la rutina HL de la pagina 0x17
+C 0x87e2 1 cargas
+C 0x87e4 Quita A cargas al baculo de Magius
+C 0x87e9 el primer objeto del conjuro
+C 0x87ed el segundo
+C 0x87f0 Suelta el proyectil del conjuro, si queda uno de sus dos libres
+C 0x87f4 cargas del baculo de Magius
+C 0x87fc cargas del baculo de Magius
+C 0x8800 el primer objeto del conjuro
+C 0x8805 Z si el objeto A esta en uso
+C 0x880a el segundo
+C 0x880f Z si el objeto A esta en uso
+C 0x8818 casillas por delante a la derecha
+C 0x881b a cero
+C 0x881c a la izquierda
+C 0x8821 a que altura sale
+C 0x8826 pasos entre disparos
+C 0x882a Pone en marcha el objeto libre A
+C 0x882f Orden 3
+C 0x8833 Pinta el pergamino vacio
+C 0x8836 los objetos: siete bytes cada uno
+C 0x8847 el heroe que va delante, y detras los demas
+C 0x884a 4 veces
+C 0x8851 otra vuelta
+C 0x8853 «Ninguno de los héroes 1 a 4 / tiene el bastón de cristal azul»
+C 0x8856 Escribe el texto cuyo numero hay en
+C 0x8859 Espera el disparo o ESC
+C 0x885c Vuelve al menu
+C 0x8861 cuantas lineas tiene
+C 0x8864 «CONJUROS DEL BASTÓN DE CLÉRIGO»
+C 0x8867 Escribe el texto en el color 7
+C 0x886a Las listas de los menus se escriben a partir de 0x400 del bufer grande
+C 0x886d los del baculo
+C 0x8871 a cero
+C 0x8872 la columna del recuadro
+C 0x8875 1: quitado del menu
+C 0x8878 1: se hace al momento
+C 0x887f la columna del recuadro
+C 0x8886 1: quitado del menu
+C 0x888d Mete la columna y la linea
+C 0x8890 la columna del recuadro
+C 0x8895 Mete A en la lista
+C 0x8898 el codigo 0x20
+C 0x889a Mete A en la lista
+C 0x889d su nombre
+C 0x88a3 Mete el texto en la lista
+C 0x88a6 la linea del texto
+C 0x88ab la linea del texto
+C 0x88b0 la columna del texto
+C 0x88b3 cuantas lineas tiene
+C 0x88b6 uno mas
+C 0x88b7 la columna del recuadro
+C 0x88ba uno mas
+C 0x88c0 otra vuelta
+C 0x88c3 Mete la columna y la linea
+C 0x88c6 «Salir del menú»
+C 0x88c9 Mete el texto en la lista
+C 0x88cc Escribe la lista entera
+C 0x88cf las que puede tener
+C 0x88d3 cargas del baculo azul
+C 0x88d6 Las cargas que quedan
+C 0x88d9 Lo mismo en una lista
+C 0x88dc Espera a que se suelte el disparo
+C 0x88e1 llamada a otra pagina, sin tocar los registros
+C 0x88e2 guarda los de repuesto
+C 0x88e4 la pagina de 0x4000 y la de 0x8000
+C 0x88e7 b2E:8039: Lee la fila A del teclado
+C 0x88eb Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x88ee los de repuesto, como estaban
+C 0x88f4 Vuelve al menu
+C 0x88f7 Teclas y mando, a 0xD475
+C 0x88fa las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x88fd el disparo
+C 0x8901 Cifras, arriba y abajo en una lista
+C 0x8904 otra vuelta
+C 0x8907 cuantas lineas tiene
+C 0x890c la elegida antes
+C 0x8912 la elegida antes
+C 0x8915 uno mas
+C 0x8918 los del baculo
+C 0x891c 1: quitado del menu
+C 0x8924 la elegida antes
+C 0x8928 a: la rutina del elegido
+C 0x892f otra vuelta
+C 0x8937 la rutina del conjuro del baculo
+C 0x893f a: Goldmoon delante: lo lanzara con el disparo; si no, sale al cerrar
+C 0x8941 a cero
+C 0x8942 1: conjuro del baculo al cerrar el menu
+C 0x8946 la rutina del conjuro del baculo
+C 0x894c cargas del baculo azul
+C 0x8952 Pinta el pergamino vacio
+C 0x8955 «El bastón de cristal azul / no tiene ningún poder / por ahora»
+C 0x8958 Escribe el texto cuyo numero hay en
+C 0x895b Espera el disparo o ESC
+C 0x895e Vuelve al menu
+C 0x8961 su rutina
+C 0x896b Goldmoon?
+C 0x896c Goldmoon: si
+C 0x8970 1: conjuro del baculo al cerrar el menu
+C 0x8973 Vuelve al menu
+C 0x8976 Mueve el recuadro hasta que se aprieta el espacio
+C 0x8979 el puesto elegido
+C 0x897f el heroe que va delante, y detras los demas
+C 0x8984 como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x898a Una carga, cure o no
+C 0x8993 por 16
+C 0x8995 menos dos: 30 bytes por ficha
+C 0x8997 los puntos de golpe del primero, en decimas
+C 0x899e Un numero al azar de 0 a A - 1
+C 0x89a9 HL / DE
+C 0x89b2 por 4
+C 0x89b6 los puntos de golpe
+C 0x89b9 y su parte alta
+C 0x89be los que puede tener
+C 0x89c1 y su parte alta
+C 0x89c9 a: sin pasar de lo que puede tener
+C 0x89cb los que puede tener
+C 0x89ce y su parte alta
+C 0x89d4 y su parte alta
+C 0x89d7 Pinta los ocho retratos y sus barras
+C 0x89da 1 cargas
+C 0x89dc Quita A cargas al baculo azul
+C 0x89df Vuelve al menu
+C 0x89e2 2 cargas
+C 0x89e4 Quita A cargas al baculo azul
+C 0x89eb como esta cada trampa
+C 0x89ee que trampa
+C 0x89fc otra vuelta
+C 0x89fe la sala
+C 0x8a01 la sala
+C 0x8a04 otra vuelta
+C 0x8a08 otra vuelta
+C 0x8a0a la camara: la primera casilla que se ve
+C 0x8a0e la columna
+C 0x8a13 otra vuelta
+C 0x8a1c otra vuelta
+C 0x8a1e lo que le queda al primero
+C 0x8a26 el destello elegido
+C 0x8a2b lo que le queda al primero
+C 0x8a30 lo que le queda al segundo
+C 0x8a34 otra vuelta
+C 0x8a38 el destello elegido
+C 0x8a3d lo que le queda al segundo
+C 0x8a40 el destello elegido
+C 0x8a48 por 8
+C 0x8a4f los objetos: siete bytes cada uno
+C 0x8a5a la sala
+C 0x8a5f la columna
+C 0x8a6a el destello elegido
+C 0x8a73 la casilla donde cae
+C 0x8a79 otra vuelta
+C 0x8a7e el primer objeto del conjuro del baculo
+C 0x8a82 el segundo
+C 0x8a85 2 cargas
+C 0x8a87 Quita A cargas al baculo azul
+C 0x8a8a Suelta el proyectil del conjuro
+C 0x8a8f el primer objeto del conjuro del baculo
+C 0x8a93 el segundo
+C 0x8a96 2 cargas
+C 0x8a98 Quita A cargas al baculo azul
+C 0x8a9b Suelta el proyectil del conjuro
+C 0x8a9e 3 cargas
+C 0x8aa0 Quita A cargas al baculo azul
+C 0x8aa3 Vuelve al menu
+C 0x8aa6 Mueve el recuadro hasta que se aprieta el espacio
+C 0x8aa9 el puesto elegido
+C 0x8aaf el heroe que va delante, y detras los demas
+C 0x8ab4 como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x8ac4 por 16
+C 0x8ac6 menos dos: 30 bytes por ficha
+C 0x8ac8 los puntos de golpe del primero, en decimas
+C 0x8acd su ficha
+C 0x8ad1 Un numero al azar de 0 a A - 1
+C 0x8adb los puntos de golpe
+C 0x8ade y su parte alta
+C 0x8ae4 los que puede tener
+C 0x8ae7 y su parte alta
+C 0x8af0 los que puede tener
+C 0x8af3 y su parte alta
+C 0x8af6 los puntos de golpe
+C 0x8af9 y su parte alta
+C 0x8afc Pinta los ocho retratos y sus barras
+C 0x8aff 5 cargas
+C 0x8b01 Quita A cargas al baculo azul
+C 0x8b04 Vuelve al menu
+C 0x8b07 Mueve el recuadro hasta que se aprieta el espacio
+C 0x8b0a el puesto elegido
+C 0x8b10 el heroe que va delante, y detras los demas
+C 0x8b16 la columna de antes
+C 0x8b19 como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x8b22 Pinta los ocho retratos y sus barras
+C 0x8b25 Vuelve al menu
+C 0x8b31 por 16
+C 0x8b33 menos dos: 30 bytes por ficha
+C 0x8b36 los puntos de golpe del primero, en decimas
+C 0x8b3c los que puede tener
+C 0x8b3f y su parte alta
+C 0x8b42 entre 10
+C 0x8b45 HL / DE
+C 0x8b4e los puntos de golpe
+C 0x8b51 y su parte alta
+C 0x8b54 la columna de antes
+C 0x8b5a por 8
+C 0x8b63 los objetos: siete bytes cada uno
+C 0x8b73 Pinta los ocho retratos y sus barras
+C 0x8b76 5 cargas
+C 0x8b78 Quita A cargas al baculo azul
+C 0x8b7b Revisa los muertos y busca los dibujos del que va delante
+C 0x8b7e Pinta los ocho retratos y sus barras
+C 0x8b81 Vuelve al menu
+C 0x8b86 pasos de `Deflect dragon breath`
+C 0x8b8c los objetos: siete bytes cada uno
+C 0x8b94 la sala
+C 0x8b98 10 cargas
+C 0x8b9a Quita A cargas al baculo azul
+C 0x8b9d Vuelve al menu
+C 0x8ba0 el primer objeto del conjuro del baculo
+C 0x8ba5 Z si el objeto A esta en uso
+C 0x8baa el segundo
+C 0x8baf Z si el objeto A esta en uso
+C 0x8bb8 casillas por delante a la derecha
+C 0x8bbb a cero
+C 0x8bbc a la izquierda
+C 0x8bc1 a que altura sale
+C 0x8bc6 pasos entre disparos
+C 0x8bca Pone en marcha el objeto libre A
+C 0x8bcf Orden 3
+C 0x8bd4 cargas del baculo azul
+C 0x8bda a cero
+C 0x8bdb cargas del baculo azul
+C 0x8bdf Pinta el pergamino vacio
+C 0x8be4 cuantas lineas tiene
+C 0x8be7 «USAR»
+C 0x8bea Escribe el texto en el color 7
+C 0x8bed Las listas de los menus se escriben a partir de 0x400 del bufer grande
+C 0x8bf0 los objetos: siete bytes cada uno
+C 0x8bf4 a cero
+C 0x8bf5 la columna del recuadro
+C 0x8bfb que objeto se mira
+C 0x8bfe el color del texto
+C 0x8c01 la clase
+C 0x8c04 0xFF: el final o nada
+C 0x8c09 que objeto se mira
+C 0x8c0c hasta el ultimo?
+C 0x8c11 su fila
+C 0x8c19 la sala
+C 0x8c29 el heroe que va delante, y detras los demas
+C 0x8c2c la casilla o el dueño
+C 0x8c31 que objeto es
+C 0x8c37 Mete la columna y la linea
+C 0x8c3a su fila
+C 0x8c3f Mete A en la lista
+C 0x8c42 el codigo 0x20
+C 0x8c44 Mete A en la lista
+C 0x8c47 HL = donde esta el numero de texto del objeto que se mira
+C 0x8c4c una palabra, a DE
+C 0x8c4d la palabra que habia en la tabla
+C 0x8c4e Mete el texto en la lista
+C 0x8c53 la columna del recuadro
+C 0x8c56 la linea del texto
+C 0x8c5f la columna del texto
+C 0x8c62 cuantas lineas tiene
+C 0x8c65 uno mas
+C 0x8c66 su fila
+C 0x8c69 uno mas
+C 0x8c6f que objeto se mira
+C 0x8c72 uno mas
+C 0x8c73 otra vuelta
+C 0x8c76 la columna del recuadro
+C 0x8c7d Mete la columna y la linea
+C 0x8c80 su fila
+C 0x8c85 Mete A en la lista
+C 0x8c88 el codigo 0x20
+C 0x8c8a Mete A en la lista
+C 0x8c8d «Salir del menú»
+C 0x8c90 Mete el texto en la lista
+C 0x8c93 Escribe la lista entera
+C 0x8c96 Lo mismo en una lista
+C 0x8c99 Espera a que se suelte el disparo
+C 0x8c9e llamada a otra pagina, sin tocar los registros
+C 0x8c9f guarda los de repuesto
+C 0x8ca1 la pagina de 0x4000 y la de 0x8000
+C 0x8ca4 b2E:8039: Lee la fila A del teclado
+C 0x8ca8 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x8cab los de repuesto, como estaban
+C 0x8cb1 Vuelve al menu
+C 0x8cb4 Teclas y mando, a 0xD475
+C 0x8cb7 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x8cba el disparo
+C 0x8cbe Cifras, arriba y abajo en una lista
+C 0x8cc1 otra vuelta
+C 0x8cc4 cuantas lineas tiene
+C 0x8cc8 la elegida antes
+C 0x8ccc Vuelve al menu
+C 0x8ccf los objetos: siete bytes cada uno
+C 0x8ce5 el heroe que va delante, y detras los demas
+C 0x8ce8 la casilla o el dueño
+C 0x8ced que objeto es
+C 0x8cf3 la elegida antes
+C 0x8cf7 a: su clase
+C 0x8cf9 la elegida antes
+C 0x8cfc uno menos
+C 0x8d02 a: y la ficha del elegido
+C 0x8d05 Pinta el pergamino vacio
+C 0x8d08 «No hay objetos / disponibles.»
+C 0x8d0b Escribe el texto cuyo numero hay en
+C 0x8d0e Espera el disparo o ESC
+C 0x8d16 Vuelve al menu
+C 0x8d1b por 4
+C 0x8d1c quien lo puede usar
+C 0x8d25 el heroe que va delante, y detras los demas
+C 0x8d29 Goldmoon?
+C 0x8d2a Goldmoon: si
+C 0x8d2e otra vuelta
+C 0x8d33 a: menos de 7: se lo pone; lo de antes, fuera
+C 0x8d35 Pinta el pergamino vacio
+C 0x8d38 Donde esta el numero de su nombre
+C 0x8d3b el heroe que va delante, y detras los demas
+C 0x8d3e dos bytes por entrada
+C 0x8d45 una palabra, a DE
+C 0x8d46 la palabra que habia en la tabla
+C 0x8d48 la columna de antes
+C 0x8d4d la columna del texto
+C 0x8d52 la linea del texto
+C 0x8d55 Como C8C2, pero sigue donde estaba
+C 0x8d58 «no puede usar este objeto»
+C 0x8d5b Como C8C2, pero sigue donde estaba
+C 0x8d5e Espera el disparo o ESC
+C 0x8d61 Vuelve al menu
+C 0x8d67 a: 0x0B: el anillo; no hace nada
+C 0x8d69 que objeto es
+C 0x8d6e lo que lleva puesto cada heroe: su ficha
+C 0x8d71 el heroe que va delante, y detras los demas
+C 0x8d74 dos bytes por entrada
+C 0x8d7b una palabra, a DE
+C 0x8d8b y guardada la palabra
+C 0x8d93 y guardada la palabra
+C 0x8d98 Vuelve al menu
+C 0x8d9d a: 0x0D: la pocion verde, dos tragos de 4 a 9 puntos
+C 0x8da3 una palabra, a DE
+C 0x8da4 un uso menos
+C 0x8da8 se ha acabado?
+C 0x8dae la casilla o el dueño
+C 0x8db1 «Te sientes con más confianza / llevando el anillo»
+C 0x8db5 Pinta el pergamino vacio
+C 0x8db9 Escribe el texto cuyo numero hay en
+C 0x8dbc Espera el disparo o ESC
+C 0x8dbf Vuelve al menu
+C 0x8dc5 a: 0x09: la azul, de 10 a 19 puntos
+C 0x8dce la casilla o el dueño
+C 0x8dd1 40 decimas y una tirada de 6 puntos
+C 0x8dd4 Cura al que va delante una tirada de C puntos y B decimas
+C 0x8dd7 Pinta los ocho retratos y sus barras
+C 0x8dda «La poción cura algunas / de tus heridas»
+C 0x8de2 a: 0x07: la marron, solo un mensaje
+C 0x8dec la casilla o el dueño
+C 0x8df7 a: 0x08: la roja para a los monstruos despiertos
+C 0x8e00 la casilla o el dueño
+C 0x8e03 «Ahora te sientes más fuerte»
+C 0x8e0c a: 0x0A: la amarilla, solo un mensaje
+C 0x8e0e los 102 monstruos: vida, casilla, estado y cuenta
+C 0x8e12 la vida
+C 0x8e15 0xFF: el final o nada
+C 0x8e19 el estado
+C 0x8e2a el estado
+C 0x8e2f la cuenta
+C 0x8e37 otra vuelta
+C 0x8e41 la casilla o el dueño
+C 0x8e44 «Los monstruos parecen / ir más despacio»
+C 0x8e4d a: 0x14: el baculo azul, y solo en la guarida
+C 0x8e56 la casilla o el dueño
+C 0x8e59 «Te sientes con más confianza»
+C 0x8e62 a: 0x04: un pergamino de misiles
+C 0x8e64 la sala
+C 0x8e67 la guarida de Khisanth?
+C 0x8e69 la guarida de Khisanth: no
+C 0x8e6b el heroe que va delante, y detras los demas
+C 0x8e6e Sturm?
+C 0x8e72 Nadie mas tiene el baculo para lanzarlo
+C 0x8e75 Sturm
+C 0x8e77 quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x8e7d a donde salta Sturm
+C 0x8e80 Vuelve al menu
+C 0x8e86 Caramon?
+C 0x8e88 Caramon: no
+C 0x8e8a Nadie mas tiene el baculo para lanzarlo
+C 0x8e8d Caramon
+C 0x8e8f quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x8e95 a donde salta Caramon
+C 0x8e9b la de Caramon
+C 0x8e9e Vuelve al menu
+C 0x8ea3 a: 0x04: un pergamino de misiles
+C 0x8ea6 Nadie mas tiene el baculo para lanzarlo
+C 0x8ea9 Riverwind
+C 0x8eab quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x8eb1 a donde salta Riverwind
+C 0x8eb7 la de Riverwind
+C 0x8ebe a: 0x05: un pergamino de manos ardientes
+C 0x8ec0 un pergamino de misiles
+C 0x8ec2 lo que lanza Raistlin: 0, un conjuro; 1, un pergamino de misiles; 2, uno de los otros o la varita
+C 0x8ec5 «Raistlin se prepara para / usar este conjuro»
+C 0x8ece a: 0x06: la varita
+C 0x8ed0 otro pergamino o la varita
+C 0x8ed2 lo que lanza Raistlin: 0, un conjuro; 1, un pergamino de misiles; 2, uno de los otros o la varita
+C 0x8ed5 «Raistlin se prepara para / usar este conjuro»
+C 0x8ee0 otro pergamino o la varita
+C 0x8ee2 lo que lanza Raistlin: 0, un conjuro; 1, un pergamino de misiles; 2, uno de los otros o la varita
+C 0x8ee5 Vuelve al menu
+C 0x8ee9 nadie
+C 0x8eeb quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x8eee Los dibujos
+C 0x8ef1 la animacion del disparo de cada heroe
+C 0x8ef7 a donde salta Goldmoon al disparar
+C 0x8efd la de Sturm
+C 0x8f00 la de Caramon
+C 0x8f03 la de Riverwind
+C 0x8f09 a donde salta Sturm
+C 0x8f0f a donde salta Caramon
+C 0x8f15 a donde salta Riverwind
+C 0x8f1b el heroe que va delante, y detras los demas
+C 0x8f23 por 16
+C 0x8f28 los puntos de golpe del primero, en decimas
+C 0x8f32 Un numero al azar de 0 a A - 1
+C 0x8f3c por 4
+C 0x8f3f los puntos de golpe
+C 0x8f42 y su parte alta
+C 0x8f46 los que puede tener
+C 0x8f49 y su parte alta
+C 0x8f55 los puntos de golpe
+C 0x8f58 y su parte alta
+C 0x8f5d Pinta el pergamino vacio
+C 0x8f62 cuantas lineas tiene
+C 0x8f65 «COGER»
+C 0x8f68 Escribe el texto en el color 7
+C 0x8f6b Las listas de los menus se escriben a partir de 0x400 del bufer grande
+C 0x8f6e los objetos: siete bytes cada uno
+C 0x8f72 objeto 0x8F: la clase
+C 0x8f77 lo que se puede coger
+C 0x8f7a la columna del recuadro
+C 0x8f7d a cero
+C 0x8f7e la columna de antes
+C 0x8f81 la fila de antes
+C 0x8f84 el color del texto
+C 0x8f89 que objeto se mira
+C 0x8f8c que objeto se mira
+C 0x8f8f el baculo de Magius?
+C 0x8f90 el baculo de Magius: si
+C 0x8f93 la columna de antes
+C 0x8f9b la sala
+C 0x8f9e la sala
+C 0x8fa4 HL = donde esta el numero de texto del objeto que se mira
+C 0x8faf la casilla o el dueño
+C 0x8fbd la columna del recuadro
+C 0x8fc3 que objeto se mira
+C 0x8fca y guardada la palabra
+C 0x8fcc la columna del recuadro
+C 0x8fcf Mete la columna y la linea
+C 0x8fd2 la columna de antes
+C 0x8fd7 Mete A en la lista
+C 0x8fda el codigo 0x20
+C 0x8fdc Mete A en la lista
+C 0x8fdf que objeto se mira
+C 0x8fe2 HL = donde esta el numero de texto del objeto que se mira
+C 0x8fe7 una palabra, a DE
+C 0x8fe8 la palabra que habia en la tabla
+C 0x8fe9 Mete el texto en la lista
+C 0x8fee la fila de antes
+C 0x8ff1 la linea del texto
+C 0x8ff6 la linea del texto
+C 0x8ffb la columna del texto
+C 0x8ffe cuantas lineas tiene
+C 0x9001 uno mas
+C 0x9002 la columna de antes
+C 0x9005 uno mas
+C 0x9010 su ficha
+C 0x9012 que objeto se mira
+C 0x9015 uno menos
+C 0x9016 otra vuelta
+C 0x9019 la fila de antes
+C 0x9020 Mete la columna y la linea
+C 0x9023 la columna de antes
+C 0x9028 Mete A en la lista
+C 0x902b el codigo 0x20
+C 0x902d Mete A en la lista
+C 0x9030 «Salir del menú»
+C 0x9036 Escribe la lista entera
+C 0x903a Cuantas cosas lleva el heroe E
+C 0x9042 Lo mismo en una lista
+C 0x9045 Espera a que se suelte el disparo
+C 0x904a llamada a otra pagina, sin tocar los registros
+C 0x904b guarda los de repuesto
+C 0x904d la pagina de 0x4000 y la de 0x8000
+C 0x9050 b2E:8039: Lee la fila A del teclado
+C 0x9054 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x9057 los de repuesto, como estaban
+C 0x9060 Teclas y mando, a 0xD475
+C 0x9063 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x9066 el disparo
+C 0x906a Cifras, arriba y abajo en una lista
+C 0x906d otra vuelta
+C 0x9070 la elegida antes
+C 0x9074 cuantas lineas tiene
+C 0x907b la elegida antes
+C 0x9080 por tres
+C 0x9084 lo que se puede coger
+C 0x908c una palabra, a DE
+C 0x908e su ficha
+C 0x9095 a: el baculo de Magius quema: un punto menos
+C 0x9099 la sala
+C 0x909c el heroe que va delante, y detras los demas
+C 0x909f la casilla o el dueño
+C 0x90a2 las banderas
+C 0x90ab las banderas
+C 0x90af la sala
+C 0x90b2 Pinta los ocho retratos y sus barras
+C 0x90b5 Vuelve al menu
+C 0x90b8 Pinta el pergamino vacio
+C 0x90bb «No hay objetos / disponibles.»
+C 0x90be Escribe el texto cuyo numero hay en
+C 0x90c1 Espera el disparo o ESC
+C 0x90c4 Vuelve al menu
+C 0x90ca «El bastón de Magius / te quema las manos / al tocarlo»
+C 0x90cd Escribe el texto cuyo numero hay en
+C 0x90d0 el heroe que va delante, y detras los demas
+C 0x90d8 por 16
+C 0x90dd los que puede tener
+C 0x90e3 una palabra, a DE
+C 0x90e5 es cero?
+C 0x90f3 y guardada la palabra
+C 0x90f4 Pinta los ocho retratos y sus barras
+C 0x90f9 1: revisar los muertos al cerrar el menu
+C 0x90fc Espera el disparo o ESC
+C 0x90ff Vuelve al menu
+C 0x9102 el heroe que va delante, y detras los demas
+C 0x9105 Sturm?
+C 0x9107 Sturm: si
+C 0x9109 Caramon?
+C 0x910b Caramon: si
+C 0x910d Riverwind?
+C 0x910f Riverwind: si
+C 0x9111 Pinta el pergamino vacio
+C 0x9114 «Una breve llamarada azul / del bastón te quema / el brazo»
+C 0x9117 otra vuelta
+C 0x9119 Pinta el pergamino vacio
+C 0x911c «No puede llevarlo: va cargado de más»
+C 0x911f otra vuelta
+C 0x9123 a cero
+C 0x9125 un hueco para apuntar: la VRAM, una ficha
+C 0x9128 los objetos: siete bytes cada uno
+C 0x912c la clase
+C 0x912f 0xFF: el final o nada
+C 0x9133 un hueco para apuntar: la VRAM, una ficha
+C 0x913a la sala
+C 0x9140 la sala
+C 0x9147 la casilla o el dueño
+C 0x914e un hueco para apuntar: la VRAM, una ficha
+C 0x9152 un hueco para apuntar: la VRAM, una ficha
+C 0x915a otra vuelta
+C 0x9160 Pinta el pergamino vacio
+C 0x9165 cuantas lineas tiene
+C 0x9168 «DAR»
+C 0x916b Escribe el texto en el color 7
+C 0x916e Las listas de los menus se escriben a partir de 0x400 del bufer grande
+C 0x9171 los objetos: siete bytes cada uno
+C 0x9175 a cero
+C 0x9176 la columna del recuadro
+C 0x9179 su fila
+C 0x917c que objeto se mira
+C 0x917f el color del texto
+C 0x9182 la clase
+C 0x9185 0xFF: el final o nada
+C 0x9189 que objeto se mira
+C 0x918c hasta el ultimo?
+C 0x9190 su fila
+C 0x9197 la sala
+C 0x91a1 la casilla o el dueño
+C 0x91a4 el heroe que va delante, y detras los demas
+C 0x91aa HL = donde esta el numero de texto del objeto que se mira
+C 0x91b1 Mete la columna y la linea
+C 0x91b4 su fila
+C 0x91b9 Mete A en la lista
+C 0x91bc el codigo 0x20
+C 0x91be Mete A en la lista
+C 0x91c3 una palabra, a DE
+C 0x91c4 la palabra que habia en la tabla
+C 0x91c5 Mete el texto en la lista
+C 0x91ca la columna del recuadro
+C 0x91cd la linea del texto
+C 0x91d2 la linea del texto
+C 0x91d7 la columna del texto
+C 0x91da cuantas lineas tiene
+C 0x91dd uno mas
+C 0x91de su fila
+C 0x91e1 uno mas
+C 0x91e2 que objeto se mira
+C 0x91e5 uno mas
+C 0x91eb otra vuelta
+C 0x91ee la columna del recuadro
+C 0x91f7 Mete la columna y la linea
+C 0x91fa su fila
+C 0x91ff Mete A en la lista
+C 0x9202 el codigo 0x20
+C 0x9204 Mete A en la lista
+C 0x9207 «Salir del menú»
+C 0x920a Mete el texto en la lista
+C 0x920d Escribe la lista entera
+C 0x9210 Lo mismo en una lista
+C 0x9213 Espera a que se suelte el disparo
+C 0x9218 llamada a otra pagina, sin tocar los registros
+C 0x9219 guarda los de repuesto
+C 0x921b la pagina de 0x4000 y la de 0x8000
+C 0x921e b2E:8039: Lee la fila A del teclado
+C 0x9222 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x9225 los de repuesto, como estaban
+C 0x922b Vuelve al menu
+C 0x922e Teclas y mando, a 0xD475
+C 0x9231 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x9234 el disparo
+C 0x9238 Cifras, arriba y abajo en una lista
+C 0x923b otra vuelta
+C 0x923e cuantas lineas tiene
+C 0x9243 la elegida antes
+C 0x9247 Vuelve al menu
+C 0x924a los objetos: siete bytes cada uno
+C 0x924e el baculo de Magius
+C 0x924f que objeto se mira
+C 0x9252 la sala
+C 0x9258 la sala
+C 0x925f la casilla o el dueño
+C 0x9262 el heroe que va delante, y detras los demas
+C 0x9268 la elegida antes
+C 0x926c a: lo que nadie suelta: el baculo de Goldmoon, su arma, el baculo de Magi
+C 0x926e la elegida antes
+C 0x9271 uno menos
+C 0x9272 que objeto se mira
+C 0x9275 uno mas
+C 0x927b otra vuelta
+C 0x9281 el baculo azul?
+C 0x9283 el baculo azul: no
+C 0x9285 el heroe que va delante, y detras los demas
+C 0x9288 Goldmoon?
+C 0x9289 Goldmoon: no
+C 0x928b «Solo la muerte obligará / a Goldmoon a entregar / el bastón»
+C 0x9291 que objeto se mira
+C 0x9294 el arma de Goldmoon?
+C 0x9296 el arma de Goldmoon: no
+C 0x9298 el heroe que va delante, y detras los demas
+C 0x929b Goldmoon?
+C 0x929c Goldmoon: no
+C 0x929e «Goldmoon conserva / su arma»
+C 0x92a4 que objeto se mira
+C 0x92a7 el baculo de Magius?
+C 0x92a8 el baculo de Magius: no
+C 0x92aa el heroe que va delante, y detras los demas
+C 0x92ad Raistlin?
+C 0x92af Raistlin: no
+C 0x92b1 «Raistlin no se separa / de su bastón»
+C 0x92b7 que objeto se mira
+C 0x92ba la espada de Sturm?
+C 0x92bc la espada de Sturm: no
+C 0x92be el heroe que va delante, y detras los demas
+C 0x92c1 Sturm?
+C 0x92c3 Sturm: no
+C 0x92c5 «Sturm no entregará / su espada»
+C 0x92cb que objeto se mira
+C 0x92ce la honda de Tasslehoff?
+C 0x92d0 la honda de Tasslehoff: no
+C 0x92d2 el heroe que va delante, y detras los demas
+C 0x92d5 Tasslehoff?
+C 0x92d7 Tasslehoff: no
+C 0x92d9 «Tasslehoff conserva su / honda»
+C 0x92df que objeto se mira
+C 0x92e2 la vara de Tasslehoff?
+C 0x92e4 la vara de Tasslehoff: no
+C 0x92e6 el heroe que va delante, y detras los demas
+C 0x92e9 Tasslehoff?
+C 0x92eb Tasslehoff: no
+C 0x92ed «Tasslehoff conserva su / jo-stick (vara)»
+C 0x92f8 Cuantas cosas lleva el heroe E
+C 0x9305 que objeto se mira
+C 0x9308 el baculo de Magius?
+C 0x9309 el baculo de Magius: no
+C 0x930b «El bastón llamea cuando / intentas dárselo a / este personaje»
+C 0x9314 el baculo azul?
+C 0x9317 a: los muertos no aceptan nada
+C 0x931b a: los muertos no aceptan nada
+C 0x931f a: los muertos no aceptan nada
+C 0x9323 a: los muertos no aceptan nada
+C 0x9325 «El bastón llamea cuando / intentas dárselo a / este personaje»
+C 0x9336 Pinta el pergamino vacio
+C 0x9339 «La persona muerta no / aceptará el objeto»
+C 0x933c Escribe el texto cuyo numero hay en
+C 0x933f Pinta los ocho retratos y sus barras
+C 0x9342 Espera el disparo o ESC
+C 0x9345 Vuelve al menu
+C 0x9348 que objeto se mira
+C 0x934b el baculo azul?
+C 0x934d el baculo azul: no
+C 0x9350 Nadie mas tiene el baculo para lanzarlo
+C 0x9354 la casilla o el dueño
+C 0x9357 Si lo que se va era lo que llevaba puesto, se queda sin nada
+C 0x935a Pinta los ocho retratos y sus barras
+C 0x935d Vuelve al menu
+C 0x9361 Pinta el pergamino vacio
+C 0x9365 Escribe el texto cuyo numero hay en
+C 0x9368 Espera el disparo o ESC
+C 0x936b Opcion G
+C 0x936e Pinta el pergamino vacio
+C 0x9371 «No puede llevarlo: va cargado de más»
+C 0x9374 otra vuelta
+C 0x9377 Mueve el recuadro hasta que se aprieta el espacio
+C 0x937c el puesto elegido
+C 0x9382 el heroe que va delante, y detras los demas
+C 0x938c la columna del recuadro
+C 0x9390 la columna de antes
+C 0x9397 el puesto elegido
+C 0x939a la columna del recuadro
+C 0x939d la columna de antes
+C 0x93a0 la columna del recuadro
+C 0x93a3 De fila y columna a puntos
+C 0x93a6 Pinta el recuadro del retrato
+C 0x93a9 Espera a que se suelte el disparo
+C 0x93ac Teclas y mando, a 0xD475
+C 0x93af las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x93ba la columna del recuadro
+C 0x93bd uno mas
+C 0x93c4 la columna del recuadro
+C 0x93c7 uno menos
+C 0x93ce su fila
+C 0x93d1 uno mas
+C 0x93d6 otra vuelta
+C 0x93d8 su fila
+C 0x93db uno menos
+C 0x93dc la columna del recuadro
+C 0x93e1 la columna del recuadro
+C 0x93e5 su fila
+C 0x93ea su fila
+C 0x93f4 el puesto elegido
+C 0x93f7 la columna de antes
+C 0x93fa De fila y columna a puntos
+C 0x93fd Borra el recuadro del retrato
+C 0x9400 la columna del recuadro
+C 0x9403 De fila y columna a puntos
+C 0x9406 Pinta el recuadro del retrato
+C 0x9409 la columna del recuadro
+C 0x940c la columna de antes
+C 0x940f su fila
+C 0x9412 la fila de antes
+C 0x9415 el puesto elegido
+C 0x9418 el de antes
+C 0x941b Espera a que se suelten las teclas y el mando
+C 0x941e otra vuelta
+C 0x9422 la columna de antes
+C 0x9426 la columna del recuadro
+C 0x942c Pinta el pergamino vacio
+C 0x942f «No hay nada que / dar a nadie.»
+C 0x9432 Escribe el texto cuyo numero hay en
+C 0x9435 Espera el disparo o ESC
+C 0x9438 Vuelve al menu
+C 0x943b Pinta el pergamino vacio
+C 0x9440 cuantas lineas tiene
+C 0x9443 «SOLTAR»
+C 0x9446 Escribe el texto en el color 7
+C 0x9449 Las listas de los menus se escriben a partir de 0x400 del bufer grande
+C 0x944c los objetos: siete bytes cada uno
+C 0x9450 a cero
+C 0x9451 la columna del recuadro
+C 0x9454 su fila
+C 0x9457 que objeto se mira
+C 0x945a el color del texto
+C 0x945d la clase
+C 0x9460 0xFF: el final o nada
+C 0x9464 que objeto se mira
+C 0x9467 hasta el ultimo?
+C 0x946b su fila
+C 0x9472 la sala
+C 0x947c la casilla o el dueño
+C 0x947f el heroe que va delante, y detras los demas
+C 0x9485 HL = donde esta el numero de texto del objeto que se mira
+C 0x948c Mete la columna y la linea
+C 0x948f su fila
+C 0x9494 Mete A en la lista
+C 0x9497 el codigo 0x20
+C 0x9499 Mete A en la lista
+C 0x949e una palabra, a DE
+C 0x949f la palabra que habia en la tabla
+C 0x94a0 Mete el texto en la lista
+C 0x94a5 la columna del recuadro
+C 0x94a8 la linea del texto
+C 0x94ad la linea del texto
+C 0x94b2 la columna del texto
+C 0x94b5 cuantas lineas tiene
+C 0x94b8 uno mas
+C 0x94b9 su fila
+C 0x94bc uno mas
+C 0x94bd que objeto se mira
+C 0x94c0 uno mas
+C 0x94c6 otra vuelta
+C 0x94c8 la columna del recuadro
+C 0x94cf Mete la columna y la linea
+C 0x94d2 su fila
+C 0x94d7 Mete A en la lista
+C 0x94da el codigo 0x20
+C 0x94dc Mete A en la lista
+C 0x94df «Salir del menú»
+C 0x94e2 Mete el texto en la lista
+C 0x94e5 Escribe la lista entera
+C 0x94e8 Lo mismo en una lista
+C 0x94eb Espera a que se suelte el disparo
+C 0x94f0 llamada a otra pagina, sin tocar los registros
+C 0x94f1 guarda los de repuesto
+C 0x94f3 la pagina de 0x4000 y la de 0x8000
+C 0x94f6 b2E:8039: Lee la fila A del teclado
+C 0x94fa Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x94fd los de repuesto, como estaban
+C 0x9503 Vuelve al menu
+C 0x9506 Teclas y mando, a 0xD475
+C 0x9509 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x950c el disparo
+C 0x9510 Cifras, arriba y abajo en una lista
+C 0x9513 otra vuelta
+C 0x9516 cuantas lineas tiene
+C 0x951b la elegida antes
+C 0x951f Vuelve al menu
+C 0x9522 los objetos: siete bytes cada uno
+C 0x9526 el baculo de Magius
+C 0x9527 que objeto se mira
+C 0x952a la sala
+C 0x9534 la casilla o el dueño
+C 0x9537 el heroe que va delante, y detras los demas
+C 0x953d la elegida antes
+C 0x9544 la elegida antes
+C 0x9547 uno menos
+C 0x9548 que objeto se mira
+C 0x954b uno mas
+C 0x9551 otra vuelta
+C 0x9554 que objeto se mira
+C 0x9557 el baculo azul?
+C 0x9559 el baculo azul: no
+C 0x955b el heroe que va delante, y detras los demas
+C 0x955e Goldmoon?
+C 0x955f Goldmoon: no
+C 0x9561 «Solo la muerte obligará / a Goldmoon a entregar / el bastón»
+C 0x9567 que objeto se mira
+C 0x956a el arma de Goldmoon?
+C 0x956c el arma de Goldmoon: no
+C 0x956e el heroe que va delante, y detras los demas
+C 0x9571 Goldmoon?
+C 0x9572 Goldmoon: no
+C 0x9574 «Goldmoon conserva / su arma»
+C 0x957a que objeto se mira
+C 0x957d el baculo de Magius?
+C 0x957e el baculo de Magius: no
+C 0x9580 el heroe que va delante, y detras los demas
+C 0x9583 Raistlin?
+C 0x9585 Raistlin: no
+C 0x9587 «Raistlin no se separa / de su bastón»
+C 0x958d que objeto se mira
+C 0x9590 la espada de Sturm?
+C 0x9592 la espada de Sturm: no
+C 0x9594 el heroe que va delante, y detras los demas
+C 0x9597 Sturm?
+C 0x9599 Sturm: no
+C 0x959b «Sturm no entregará / su espada»
+C 0x95a1 que objeto se mira
+C 0x95a4 la honda de Tasslehoff?
+C 0x95a6 la honda de Tasslehoff: no
+C 0x95a8 el heroe que va delante, y detras los demas
+C 0x95ab Tasslehoff?
+C 0x95ad Tasslehoff: no
+C 0x95af «Tasslehoff conserva su / honda»
+C 0x95b5 que objeto se mira
+C 0x95b8 la vara de Tasslehoff?
+C 0x95ba la vara de Tasslehoff: no
+C 0x95bc el heroe que va delante, y detras los demas
+C 0x95bf Tasslehoff?
+C 0x95c1 Tasslehoff: no
+C 0x95c3 «Tasslehoff conserva su / jo-stick (vara)»
+C 0x95cc la sala
+C 0x95cf la casilla del heroe
+C 0x95d2 la casilla o el dueño
+C 0x95d6 la altura
+C 0x95d9 que objeto se mira
+C 0x95dc el baculo azul?
+C 0x95de el baculo azul: no
+C 0x95e0 Nadie mas tiene el baculo para lanzarlo
+C 0x95e3 Si lo que se va era lo que llevaba puesto, se queda sin nada
+C 0x95e6 Vuelve al menu
+C 0x95e9 Pinta el pergamino vacio
+C 0x95ec «No hay nada que / se pueda soltar.»
+C 0x95ef Escribe el texto cuyo numero hay en
+C 0x95f2 Espera el disparo o ESC
+C 0x95f5 Vuelve al menu
+C 0x95f9 Pinta el pergamino vacio
+C 0x95fd Escribe el texto cuyo numero hay en
+C 0x9600 Espera el disparo o ESC
+C 0x9603 Opcion D
+C 0x9606 Pinta el pergamino vacio
+C 0x9609 verde
+C 0x960b el color del texto
+C 0x960e «        PUNTOS»
+C 0x9611 Escribe el texto cuyo numero hay en
+C 0x9614 negro
+C 0x9615 el color del texto
+C 0x9618 «     Monstruos muertos: / Baaz        Bozak / Trol        Espectro / E»
+C 0x961b Como C8C2, pero sigue donde estaba
+C 0x9622 los Baaz muertos
+C 0x9626 La experiencia que da cada clase
+C 0x962e la columna del recuadro
+C 0x9638 la columna del texto
+C 0x963e la linea del texto
+C 0x9649 la columna del texto
+C 0x964c uno menos
+C 0x9650 Escribe HL en decimal, sin ceros delante
+C 0x965f a: muertos por lo que da cada uno
+C 0x9661 la columna del recuadro
+C 0x9666 la columna del recuadro
+C 0x9673 otra vuelta
+C 0x9677 la columna del texto
+C 0x967c la linea del texto
+C 0x967f la columna del recuadro
+C 0x9682 Escribe HL en decimal, sin ceros delante
+C 0x9685 Espera el disparo o ESC
+C 0x9688 Vuelve al menu
+C 0x968c que objeto se mira
+C 0x9696 por 8
+C 0x9698 la ficha del objeto: su nombre
+C 0x969e Z si es la guarida del dragon
+C 0x96a1 Vuelve al menu
+C 0x96a4 «Pulsa ESPACIO para guardar / ESC para dejarlo»
+C 0x96a7 Escribe el texto cuyo numero hay en
+C 0x96aa Espera a que se suelte el disparo
+C 0x96af llamada a otra pagina, sin tocar los registros
+C 0x96b0 guarda los de repuesto
+C 0x96b2 la pagina de 0x4000 y la de 0x8000
+C 0x96b5 b2E:8039: Lee la fila A del teclado
+C 0x96b9 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x96bc los de repuesto, como estaban
+C 0x96c2 Vuelve al menu
+C 0x96c5 Teclas y mando, a 0xD475
+C 0x96ca otra vuelta
+C 0x96cc Guarda 0x1C01 bytes de RAM, desde 0xD200, en la RAM de pila
+C 0x96cf Vuelve al menu
+C 0x96d2 Z si es la guarida del dragon
+C 0x96d5 Vuelve al menu
+C 0x96d8 «Pulsa ESPACIO para recuperar / ESC para dejarlo»
+C 0x96db Escribe el texto cuyo numero hay en
+C 0x96de Espera a que se suelte el disparo
+C 0x96e3 llamada a otra pagina, sin tocar los registros
+C 0x96e4 guarda los de repuesto
+C 0x96e6 la pagina de 0x4000 y la de 0x8000
+C 0x96e9 b2E:8039: Lee la fila A del teclado
+C 0x96ed Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x96f0 los de repuesto, como estaban
+C 0x96f6 Vuelve al menu
+C 0x96f9 Teclas y mando, a 0xD475
+C 0x96fe otra vuelta
+C 0x9704 la pagina en la que se pinta
+C 0x9709 la pagina que se ve
+C 0x970d Si hay partida, la trae
+C 0x9710 la musica que toca
+C 0x9713 La musica de la fase A
+C 0x9717 la pagina que se ve
+C 0x971c la pagina en la que se pinta
+C 0x9720 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x9723 Pinta el decorado de la sala en la RAM de 0x0200, y lo pasa a cuatro bits
+C 0x9726 la camara: la primera casilla que se ve
+C 0x9729 Pinta 40 columnas desde la A en la pagina del fondo limpio
+C 0x972c Pinta los ocho retratos y sus barras
+C 0x972f Pinta la brujula girada como la sala
+C 0x9732 Hacia donde mira al salir de una puerta, segun gira la brujula
+C 0x9735 Vuelve al menu
+C 0x9738 Pinta el pergamino vacio
+C 0x973b la sala
+C 0x973e la guarida de Khisanth?
+C 0x9740 la guarida de Khisanth: no
+C 0x9741 «Guarida del dragón... / No se puede guardar la partida»
+C 0x9744 Escribe el texto cuyo numero hay en
+C 0x9747 Espera el disparo o ESC
+C 0x9750 b2E:8039: Lee la fila A del teclado
+C 0x9753 Llama a la rutina HL de la pagina 0x17
+C 0x9758 Llena de 0xFF los 8 KB de la RAM de pila
+C 0x9762 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x9765 blanco
+C 0x9767 el color del texto
+C 0x976a la primera sala
+C 0x976c la sala
+C 0x9772 el limite de abajo, en c000:CB78
+C 0x9775 y en c000:CC6E
+C 0x977b b02:4003: La pantalla de opciones y, si se pide, el titulo y las fichas de los ocho heroes
+C 0x977f Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x9784 el limite de abajo, en c000:CB78
+C 0x9787 y en c000:CC6E
+C 0x978a Copia las fichas de los objetos
+C 0x978d Pone los 102 monstruos en su sitio, con la vida al azar
+C 0x9790 Deja como al principio los conjuros, los heroes, los objetos, las trampas y los records
+C 0x9795 A = 0, guarda los records
+C 0x979d el dibujo rectangular 0x84
+C 0x979f la linea; y en el byte siguiente, la pagina
+C 0x97a3 Pinta el dibujo rectangular A en las dos paginas
+C 0x97a6 La lista de dibujos del que va delante, y a que altura van sus pies
+C 0x97a9 la primera sala
+C 0x97b0 la casilla a la que se llega
+C 0x97b3 la casilla del heroe
+C 0x97b6 de pie
+C 0x97b8 el dibujo del heroe
+C 0x97bb Pinta los ocho retratos y sus barras
+C 0x97c2 Orden 2
+C 0x97c6 b2E:802D: Carga la paleta A, sin ponerla
+C 0x97c9 Llama a la rutina HL de la pagina 0x17
+C 0x97ce b2E:8036: Pasa poco a poco
+C 0x97d1 Llama a la rutina HL de la pagina 0x17
+C 0x97d4 Pinta el decorado de la sala en la RAM de 0x0200, y lo pasa a cuatro bits
+C 0x97d7 La camara, centrada en el heroe sin salirse de la sala, y pinta las 40 columnas
+C 0x97da Pinta la brujula girada como la sala
+C 0x97dd Hacia donde mira al salir de una puerta, segun gira la brujula
+C 0x97e0 Vacia la lista de lo que hay que pintar, dejando el primer sitio para el heroe
+C 0x97e3 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x97e6 mira a la izquierda
+C 0x97eb bit 6, por un pasadizo magico; bit 7, sale de el; y su cuenta
+C 0x97f6 Orden 3
+C 0x97f9 la musica que toca
+C 0x97fe La musica de la fase A
+C 0x9801 no se le ve
+C 0x9803 el dibujo del heroe
+C 0x980e Mete en la lista un dibujo de la nube, encima del heroe
+C 0x9811 Pinta el heroe solo y espera al cuadro siguiente
+C 0x9814 bit 6, por un pasadizo magico; bit 7, sale de el; y su cuenta
+C 0x9817 uno mas
+C 0x981b Aparece de la nube
+C 0x981e de espaldas
+C 0x9820 el dibujo del heroe
+C 0x9825 Pinta el heroe solo y espera al cuadro siguiente
+C 0x9829 b2E:802A: Carga la paleta A y la pone
+C 0x982c Llama a la rutina HL de la pagina 0x17
+C 0x982f 1: ya se ha pasado la tabla del principio
+C 0x9833 Que se suelte arriba o abajo, para no volver a entrar
+C 0x9836 b2E:804E: La tabla de records
+C 0x9839 Llama a la rutina HL de la pagina 0x17
+C 0x983c la sala
+C 0x983f la primera sala?
+C 0x9841 Que se suelte arriba o abajo, para no volver a entrar
+C 0x9844 Pinta el decorado de la sala en la RAM de 0x0200, y lo pasa a cuatro bits
+C 0x9847 La camara, centrada en el heroe sin salirse de la sala, y pinta las 40 columnas
+C 0x984a Pinta la brujula girada como la sala
+C 0x984d Hacia donde mira al salir de una puerta, segun gira la brujula
+C 0x9850 Teclas y mando, a 0xD475
+C 0x985f El bucle principal
+C 0x9862 Que se suelte arriba o abajo, para no volver a entrar
+C 0x9865 b2E:8054: 0 si se aprieta RETURN o el boton 2
+C 0x9868 Llama a la rutina HL de la pagina 0x17
+C 0x986c Abre el menu principal
+C 0x987f Espera el cambio de pagina, mueve la camara y copia el fondo a la pagina que se va a pinta
+C 0x9882 Mete al heroe en la lista de lo que hay que pintar
+C 0x9885 Vacia la lista de lo que hay que pintar, dejando el primer sitio para el heroe
+C 0x988e Las estrellas de los que estan parados por un conjuro
+C 0x9891 El aliento de Khisanth
+C 0x989a La marca del ultimo golpe
+C 0x98a0 El escudo de `Deflect dragon breath`, que parpadea delante del heroe
+C 0x98a9 Con Khisanth muerto, cien pasos y se acaba
+C 0x98ba el limite de abajo, en c000:CB78
+C 0x98bd y en c000:CC6E
+C 0x98c0 b2E:8045: La cuenta de puntos del final
+C 0x98c3 Llama a la rutina HL de la pagina 0x17
+C 0x98c6 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x98c9 que la interrupcion cambie de pagina
+C 0x98ce bit 6, por un pasadizo magico; bit 7, sale de el; y su cuenta
+C 0x98d1 en un pasadizo
+C 0x98d3 a: cruza una puerta
+C 0x98d6 la casilla del heroe
+C 0x98e1 a: fuera de esta sala
+C 0x98e4 El bucle principal
+C 0x98e8 El que ha muerto en esta sala se queda atras
+C 0x98f1 a: bit 5: la cascada
+C 0x98f5 la casilla del heroe
+C 0x98fa la casilla del heroe
+C 0x9900 Orden 3
+C 0x9903 de frente
+C 0x9905 el dibujo del heroe
+C 0x9908 bit 6, por un pasadizo magico; bit 7, sale de el; y su cuenta
+C 0x990b que dibujo del humo
+C 0x990d se acabo el humo?
+C 0x990f se acabo el humo: si
+C 0x9912 Mete en la lista un dibujo de la nube, encima del heroe
+C 0x9915 Pinta el heroe solo y espera al cuadro siguiente
+C 0x9918 bit 6, por un pasadizo magico; bit 7, sale de el; y su cuenta
+C 0x991b uno mas
+C 0x991f otra vuelta
+C 0x9923 la casilla del heroe
+C 0x9926 no se le ve
+C 0x9928 el dibujo del heroe
+C 0x992d Vacia la lista de lo que hay que pintar, dejando el primer sitio para el heroe
+C 0x9930 Pinta el heroe solo y espera al cuadro siguiente
+C 0x9938 a: bit 4: un agujero; hay 20 menos de suerte con los encuentros
+C 0x993e el limite de abajo, en c000:CB78
+C 0x9941 y en c000:CC6E
+C 0x9947 b02:4006: La cascada de la sala 9
+C 0x994b Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x9950 el limite de abajo, en c000:CB78
+C 0x9953 y en c000:CC6E
+C 0x9956 Pinta los ocho retratos y sus barras
+C 0x995e a: bit 3: la guarida; suena la musica 4 y Goldmoon ya lanza el baculo
+C 0x9964 b02:4009: Por el agujero
+C 0x9968 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x996b por debajo de esta tirada no hay encuentro
+C 0x9970 por debajo de esta tirada no hay encuentro
+C 0x997b la musica de la fase 4
+C 0x997d la musica que toca
+C 0x9980 La musica de la fase A
+C 0x9983 los objetos: siete bytes cada uno
+C 0x9986 objeto 0x5F: la casilla o el dueño
+C 0x998f quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x9995 la animacion del disparo de cada heroe
+C 0x999b a donde salta Goldmoon al disparar
+C 0x99a5 Pinta la sala y entra en ella
+C 0x99ab cuantos dibujos hay en la lista
+C 0x99ae la lista de lo que hay que pintar
+C 0x99b5 por donde va esa lista
+C 0x99ba Vacia la lista de lo que hay que pintar, dejando el primer sitio para el heroe
+C 0x99c1 la camara: la primera casilla que se ve
+C 0x99c5 la casilla del heroe
+C 0x99cc la lista de dibujos
+C 0x99d0 Mete en la lista el dibujo A de la lista HL, en la columna D y linea E
+C 0x99db Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x99de 1: Khisanth ha muerto
+C 0x99e1 Khisanth vive?
+C 0x99e2 Khisanth vive: si
+C 0x99e3 bit 6, por un pasadizo magico; bit 7, sale de el; y su cuenta
+C 0x99e6 en un pasadizo
+C 0x99e8 Khisanth vive: si
+C 0x99ea lo que queda para el final
+C 0x99fc Mete en la lista un dibujo de la nube, encima del heroe
+C 0x9a00 el limite de abajo, en c000:CB78
+C 0x9a03 y en c000:CC6E
+C 0x9a06 b2E:8045: La cuenta de puntos del final
+C 0x9a09 Llama a la rutina HL de la pagina 0x17

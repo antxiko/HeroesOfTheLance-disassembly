@@ -1,0 +1,153 @@
+B 0x8000 ===== BANCO 0x2E: el sonido: la musica en FM con el FM-PAC o en el PSG, los efectos y sus partituras =====
+L 0x8000 t_sonido  La llama la interrupcion, 60 veces por segundo
+L 0x8003 t_empieza_sonido
+L 0x8006 t_pon_musica
+L 0x8009 t_pon_efecto
+L 0x800C t_calla_musica
+L 0x800F t_pagina_dibujo  La pagina en la que se pinta
+L 0x8012 t_pagina_vista  La pagina que se ve
+L 0x8015 t_borra_todo  Borra las cuatro paginas de VRAM
+L 0x8018 t_borra_pagina  Borra la pagina que se pinta
+L 0x801B t_copia_ventana  La copia rapida del fondo
+L 0x801E t_rellena_o_copia  HMMV con los once bytes de HL
+L 0x8021 t_corre_pantalla  HMMM con los trece bytes de HL
+L 0x8024 t_rectangulo  LMMV con los once bytes de HL
+L 0x8027 t_linea  LINE con los once bytes de HL
+L 0x802A t_paleta_de_golpe  Carga la paleta A y la pone
+L 0x802D t_carga_paleta  Carga la paleta A, sin ponerla
+L 0x8030 t_un_color  Cambia el color A de la paleta cargada
+L 0x8033 t_pon_paleta  Pone la paleta: 0, negra; otro, la cargada
+L 0x8036 t_funde_paleta  Pasa poco a poco: 0, a negro; otro, a la cargada
+L 0x8039 t_fila_teclado  Lee la fila A del teclado
+L 0x803C t_direccion  La direccion de los cursores, el teclado numerico o el mando
+L 0x803F t_disparo  0 si se aprieta el espacio o el boton 1
+L 0x8042 t_agua  Gira la paleta de la cascada
+L 0x8045 t_final  La cuenta de puntos del final
+L 0x8048 t_cifras  Escribe un numero de seis cifras
+L 0x804B t_letra  La letra que se aprieta
+L 0x804E t_records  La tabla de records
+L 0x8051 t_copia_pagina  HMMM opaca, de una pagina a otra
+L 0x8054 t_boton_menu  0 si se aprieta RETURN o el boton 2
+D 0x8057 0x8067 tabla_musicas  Las ocho musicas; la 0 y la 1 son del titulo y las fichas
+F 0x8057 w8
+L 0x8067 empieza_sonido  Busca un FM-PAC y prepara el chip
+L 0x806D pon_musica  Empieza la musica A, B vueltas
+L 0x807D pon_efecto  Pide el efecto A
+D 0x8081 0x8191 envolventes  Diecisiete formas de volumen del PSG, 16 bytes cada una; 0x80, el final. Las piden las ordenes 0x70 a 0x7F de la musica
+F 0x8081 16
+D 0x8191 0x8199 envolvente_ultima  Lo que sigue a la ultima forma
+D 0x8199 0x8271 tonos  El periodo del PSG de cada nota, desde el do mas grave
+F 0x8199 w12
+L 0x8271 sonido  Cada cuadro: el efecto, si suena o se ha pedido, y un paso de la musica
+L 0x828B so_efecto
+L 0x8295 so_musica
+L 0x8299 psg_empieza  Prepara las tres voces del PSG con las tres primeras de la musica en FM
+829D la musica trae la direccion de cada voz; se salta la del ritmo
+82D6 volumen 15 y canal
+L 0x82F7 psg_calla
+L 0x8309 psg_paso  Un paso de las tres voces en el PSG
+8317 la voz
+831D lo que le queda a la nota
+8331 el volumen, segun su forma
+838E la nota siguiente
+83A0 menos de 0x60: una nota
+83BD 0: silencio
+83C2 dos octavas mas abajo que en FM
+840D lo que dura: suma mientras lea 0xFF
+843C 0x60 a 0x6F: el volumen
+845D 0x70 a 0x7F: el instrumento; aqui, la forma del volumen
+8488 0xFF: se acabo
+84B9 vuelve a empezar
+L 0x84E3 psg_siguiente
+D 0x84FB 0x84FF que_vueltas  `ld a,(D1F1) / ret`, que solo llama otra rutina que no llama nadie
+L 0x84FF psg_registro  Escribe el PSG, salvo el canal que tenga ocupado un efecto
+L 0x8518 efecto_empieza  Busca la partitura del efecto A
+L 0x8543 efecto_paso  Un paso del efecto: espera, o resbala el tono
+L 0x8561 ef_lee  La orden siguiente: menos de 0x82, una nota y su espera
+85BF 0x8A: el volumen
+85D8 0x95: lo que resbala el tono
+85EB 0x85: tono, ruido o los dos
+862B 0xFF: se acabo
+L 0x8642 calla_todo  Prepara el chip y lo deja callado
+L 0x866F borra  E bytes a C desde HL
+D 0x8679 0x8685 fm_escribe  WRTOPL, que no llama nadie
+F 0x8679 12
+L 0x8685 fm_prepara  INIOPL del FM-PAC: su RAM, en 0xD900
+L 0x8691 musica_empieza  En FM, MSTART; en el PSG, su propio programa
+L 0x86A8 musica_calla  MSTOP
+D 0x86BE 0x86CB fm_instrumento  SETINS, que no llama nadie
+L 0x86CB musica_paso  OPLDRV, o un paso en el PSG
+D 0x86E1 0x86F7 suena_algo  TSTBGM: si la musica suena todavia. No la llama nadie
+L 0x86F7 busca_fm  Busca un FM-PAC en todas las ranuras
+86FF las ranuras con subranuras, una a una
+870B en 0x4019, la A de «PAC2OPLL». El MSX-MUSIC que va dentro del ordenador dice «APRLOPLL», con una P ahi, y no lo encuentra
+D 0x8742 0x875A bios_sueltas  CHGSND y otra llamada a la BIOS, que no usa nadie
+L 0x875A psg_prepara  GICINI de la BIOS
+L 0x8766 psg_pon  WRTPSG de la BIOS: registro A, valor E
+D 0x8772 0x8798 bios_sueltas_2  Tres llamadas mas a RDPSG y WRTPSG que no usa nadie
+806D dos bytes por musica
+8079 las vueltas
+82A5 tres voces
+82AD dos bytes por voz; la primera es la del ritmo
+82BC desplazamiento desde el principio de la musica
+82CE una nota que acaba ya
+82D7 a todo volumen
+82F0 0 vueltas vale por 0xFF: sin fin
+831A tres voces
+8323 un cuadro menos
+832D se ha acabado?
+8338 el paso siguiente de la envolvente
+833D 0x80: se queda en el ultimo
+8347 un paso atras
+8366 lo que sube o baja
+836B por debajo de cero: se queda en cero
+8385 R#8, R#9 o R#10 del PSG
+839D el byte
+83B2 el volumen, a cero
+83C7 dos bytes por nota
+83D9 el tono fino: R#0, 2 o 4
+83E3 y el grueso
+83F0 la envolvente, desde el principio
+83FA su primer paso
+8405 volumen mas envolvente
+8412 -1: la suma empieza ahi
+842A el byte de la duracion
+8435 0xFF: sigue sumando en el byte siguiente
+8442 0x60 es el maximo: 15
+8463 dieciseis bytes por envolvente
+8491 las tres voces, calladas
+84B1 0xFF: sin contar vueltas
+84BD se acabaron
+84C2 las tres voces
+84D5 sin nota
+84ED trece bytes por voz
+8502 el tono del canal A?
+8507 o su volumen?
+8510 lo tiene un efecto: la musica no lo toca
+851B dos bytes por efecto
+8549 se acabo la espera
+8557 el tono resbala
+856A una nota?
+857B la 0 es silencio
+858D el tono fino
+8595 y el grueso, a cero: solo salen notas agudas
+859E el volumen
+85AB el ruido, la mitad de la nota
+85B6 lo que espera
+85F9 0x18: nada
+860C 1: tono y ruido
+861A 2: solo ruido
+866F E bytes
+8689 INIOPL
+869F MSTART: A, las vueltas
+86B6 MSTOP
+86D9 OPLDRV
+86FC si la ranura tiene subranuras
+870C la segunda letra de la marca
+8717 la subranura siguiente
+871D la ranura, limpia
+8730 las cuatro ranuras
+8736 la ranura, para CALSLT
+873D hay FM-PAC
+875A GICINI
+8766 WRTPSG

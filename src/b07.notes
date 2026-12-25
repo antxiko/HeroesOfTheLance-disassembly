@@ -1,0 +1,36 @@
+B 0x6000 ===== BANCO 0x07: piezas de decorado =====
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x6067 pieza_0A_2  Pieza de decorado 0x0A: 12 x 114 puntos, dos bits por punto (sigue)
+D 0x6067 0x60D3 pieza_0B  Pieza de decorado 0x0B: 48 x 9 puntos, dos bits por punto
+F 0x6067 12
+D 0x60D3 0x613F pieza_0C  Pieza de decorado 0x0C: 48 x 9 puntos, dos bits por punto
+F 0x60D3 12
+D 0x613F 0x61AB pieza_0D  Pieza de decorado 0x0D: 48 x 9 puntos, dos bits por punto
+F 0x613F 12
+D 0x61AB 0x6217 pieza_0E  Pieza de decorado 0x0E: 48 x 9 puntos, dos bits por punto
+F 0x61AB 12
+D 0x6217 0x636D pieza_0F  Pieza de decorado 0x0F: 12 x 114 puntos, dos bits por punto
+F 0x6217 3
+D 0x636D 0x64C3 pieza_10  Pieza de decorado 0x10: 12 x 114 puntos, dos bits por punto
+F 0x636D 3
+D 0x64C3 0x6A1B pieza_11  Pieza de decorado 0x11: 48 x 114 puntos, dos bits por punto
+F 0x64C3 12
+D 0x6A1B 0x6B71 pieza_12  Pieza de decorado 0x12: 12 x 114 puntos, dos bits por punto
+F 0x6A1B 3
+D 0x6B71 0x70C9 pieza_13  Pieza de decorado 0x13: 48 x 114 puntos, dos bits por punto
+F 0x6B71 12
+D 0x70C9 0x7621 pieza_14  Pieza de decorado 0x14: 48 x 114 puntos, dos bits por punto
+F 0x70C9 12
+D 0x7621 0x7777 pieza_15  Pieza de decorado 0x15: 12 x 114 puntos, dos bits por punto
+F 0x7621 3
+D 0x7777 0x7A23 pieza_16  Pieza de decorado 0x16: 24 x 114 puntos, dos bits por punto
+F 0x7777 6
+D 0x7A23 0x7BBB pieza_17  Pieza de decorado 0x17: 24 x 68 puntos, dos bits por punto
+F 0x7A23 6
+D 0x7BBB 0x7D5F pieza_18  Pieza de decorado 0x18: 24 x 70 puntos, dos bits por punto
+F 0x7BBB 6
+D 0x7D5F 0x7F03 pieza_19  Pieza de decorado 0x19: 24 x 70 puntos, dos bits por punto
+F 0x7D5F 6
+D 0x7F03 0x8000 pieza_1A  Pieza de decorado 0x1A: 24 x 70 puntos, dos bits por punto
+F 0x7F03 6
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

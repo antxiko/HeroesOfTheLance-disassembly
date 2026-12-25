@@ -1,0 +1,391 @@
+B 0xC000 ===== EN RAM: cambiar de pagina, la interrupcion, pintar salas, dibujos y letras, descomprimir y la RAM de pila =====
+L 0xC000 r_lejos
+L 0xC003 r_texto_seguido  Escribe el texto cuyo numero hay en (HL), con su sitio
+L 0xC006 r_dibujo
+L 0xC009 r_pantalla
+L 0xC00C r_musica
+L 0xC00F r_espera_vdp
+L 0xC012 r_efecto
+L 0xC015 r_calla
+L 0xC018 r_cuadro
+L 0xC01B r_musica_fase
+L 0xC01E r_texto  Escribe el texto cuyo numero hay en (HL), sin sitio
+L 0xC021 r_letra
+L 0xC024 r_clase_monstruo
+L 0xC027 r_borra_letra
+L 0xC02A r_cuadro_aqui
+L 0xC02D r_escribe
+L 0xC030 r_escribe_aqui
+L 0xC033 r_copia_texto
+L 0xC036 r_records
+L 0xC039 lejos  Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C03F las de antes, a la pila
+C048 aqui se vuelve
+L 0xC050 le_vuelta  Pone las paginas que habia
+L 0xC05E pon_en_4000  La pagina de 16 KB A, en 0x4000: dos bancos seguidos
+L 0xC06F pon_en_8000  La pagina de 16 KB A, en 0x8000
+L 0xC080 pon_ranura  Pone la ranura A en la pagina E: ENASLT, pero propio
+C08F con subranuras?
+L 0xC0A4 mascara  Los dos bits de la pagina E y su mascara
+L 0xC0B8 ram_dentro  RAM en 0x4000-0xBFFF, en lugar del cartucho
+L 0xC0D9 ram_fuera  Vuelve el cartucho a 0x4000-0xBFFF
+L 0xC0FA bios_dentro  La BIOS en 0x0000
+L 0xC113 bios_fuera  RAM en 0x0000
+L 0xC12C pinta_sala  Pinta el decorado de la sala en la RAM de 0x0200, y lo pasa a cuatro bits
+C12F 44.640 bytes a cero: 120 columnas de 372
+C151 cada ficha del decorado: columna y lista de piezas
+C188 y de paso, a ver si hay encuentro
+L 0xC18E pieza  Una pieza: 0xFF, encima de lo que haya; 0xFE, borra un hueco; otra, tal cual
+L 0xC1E8 sitio_en_sala  De columna C y linea B a direccion: 372 bytes por columna, 3 por linea
+L 0xC20C copia_pieza  Copia D filas de E trozos de tres bytes
+L 0xC238 trae_pieza  Trae a la RAM el dibujo de la pieza A
+L 0xC271 junta_pieza  Lo mismo, con OR
+L 0xC2AA parte_columnas  Cada columna de 12 puntos se parte en dos de 6: 186 bytes cada una
+L 0xC2DD mitad_izquierda  Tres puntos a la mitad: un byte y medio por linea
+L 0xC307 mitad_derecha
+D 0xC332 0xC341 una_columna  Pinta una columna suelta; no la llama nadie
+L 0xC341 encuadra  La camara, centrada en el heroe sin salirse de la sala, y pinta las 40 columnas
+L 0xC35E pinta_vista  Pinta 40 columnas desde la A en la pagina del fondo limpio
+L 0xC376 dir_columna  A x 186 + 0x0200
+L 0xC38D trae_columna  Trae los 186 bytes de la columna
+L 0xC3A2 a_cuatro_bits  De dos bits por punto a cuatro: 372 bytes
+L 0xC3D8 pon_columna_fondo  Escribe la columna A en la VRAM, 124 lineas
+L 0xC42C cambia_pagina  En la interrupcion: enseña la pagina recien pintada
+C42F bit 0: hay cambio pendiente
+C443 pero no mientras el VDP copia
+C467 R#2
+C47E y a pintar en la otra
+L 0xC48A estado_vdp  Lee S#2
+L 0xC4B6 espera_vdp  Espera a que el VDP acabe
+L 0xC4BE dibujo_de_lista  Pagina, direccion y bytes del dibujo A de la lista (HL); el bit 7 le da la vuelta
+L 0xC4F4 lista_del_heroe  La lista de dibujos del que va delante, y a que altura van sus pies
+L 0xC547 interrupcion  El juego atiende asi la interrupcion: sonido, contador, y cambio de pagina
+C54C y los registros de repuesto
+C55E la BIOS, para que CALSLT funcione
+C576 el banco 0x2E
+C581 de verdad esta puesto?
+C5BF y la RAM, si estaba
+C5D9 ha pasado un cuadro
+C5F9 leer S#0 quita la interrupcion
+D 0xC60D 0xC614 musica_fase  La musica de cada fase: 2, 2, 3, 5, 6, 7 y 7
+L 0xC614 pide_empezar  Orden 1: prepara el sonido
+L 0xC61B musica_de_sala  La musica de la fase A
+L 0xC628 pon_musica_ram  Orden 2: la musica A, B vueltas
+L 0xC633 pon_efecto_ram  Orden 3: el efecto A
+L 0xC63C calla_ram  Orden 4: calla la musica
+L 0xC641 manda_orden  Pone el banco del sonido y hace la orden del bufer
+L 0xC6C1 borra_letra  Borra el hueco de una letra
+L 0xC6E0 letra_ram  Escribe la letra A: las del cartucho, o las japonesas de la BIOS
+C6E4 desde 0x86, las de la BIOS
+C70B ocho bytes por letra
+L 0xC723 le_expande
+L 0xC73B le_fila  De un bit por punto a cuatro: ocho puntos
+L 0xC787 le_pinta  Mezcla la letra con lo que haya y la escribe
+L 0xC7AA le_linea
+L 0xC869 le_en_negro
+L 0xC8B8 texto_sin_sitio  Como C8C2, pero sigue donde estaba
+L 0xC8C2 texto  Escribe el texto cuyo numero hay en (HL), en el idioma elegido
+L 0xC8CC copia_texto  Lo copia al bufer en lugar de escribirlo
+C8E3 cuatro bytes por texto
+C8E9 japones?
+C8FA el operando de este `call` lo cambian C8B8, C8C2 y C8CC
+L 0xC8D4 tx_sigue
+L 0xC905 escribe  Los dos primeros bytes: columna y linea
+L 0xC912 escribe_aqui  Letra a letra; 0x0D baja nueve lineas; 0, el final
+L 0xC938 ct_copia  Mete el texto en la lista de un menu
+L 0xC956 cuadro_dos_paginas  Pinta el dibujo rectangular A en las dos paginas
+L 0xC96D cuadro_ram  Pinta el dibujo rectangular A en la columna y linea de 0xD6AC
+C988 siete bytes por dibujo
+L 0xC9A8 cu_linea
+L 0xC9F7 clase_monstruo  De que clase es el monstruo A de los 102
+L 0xCA1D guarda_partida  Guarda 0x1C01 bytes de RAM, desde 0xD200, en la RAM de pila
+CA21 el banco 0x40 es la RAM de pila
+CA32 0x53: hay partida guardada
+L 0xCA39 recupera_partida  Si hay partida, la trae
+CA46 si no, nada
+CA4A las ranuras no se tocan
+CA52 y la tabla de records de ahora se queda en la RAM de pila
+L 0xCA75 pi_sale
+L 0xCA7E records_ram  A = 0, guarda los records; otro, los trae si los hay
+CA96 0x56: hay records
+L 0xCAA9 borra_pila  Llena de 0xFF los 8 KB de la RAM de pila
+L 0xCAC2 apunta_dibujo  Mete en la lista el dibujo A de la lista HL, en la columna D y linea E
+L 0xCADF pinta_lista  Pinta todos los dibujos de la lista, del ultimo al primero: el heroe queda encima
+L 0xCB45 pinta_dibujo  Pinta un dibujo con transparencia: cada linea se lee de la VRAM, se mezcla y se escribe
+CB45 los dos primeros bytes: cuanto baja y cuantas lineas
+CB66 bit 7: del reves
+CB70 fuera de la ventana no pinta: por arriba, menos de 6
+CB78 por abajo, 0xCE; con el letrero o el heroe, 0x82
+CBA3 recorta por la izquierda
+CBB7 y por la derecha
+CC02 lee la linea
+CC1A el byte 0 deja ver el fondo; dos puntos a la vez
+CC4A y la escribe
+L 0xCC65 pd_del_reves
+D 0xCD64 0xCE64 giro_de_puntos  Un byte con sus dos puntos cambiados: aqui, los 256
+F 0xCD64 16
+L 0xCE64 pantalla  Descomprime la pantalla A en la RAM y la pinta en la columna y linea DE
+L 0xCEC7 baja_a_ram  Baja lo comprimido a la RAM de 0x0200, de 2 en 2 KB
+L 0xCF0C copia
+L 0xCF13 descomprime  Repeticiones de lo ya visto, series de grupos y trozos tal cual
+L 0xCF1D prepara_ventana  2 KB a cero
+L 0xCF36 de_empieza
+L 0xCF44 de_orden  Una orden; se para en 0xB800
+CF62 10: de 1 a 64 bytes tal cual
+CF76 11: un grupo de 1 a 4 bytes, repetido
+L 0xCFBA de_atras  0: hasta 17 bytes de la ventana de 2 KB
+L 0xD00E de_a_ventana  Apunta el byte en la ventana
+L 0xD02D llena
+C040 D, la pagina para 0x4000
+C044 E, la pagina para 0x8000
+C04C y `ret` salta a la rutina, con sus registros de verdad
+C053 L era 0xD206 y H, 0xD207
+C063 pagina x 2: el primer banco de 8 KB
+C068 y el segundo
+C079 el segundo banco
+C082 solo las paginas 0, 1 y 2
+C088 cambia los dos bits de esa pagina en el puerto de ranuras
+C08E bit 7 de la ranura: tiene subranuras
+C092 la subranura, a los bits 0 y 1
+C099 el registro de subranuras se lee al reves
+C09F y las de las demas paginas, como estaban
+C0A5 la ranura
+C0A9 mascara de dos bits
+C0AB por cada pagina, dos bits mas arriba
+C100 el bit 0 fuera
+C119 y dentro otra vez
+C132 el truco del LDIR
+C145 las paginas 1 y 2: salas, piezas y listas
+C156 la columna, en C
+C15E cada pieza de la lista
+C163 la columna vale para toda la lista
+C16A la ficha siguiente
+C16D la pagina 0
+C179 y la 0x1F
+C196 la linea
+C1A5 la pieza, detras del 0xFF
+C1B4 0xFE: hace de cero un dibujo en blanco
+C1B5 el ancho, menos uno
+C1B8 las filas
+C1C9 1.380 bytes en blanco
+C1E3 las paginas de las listas, otra vez
+C1EE linea x 3
+C1F6 columna x 4
+C1FE x 128 - 4 = x 124
+C203 y por 3: 372
+C209 mas la linea
+C215 tres bytes: 12 puntos
+C21D ha hecho todas las columnas?
+C221 372 - 3: la columna de al lado
+C22D la linea siguiente
+C233 y todas las filas
+C23E por siete: el ancho de la ficha
+C249 la pagina
+C24E la direccion
+C252 los bytes
+C254 el ancho y las filas, a los registros de repuesto
+C25E la pagina siguiente, por si el dibujo la cruza
+C26C el dibujo se trae con el cartucho puesto y se pinta con la RAM
+C27E se suma a lo que habia
+C293 la columna de al lado
+C2B0 la primera columna
+C2BB una columna de 12 puntos, al bufer
+C2D2 y vuelve partida en dos
+C2D5 todas las de la sala
+C2E4 la mitad izquierda se deja 372 bytes mas alla
+C2E8 cada seis bytes (dos lineas), tres
+C2EE el RLD mete el medio byte
+C30B y la derecha, detras
+C346 la casilla del heroe
+C34B las 20 primeras: la camara, a la izquierda del todo
+C355 ni mas alla del final de la sala
+C359 menos las 40 que se ven
+C36E la columna de pantalla siguiente
+C372 y la de la sala
+C382 x 62
+C387 y por 3: 186
+C38B desde 0x0200
+C3A9 el bufer de salida, detras
+C3B4 cuatro puntos de dos bits en cada byte
+C3BD el segundo punto
+C3BF los dos primeros, en un byte
+C3C5 y los otros dos
+C3D9 columna x 3: 6 puntos son tres bytes
+C3DB y cuatro de margen
+C3E0 linea 6 de la pagina 0
+C3EB el bufer que acaba de llenar a_cuatro_bits
+C424 una linea mas abajo
+C427 124 lineas
+C448 S#2
+C45A el VDP sigue con una orden
+C45E ya no queda cambio por hacer
+C462 la pagina que se acaba de pintar
+C46A R#2 = pagina x 32 + 31
+C486 y la BIOS lo sabe
+C49C S#2
+C4B9 bit 0: ocupado
+C4C2 A, con su bit de darle la vuelta, para CB45
+C4C8 las listas estan en las paginas 1 y 2
+C4D4 los dos primeros bytes de la lista no cuentan
+C4D9 sin el bit 7
+C4E3 cinco bytes por dibujo
+C4E5 la pagina
+C4EF los dibujos se leen en 0x4000
+C4FB las ocho listas de los heroes
+C50F el ancho, en trozos
+C516 el alto: los pies, en la linea 0x73
+C52C pagina 0
+C537 y pagina 0x1F
+C547 aqui llega desde 0x0038
+C584 0xC3: el `jp` del principio del banco 0x2E
+C58C sin sonido, no se llama
+C5A9 las paginas que habia
+C5C4 estaba la RAM puesta?
+C5E1 las cuentas atras de `espera_cuadros`
+C5FA y con leerlo baja la interrupcion
+C617 1
+C621 la tabla de las fases
+C626 sin fin
+C62B 2
+C62E la musica
+C630 las vueltas
+C636 3
+C639 el efecto
+C63F 4
+C648 lo que hay puesto, para dejarlo igual
+C662 de verdad esta el banco del sonido?
+C66D sin sonido
+C672 orden 1
+C67D orden 2
+C68B orden 3
+C697 orden 4
+C6AE la BIOS o la RAM en 0000
+C6B4 la RAM en 4000 y 8000
+C6D0 64 puntos del color del pergamino
+C6EC ocho bytes por letra
+C70D por dos, y luego por cuatro
+C71E las letras, en B0F7
+C72F negro: aqui, mascara
+C735 el color en los dos medios bytes
+C73D una linea: un byte, ocho puntos
+C741 cada bit, un punto: dos en cada byte
+C750 los dos siguientes
+C75F otros dos
+C76E y los ultimos
+C78C columna x 4 + 4
+C79A la pagina que se pinta
+C7E2 lee los ocho puntos que hay
+C7F1 los dos puntos vacios: se queda lo de debajo
+C7F8 el de la derecha, vacio
+C800 el de la izquierda, vacio
+C808 lo de debajo donde no hay letra
+C809 y la letra encima
+C80F los dos siguientes
+C826 lo mismo
+C82D los dos siguientes
+C844 lo mismo
+C84B y los dos ultimos
+C862 lo mismo
+C86A en negro: borra donde hay letra
+C8A5 escribe los ocho puntos
+C8AD ocho lineas
+C8B9 sin columna ni linea
+C8C3 con columna y linea
+C8CD y a la lista
+C8E4 cuatro bytes por texto
+C8F3 el segundo puntero: el japones
+C909 el margen, para los saltos de linea
+C90D la linea
+C914 0: el final
+C916 0x0D: salto de linea
+C91D nueve lineas mas abajo
+C932 ocho puntos a la derecha
+C942 busca el cero
+C945 cuanto mide
+C94E y lo copia entero
+C95C primero en la pagina 1
+C967 y luego en la 2
+C976 siete bytes por dibujo
+C98D la pagina
+C991 la direccion
+C995 los bytes
+C99A el ancho y las filas
+C9A1 se leen en 0x4000
+C9D8 una fila entera
+C9DF la linea de abajo
+C9FE las paginas 0 y 0x1F
+CA0C tres bytes por monstruo
+CA0F el primero, la clase
+CA30 7.169 bytes, de 0xD200 a 0xEE00
+CA43 la marca
+CA5B los records de ahora, a su sitio en la copia
+CA62 y toda la copia, a la RAM
+CA94 A = 0: guardar
+CA9D trae en vez de llevar
+CABC 0xFF: ni marcas ni nada
+CAC4 0xFF no se pinta
+CACA la lista a la que pertenece
+CACE que dibujo
+CAD0 la columna
+CAD2 y la linea
+CAE9 cinco bytes por dibujo
+CAF4 quedan?
+CAFE el dibujo
+CB03 0xFF: hueco
+CB0E la casilla
+CB12 seis puntos por casilla
+CB18 la linea
+CB20 el cartucho, como estaba
+CB3B cinco bytes atras
+CB46 seis lineas de margen de arriba
+CB4A cuantas lineas tiene
+CB62 la tabla de girar, que luego no usa: gira con `rrca`
+CB69 el bit de darle la vuelta
+CB7F salta la linea entera
+CB8C el hueco de la izquierda
+CB90 los bytes de la linea
+CB98 linea vacia
+CBAF lo que se queda fuera
+CBC0 lo que cabe
+CBD2 nada que pintar
+CC1B transparente
+CC45 el bit de escribir
+CC53 la linea siguiente
+CC7E la columna, desde el otro lado
+CC9D el dibujo se lee de derecha a izquierda
+CD18 los dos puntos del byte, cambiados
+CD1C transparente
+CD54 la linea siguiente
+CE6C la columna y la linea
+CE7F cinco bytes por pantalla
+CE8A la pagina
+CE9E la baja a 0x0200
+CEAC del derecho
+CEB1 y la pinta como un dibujo mas
+CECF quedan mas de 2 KB?
+CEE1 los trae con el cartucho puesto
+CEEE y los deja con la RAM
+CF15 el largo de lo comprimido
+CF2D la ventana, a cero
+CF36 donde acaba
+CF44 ha llenado la RAM hasta 0xB800?
+CF48 se ha acabado lo comprimido?
+CF5A que orden es?
+CF66 de 1 a 64
+CF6A un byte tal cual
+CF77 bit 5: la cuenta, de 11 bits
+CF83 si no, de 3 bits
+CF8C dos veces mas
+CF90 de cuantos es el grupo, menos uno
+CF94 el grupo entero
+CFAD las veces
+CFB9 y salta el grupo
+CFBD doce bits: cuanto hacia atras
+CFCE restarlo es sumar el contrario
+CFDF la ventana da la vuelta a los 2 KB
+CFE8 de 2 a 17
+CFF0 un byte de la ventana
+CFF9 da la vuelta
+D004 y ahora se apuntan
+D00E por donde va la ventana
+D01D da la vuelta

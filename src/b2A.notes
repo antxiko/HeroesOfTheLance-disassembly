@@ -1,0 +1,181 @@
+B 0x4000 ===== BANCO 0x2A: objetos y efectos =====
+# --- DATOS (tools/datos.py) ---
+D 0x4000 0x4042 cosas_78  objetos y efectos, dibujo 0x78: 14 filas; de cada una, hueco, bytes y puntos
+F 0x4000 16
+D 0x4042 0x408A cosas_79  objetos y efectos, dibujo 0x79: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4042 16
+D 0x408A 0x40CD cosas_7A  objetos y efectos, dibujo 0x7A: 15 filas; de cada una, hueco, bytes y puntos
+F 0x408A 16
+D 0x40CD 0x4124 cosas_7B  objetos y efectos, dibujo 0x7B: 16 filas; de cada una, hueco, bytes y puntos
+F 0x40CD 16
+D 0x4124 0x4166 cosas_7C  objetos y efectos, dibujo 0x7C: 14 filas; de cada una, hueco, bytes y puntos
+F 0x4124 16
+D 0x4166 0x41AE cosas_7D  objetos y efectos, dibujo 0x7D: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4166 16
+D 0x41AE 0x420F cosas_7E  objetos y efectos, dibujo 0x7E: 15 filas; de cada una, hueco, bytes y puntos
+F 0x41AE 16
+D 0x420F 0x4273 cosas_7F  objetos y efectos, dibujo 0x7F: 16 filas; de cada una, hueco, bytes y puntos
+F 0x420F 16
+D 0x4273 0x42BC cosas_80  objetos y efectos, dibujo 0x80: 14 filas; de cada una, hueco, bytes y puntos
+F 0x4273 16
+D 0x42BC 0x4320 cosas_81  objetos y efectos, dibujo 0x81: 16 filas; de cada una, hueco, bytes y puntos
+F 0x42BC 16
+D 0x4320 0x4381 cosas_82  objetos y efectos, dibujo 0x82: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4320 16
+D 0x4381 0x43E5 cosas_83  objetos y efectos, dibujo 0x83: 16 filas; de cada una, hueco, bytes y puntos
+F 0x4381 16
+D 0x43E5 0x442E cosas_84  objetos y efectos, dibujo 0x84: 14 filas; de cada una, hueco, bytes y puntos
+F 0x43E5 16
+D 0x442E 0x4492 cosas_85  objetos y efectos, dibujo 0x85: 16 filas; de cada una, hueco, bytes y puntos
+F 0x442E 16
+D 0x4492 0x44C3 cosas_86  objetos y efectos, dibujo 0x86: 11 filas; de cada una, hueco, bytes y puntos
+F 0x4492 16
+D 0x44C3 0x44F8 cosas_87  objetos y efectos, dibujo 0x87: 12 filas; de cada una, hueco, bytes y puntos
+F 0x44C3 16
+D 0x44F8 0x452B cosas_88  objetos y efectos, dibujo 0x88: 13 filas; de cada una, hueco, bytes y puntos
+F 0x44F8 16
+D 0x452B 0x455D cosas_89  objetos y efectos, dibujo 0x89: 12 filas; de cada una, hueco, bytes y puntos
+F 0x452B 16
+D 0x455D 0x458E cosas_8A  objetos y efectos, dibujo 0x8A: 11 filas; de cada una, hueco, bytes y puntos
+F 0x455D 16
+D 0x458E 0x45C3 cosas_8B  objetos y efectos, dibujo 0x8B: 12 filas; de cada una, hueco, bytes y puntos
+F 0x458E 16
+D 0x45C3 0x45F6 cosas_8C  objetos y efectos, dibujo 0x8C: 13 filas; de cada una, hueco, bytes y puntos
+F 0x45C3 16
+D 0x45F6 0x4628 cosas_8D  objetos y efectos, dibujo 0x8D: 12 filas; de cada una, hueco, bytes y puntos
+F 0x45F6 16
+D 0x4628 0x4686 cosas_8E  objetos y efectos, dibujo 0x8E: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4628 16
+D 0x4686 0x46D0 cosas_8F  objetos y efectos, dibujo 0x8F: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4686 16
+D 0x46D0 0x4721 cosas_90  objetos y efectos, dibujo 0x90: 15 filas; de cada una, hueco, bytes y puntos
+F 0x46D0 16
+D 0x4721 0x477D cosas_91  objetos y efectos, dibujo 0x91: 16 filas; de cada una, hueco, bytes y puntos
+F 0x4721 16
+D 0x477D 0x47DB cosas_92  objetos y efectos, dibujo 0x92: 15 filas; de cada una, hueco, bytes y puntos
+F 0x477D 16
+D 0x47DB 0x4825 cosas_93  objetos y efectos, dibujo 0x93: 15 filas; de cada una, hueco, bytes y puntos
+F 0x47DB 16
+D 0x4825 0x4876 cosas_94  objetos y efectos, dibujo 0x94: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4825 16
+D 0x4876 0x48D2 cosas_95  objetos y efectos, dibujo 0x95: 16 filas; de cada una, hueco, bytes y puntos
+F 0x4876 16
+D 0x48D2 0x4928 cosas_96  objetos y efectos, dibujo 0x96: 16 filas; de cada una, hueco, bytes y puntos
+F 0x48D2 16
+D 0x4928 0x4984 cosas_97  objetos y efectos, dibujo 0x97: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4928 16
+D 0x4984 0x49E7 cosas_98  objetos y efectos, dibujo 0x98: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4984 16
+D 0x49E7 0x4A28 cosas_99  objetos y efectos, dibujo 0x99: 13 filas; de cada una, hueco, bytes y puntos
+F 0x49E7 16
+D 0x4A28 0x4A7E cosas_9A  objetos y efectos, dibujo 0x9A: 16 filas; de cada una, hueco, bytes y puntos
+F 0x4A28 16
+D 0x4A7E 0x4ADA cosas_9B  objetos y efectos, dibujo 0x9B: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4A7E 16
+D 0x4ADA 0x4B3D cosas_9C  objetos y efectos, dibujo 0x9C: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4ADA 16
+D 0x4B3D 0x4B7E cosas_9D  objetos y efectos, dibujo 0x9D: 13 filas; de cada una, hueco, bytes y puntos
+F 0x4B3D 16
+D 0x4B7E 0x4BBF cosas_9E  objetos y efectos, dibujo 0x9E: 14 filas; de cada una, hueco, bytes y puntos
+F 0x4B7E 16
+D 0x4BBF 0x4C16 cosas_9F  objetos y efectos, dibujo 0x9F: 16 filas; de cada una, hueco, bytes y puntos
+F 0x4BBF 16
+D 0x4C16 0x4C56 cosas_A0  objetos y efectos, dibujo 0xA0: 13 filas; de cada una, hueco, bytes y puntos
+F 0x4C16 16
+D 0x4C56 0x4C9A cosas_A1  objetos y efectos, dibujo 0xA1: 13 filas; de cada una, hueco, bytes y puntos
+F 0x4C56 16
+D 0x4C9A 0x4CDB cosas_A2  objetos y efectos, dibujo 0xA2: 14 filas; de cada una, hueco, bytes y puntos
+F 0x4C9A 16
+D 0x4CDB 0x4D32 cosas_A3  objetos y efectos, dibujo 0xA3: 16 filas; de cada una, hueco, bytes y puntos
+F 0x4CDB 16
+D 0x4D32 0x4D72 cosas_A4  objetos y efectos, dibujo 0xA4: 13 filas; de cada una, hueco, bytes y puntos
+F 0x4D32 16
+D 0x4D72 0x4DB6 cosas_A5  objetos y efectos, dibujo 0xA5: 13 filas; de cada una, hueco, bytes y puntos
+F 0x4D72 16
+D 0x4DB6 0x4E16 cosas_A6  objetos y efectos, dibujo 0xA6: 16 filas; de cada una, hueco, bytes y puntos
+F 0x4DB6 16
+D 0x4E16 0x4E60 cosas_A7  objetos y efectos, dibujo 0xA7: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4E16 16
+D 0x4E60 0x4EB1 cosas_A8  objetos y efectos, dibujo 0xA8: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4E60 16
+D 0x4EB1 0x4F0B cosas_A9  objetos y efectos, dibujo 0xA9: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4EB1 16
+D 0x4F0B 0x4F6B cosas_AA  objetos y efectos, dibujo 0xAA: 16 filas; de cada una, hueco, bytes y puntos
+F 0x4F0B 16
+D 0x4F6B 0x4FB5 cosas_AB  objetos y efectos, dibujo 0xAB: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4F6B 16
+D 0x4FB5 0x5006 cosas_AC  objetos y efectos, dibujo 0xAC: 15 filas; de cada una, hueco, bytes y puntos
+F 0x4FB5 16
+D 0x5006 0x5060 cosas_AD  objetos y efectos, dibujo 0xAD: 15 filas; de cada una, hueco, bytes y puntos
+F 0x5006 16
+D 0x5060 0x50A2 cosas_AE  objetos y efectos, dibujo 0xAE: 13 filas; de cada una, hueco, bytes y puntos
+F 0x5060 16
+D 0x50A2 0x50EE cosas_AF  objetos y efectos, dibujo 0xAF: 14 filas; de cada una, hueco, bytes y puntos
+F 0x50A2 16
+D 0x50EE 0x5134 cosas_B0  objetos y efectos, dibujo 0xB0: 13 filas; de cada una, hueco, bytes y puntos
+F 0x50EE 16
+D 0x5134 0x517F cosas_B1  objetos y efectos, dibujo 0xB1: 15 filas; de cada una, hueco, bytes y puntos
+F 0x5134 16
+D 0x517F 0x51C1 cosas_B2  objetos y efectos, dibujo 0xB2: 13 filas; de cada una, hueco, bytes y puntos
+F 0x517F 16
+D 0x51C1 0x520D cosas_B3  objetos y efectos, dibujo 0xB3: 14 filas; de cada una, hueco, bytes y puntos
+F 0x51C1 16
+D 0x520D 0x5253 cosas_B4  objetos y efectos, dibujo 0xB4: 13 filas; de cada una, hueco, bytes y puntos
+F 0x520D 16
+D 0x5253 0x529E cosas_B5  objetos y efectos, dibujo 0xB5: 15 filas; de cada una, hueco, bytes y puntos
+F 0x5253 16
+D 0x529E 0x52D6 cosas_B6  objetos y efectos, dibujo 0xB6: 12 filas; de cada una, hueco, bytes y puntos
+F 0x529E 16
+D 0x52D6 0x5321 cosas_B7  objetos y efectos, dibujo 0xB7: 13 filas; de cada una, hueco, bytes y puntos
+F 0x52D6 16
+D 0x5321 0x536C cosas_B8  objetos y efectos, dibujo 0xB8: 13 filas; de cada una, hueco, bytes y puntos
+F 0x5321 16
+D 0x536C 0x53B1 cosas_B9  objetos y efectos, dibujo 0xB9: 12 filas; de cada una, hueco, bytes y puntos
+F 0x536C 16
+D 0x53B1 0x53E9 cosas_BA  objetos y efectos, dibujo 0xBA: 12 filas; de cada una, hueco, bytes y puntos
+F 0x53B1 16
+D 0x53E9 0x5434 cosas_BB  objetos y efectos, dibujo 0xBB: 13 filas; de cada una, hueco, bytes y puntos
+F 0x53E9 16
+D 0x5434 0x547F cosas_BC  objetos y efectos, dibujo 0xBC: 13 filas; de cada una, hueco, bytes y puntos
+F 0x5434 16
+D 0x547F 0x54C4 cosas_BD  objetos y efectos, dibujo 0xBD: 12 filas; de cada una, hueco, bytes y puntos
+F 0x547F 16
+D 0x54C4 0x550F cosas_BE  objetos y efectos, dibujo 0xBE: 18 filas; de cada una, hueco, bytes y puntos
+F 0x54C4 16
+D 0x550F 0x554C cosas_BF  objetos y efectos, dibujo 0xBF: 15 filas; de cada una, hueco, bytes y puntos
+F 0x550F 16
+D 0x554C 0x558A cosas_C0  objetos y efectos, dibujo 0xC0: 15 filas; de cada una, hueco, bytes y puntos
+F 0x554C 16
+D 0x558A 0x55D5 cosas_C1  objetos y efectos, dibujo 0xC1: 18 filas; de cada una, hueco, bytes y puntos
+F 0x558A 16
+D 0x55D5 0x5612 cosas_C2  objetos y efectos, dibujo 0xC2: 15 filas; de cada una, hueco, bytes y puntos
+F 0x55D5 16
+D 0x5612 0x5650 cosas_C3  objetos y efectos, dibujo 0xC3: 15 filas; de cada una, hueco, bytes y puntos
+F 0x5612 16
+D 0x5650 0x569B cosas_C4  objetos y efectos, dibujo 0xC4: 18 filas; de cada una, hueco, bytes y puntos
+F 0x5650 16
+D 0x569B 0x56D8 cosas_C5  objetos y efectos, dibujo 0xC5: 15 filas; de cada una, hueco, bytes y puntos
+F 0x569B 16
+D 0x56D8 0x5716 cosas_C6  objetos y efectos, dibujo 0xC6: 15 filas; de cada una, hueco, bytes y puntos
+F 0x56D8 16
+D 0x5716 0x5761 cosas_C7  objetos y efectos, dibujo 0xC7: 18 filas; de cada una, hueco, bytes y puntos
+F 0x5716 16
+D 0x5761 0x579E cosas_C8  objetos y efectos, dibujo 0xC8: 15 filas; de cada una, hueco, bytes y puntos
+F 0x5761 16
+D 0x579E 0x57DC cosas_C9  objetos y efectos, dibujo 0xC9: 15 filas; de cada una, hueco, bytes y puntos
+F 0x579E 16
+D 0x57DC 0x5827 cosas_CA  objetos y efectos, dibujo 0xCA: 18 filas; de cada una, hueco, bytes y puntos
+F 0x57DC 16
+D 0x5827 0x5864 cosas_CB  objetos y efectos, dibujo 0xCB: 15 filas; de cada una, hueco, bytes y puntos
+F 0x5827 16
+D 0x5864 0x58A2 cosas_CC  objetos y efectos, dibujo 0xCC: 15 filas; de cada una, hueco, bytes y puntos
+F 0x5864 16
+D 0x58A2 0x59E8 cosas_CD  objetos y efectos, dibujo 0xCD: 36 filas; de cada una, hueco, bytes y puntos
+F 0x58A2 16
+D 0x59E8 0x5C71 cosas_CE  objetos y efectos, dibujo 0xCE: 43 filas; de cada una, hueco, bytes y puntos
+F 0x59E8 16
+D 0x5C71 0x5FA4 cosas_CF  objetos y efectos, dibujo 0xCF: 47 filas; de cada una, hueco, bytes y puntos
+F 0x5C71 16
+D 0x5FA4 0x6000 cosas_D0  objetos y efectos, dibujo 0xD0: 36 filas; de cada una, hueco, bytes y puntos
+F 0x5FA4 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,50 @@
+B 0x6000 ===== BANCO 0x03:  =====
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x607C decorado_3A_2  Decorado de la sala 0x3A: columna y lista de piezas (sigue)
+D 0x607C 0x61E5 decorado_3B  Decorado de la sala 0x3B: columna y lista de piezas
+F 0x607C 3
+D 0x61E5 0x634E decorado_3C  Decorado de la sala 0x3C: columna y lista de piezas
+F 0x61E5 3
+D 0x634E 0x64B7 decorado_3D  Decorado de la sala 0x3D: columna y lista de piezas
+F 0x634E 3
+D 0x64B7 0x6620 decorado_3E  Decorado de la sala 0x3E: columna y lista de piezas
+F 0x64B7 3
+D 0x6620 0x6789 decorado_3F  Decorado de la sala 0x3F: columna y lista de piezas
+F 0x6620 3
+D 0x6789 0x68F2 decorado_40  Decorado de la sala 0x40: columna y lista de piezas
+F 0x6789 3
+D 0x68F2 0x6A5B decorado_41  Decorado de la sala 0x41: columna y lista de piezas
+F 0x68F2 3
+D 0x6A5B 0x6BC4 decorado_42  Decorado de la sala 0x42: columna y lista de piezas
+F 0x6A5B 3
+D 0x6BC4 0x6D2D decorado_43  Decorado de la sala 0x43: columna y lista de piezas
+F 0x6BC4 3
+D 0x6D2D 0x6E96 decorado_44  Decorado de la sala 0x44: columna y lista de piezas
+F 0x6D2D 3
+D 0x6E96 0x6FFF decorado_45  Decorado de la sala 0x45: columna y lista de piezas
+F 0x6E96 3
+D 0x6FFF 0x7168 decorado_46  Decorado de la sala 0x46: columna y lista de piezas
+F 0x6FFF 3
+D 0x7168 0x72D1 decorado_47  Decorado de la sala 0x47: columna y lista de piezas
+F 0x7168 3
+D 0x72D1 0x743A decorado_48  Decorado de la sala 0x48: columna y lista de piezas
+F 0x72D1 3
+D 0x743A 0x75A3 decorado_49  Decorado de la sala 0x49: columna y lista de piezas
+F 0x743A 3
+D 0x75A3 0x770C decorado_4A  Decorado de la sala 0x4A: columna y lista de piezas
+F 0x75A3 3
+D 0x770C 0x7875 decorado_4B  Decorado de la sala 0x4B: columna y lista de piezas
+F 0x770C 3
+D 0x7875 0x79DE decorado_4C  Decorado de la sala 0x4C: columna y lista de piezas
+F 0x7875 3
+D 0x79DE 0x7B47 decorado_4D  Decorado de la sala 0x4D: columna y lista de piezas
+F 0x79DE 3
+D 0x7B47 0x7CB0 decorado_4E  Decorado de la sala 0x4E: columna y lista de piezas
+F 0x7B47 3
+D 0x7CB0 0x7E19 decorado_4F  Decorado de la sala 0x4F: columna y lista de piezas
+F 0x7CB0 3
+D 0x7E19 0x7F82 decorado_50  Decorado de la sala 0x50: columna y lista de piezas
+F 0x7E19 3
+D 0x7F82 0x8000 decorado_51  Decorado de la sala 0x51: columna y lista de piezas
+F 0x7F82 3
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

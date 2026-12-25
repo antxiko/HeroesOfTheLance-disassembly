@@ -1,0 +1,43 @@
+B 0x8000 ===== BANCO 0x20: Baaz, Bozak =====
+# --- DATOS (tools/datos.py) ---
+D 0x8000 0x819A monstruo_1_13  Baaz, dibujo 0x13: 35 filas; de cada una, hueco, bytes y puntos
+F 0x8000 16
+D 0x819A 0x82D8 monstruo_1_14  Baaz, dibujo 0x14: 31 filas; de cada una, hueco, bytes y puntos
+F 0x819A 16
+D 0x82D8 0x838A monstruo_1_15  Baaz, dibujo 0x15: 23 filas; de cada una, hueco, bytes y puntos
+F 0x82D8 16
+D 0x838A 0x843F monstruo_1_16  Baaz, dibujo 0x16: 31 filas; de cada una, hueco, bytes y puntos
+F 0x838A 16
+D 0x843F 0x862E monstruo_2_00  Bozak, dibujo 0x00: 46 filas; de cada una, hueco, bytes y puntos
+F 0x843F 16
+D 0x862E 0x880F monstruo_2_01  Bozak, dibujo 0x01: 46 filas; de cada una, hueco, bytes y puntos
+F 0x862E 16
+D 0x880F 0x89BA monstruo_2_02  Bozak, dibujo 0x02: 46 filas; de cada una, hueco, bytes y puntos
+F 0x880F 16
+D 0x89BA 0x8B87 monstruo_2_03  Bozak, dibujo 0x03: 46 filas; de cada una, hueco, bytes y puntos
+F 0x89BA 16
+D 0x8B87 0x8D5E monstruo_2_04  Bozak, dibujo 0x04: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8B87 16
+D 0x8D5E 0x8F34 monstruo_2_05  Bozak, dibujo 0x05: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8D5E 16
+D 0x8F34 0x90E0 monstruo_2_06  Bozak, dibujo 0x06: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8F34 16
+D 0x90E0 0x92AC monstruo_2_07  Bozak, dibujo 0x07: 46 filas; de cada una, hueco, bytes y puntos
+F 0x90E0 16
+D 0x92AC 0x9484 monstruo_2_08  Bozak, dibujo 0x08: 45 filas; de cada una, hueco, bytes y puntos
+F 0x92AC 16
+D 0x9484 0x9684 monstruo_2_09  Bozak, dibujo 0x09: 45 filas; de cada una, hueco, bytes y puntos
+F 0x9484 16
+D 0x9684 0x988E monstruo_2_0A  Bozak, dibujo 0x0A: 47 filas; de cada una, hueco, bytes y puntos
+F 0x9684 16
+D 0x988E 0x9A82 monstruo_2_0B  Bozak, dibujo 0x0B: 47 filas; de cada una, hueco, bytes y puntos
+F 0x988E 16
+D 0x9A82 0x9C7D monstruo_2_0F  Bozak, dibujo 0x0F: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9A82 16
+D 0x9C7D 0x9E45 monstruo_2_10  Bozak, dibujo 0x10: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9C7D 16
+D 0x9E45 0x9FAA monstruo_2_11  Bozak, dibujo 0x11: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9E45 16
+D 0x9FAA 0xA000 monstruo_2_12  Bozak, dibujo 0x12: 45 filas; de cada una, hueco, bytes y puntos
+F 0x9FAA 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

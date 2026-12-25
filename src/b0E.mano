@@ -1,0 +1,6 @@
+B 0x4000 ===== BANCO 0x0E: piezas de decorado =====
+D 0x5260 0x5263 pieza_8C  La pieza 0x8C: 12 x 1 puntos, en blanco; no la pide ninguna sala
+D 0x5263 0x5323 ceros_5263  Mas ceros
+F 0x5263 16
+D 0x5323 0x6000 libre  Hueco: 0xFF
+F 0x5323 16

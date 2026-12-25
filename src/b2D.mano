@@ -1,0 +1,3 @@
+B 0xA000 ===== BANCO 0x2D: dibujos rectangulares =====
+D 0xBFF0 0xC000 libre  Hueco: 0xFF
+F 0xBFF0 16

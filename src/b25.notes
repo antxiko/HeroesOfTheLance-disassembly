@@ -1,0 +1,42 @@
+B 0xA000 ===== BANCO 0x25: Men, Giant spider, Hatchling =====
+D 0xBFAD 0xC000 libre  Hueco: 0xFF
+F 0xBFAD 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA160 monstruo_8_0F_2  Men, dibujo 0x0F: 45 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0xA160 0xA226 monstruo_9_00  Giant spider, dibujo 0x00: 12 filas; de cada una, hueco, bytes y puntos
+F 0xA160 16
+D 0xA226 0xA2E0 monstruo_9_01  Giant spider, dibujo 0x01: 12 filas; de cada una, hueco, bytes y puntos
+F 0xA226 16
+D 0xA2E0 0xA38C monstruo_9_02  Giant spider, dibujo 0x02: 14 filas; de cada una, hueco, bytes y puntos
+F 0xA2E0 16
+D 0xA38C 0xA437 monstruo_9_03  Giant spider, dibujo 0x03: 13 filas; de cada una, hueco, bytes y puntos
+F 0xA38C 16
+D 0xA437 0xA526 monstruo_9_08  Giant spider, dibujo 0x08: 22 filas; de cada una, hueco, bytes y puntos
+F 0xA437 16
+D 0xA526 0xA602 monstruo_9_09  Giant spider, dibujo 0x09: 16 filas; de cada una, hueco, bytes y puntos
+F 0xA526 16
+D 0xA602 0xA6EC monstruo_9_0A  Giant spider, dibujo 0x0A: 18 filas; de cada una, hueco, bytes y puntos
+F 0xA602 16
+D 0xA6EC 0xA78A monstruo_9_0F  Giant spider, dibujo 0x0F: 13 filas; de cada una, hueco, bytes y puntos
+F 0xA6EC 16
+D 0xA78A 0xAA0E monstruo_10_00  Hatchling, dibujo 0x00: 46 filas; de cada una, hueco, bytes y puntos
+F 0xA78A 16
+D 0xAA0E 0xAC67 monstruo_10_01  Hatchling, dibujo 0x01: 45 filas; de cada una, hueco, bytes y puntos
+F 0xAA0E 16
+D 0xAC67 0xAEAC monstruo_10_02  Hatchling, dibujo 0x02: 46 filas; de cada una, hueco, bytes y puntos
+F 0xAC67 16
+D 0xAEAC 0xB112 monstruo_10_03  Hatchling, dibujo 0x03: 46 filas; de cada una, hueco, bytes y puntos
+F 0xAEAC 16
+D 0xB112 0xB38B monstruo_10_04  Hatchling, dibujo 0x04: 46 filas; de cada una, hueco, bytes y puntos
+F 0xB112 16
+D 0xB38B 0xB5D1 monstruo_10_05  Hatchling, dibujo 0x05: 45 filas; de cada una, hueco, bytes y puntos
+F 0xB38B 16
+D 0xB5D1 0xB81E monstruo_10_06  Hatchling, dibujo 0x06: 46 filas; de cada una, hueco, bytes y puntos
+F 0xB5D1 16
+D 0xB81E 0xBA9C monstruo_10_07  Hatchling, dibujo 0x07: 46 filas; de cada una, hueco, bytes y puntos
+F 0xB81E 16
+D 0xBA9C 0xBD1C monstruo_10_08  Hatchling, dibujo 0x08: 45 filas; de cada una, hueco, bytes y puntos
+F 0xBA9C 16
+D 0xBD1C 0xBFAD monstruo_10_09  Hatchling, dibujo 0x09: 45 filas; de cada una, hueco, bytes y puntos
+F 0xBD1C 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

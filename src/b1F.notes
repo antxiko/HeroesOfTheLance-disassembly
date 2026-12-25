@@ -1,0 +1,40 @@
+B 0x6000 ===== BANCO 0x1F: Baaz =====
+D 0x7F42 0x8000 libre  Hueco: 0xFF
+F 0x7F42 16
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x618D monstruo_1_01_2  Baaz, dibujo 0x01: 39 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0x618D 0x6337 monstruo_1_02  Baaz, dibujo 0x02: 39 filas; de cada una, hueco, bytes y puntos
+F 0x618D 16
+D 0x6337 0x64C3 monstruo_1_03  Baaz, dibujo 0x03: 39 filas; de cada una, hueco, bytes y puntos
+F 0x6337 16
+D 0x64C3 0x6654 monstruo_1_04  Baaz, dibujo 0x04: 38 filas; de cada una, hueco, bytes y puntos
+F 0x64C3 16
+D 0x6654 0x67F0 monstruo_1_05  Baaz, dibujo 0x05: 38 filas; de cada una, hueco, bytes y puntos
+F 0x6654 16
+D 0x67F0 0x698F monstruo_1_06  Baaz, dibujo 0x06: 38 filas; de cada una, hueco, bytes y puntos
+F 0x67F0 16
+D 0x698F 0x6B55 monstruo_1_07  Baaz, dibujo 0x07: 38 filas; de cada una, hueco, bytes y puntos
+F 0x698F 16
+D 0x6B55 0x6CFD monstruo_1_08  Baaz, dibujo 0x08: 39 filas; de cada una, hueco, bytes y puntos
+F 0x6B55 16
+D 0x6CFD 0x6EDF monstruo_1_09  Baaz, dibujo 0x09: 39 filas; de cada una, hueco, bytes y puntos
+F 0x6CFD 16
+D 0x6EDF 0x70BF monstruo_1_0A  Baaz, dibujo 0x0A: 39 filas; de cada una, hueco, bytes y puntos
+F 0x6EDF 16
+D 0x70BF 0x7264 monstruo_1_0B  Baaz, dibujo 0x0B: 37 filas; de cada una, hueco, bytes y puntos
+F 0x70BF 16
+D 0x7264 0x746F monstruo_1_0C  Baaz, dibujo 0x0C: 39 filas; de cada una, hueco, bytes y puntos
+F 0x7264 16
+D 0x746F 0x766A monstruo_1_0D  Baaz, dibujo 0x0D: 39 filas; de cada una, hueco, bytes y puntos
+F 0x746F 16
+D 0x766A 0x788D monstruo_1_0E  Baaz, dibujo 0x0E: 38 filas; de cada una, hueco, bytes y puntos
+F 0x766A 16
+D 0x788D 0x7A27 monstruo_1_0F  Baaz, dibujo 0x0F: 39 filas; de cada una, hueco, bytes y puntos
+F 0x788D 16
+D 0x7A27 0x7BC1 monstruo_1_10  Baaz, dibujo 0x10: 39 filas; de cada una, hueco, bytes y puntos
+F 0x7A27 16
+D 0x7BC1 0x7D80 monstruo_1_11  Baaz, dibujo 0x11: 39 filas; de cada una, hueco, bytes y puntos
+F 0x7BC1 16
+D 0x7D80 0x7F42 monstruo_1_12  Baaz, dibujo 0x12: 39 filas; de cada una, hueco, bytes y puntos
+F 0x7D80 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

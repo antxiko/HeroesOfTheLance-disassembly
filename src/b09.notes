@@ -1,0 +1,66 @@
+B 0xA000 ===== BANCO 0x09: piezas de decorado =====
+D 0xBFC8 0xC000 libre  Hueco: 0xFF
+F 0xBFC8 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA228 pieza_2D_2  Pieza de decorado 0x2D: 48 x 82 puntos, dos bits por punto (sigue)
+D 0xA228 0xA378 pieza_2E  Pieza de decorado 0x2E: 48 x 28 puntos, dos bits por punto
+F 0xA228 12
+D 0xA378 0xA678 pieza_2F  Pieza de decorado 0x2F: 48 x 64 puntos, dos bits por punto
+F 0xA378 12
+D 0xA678 0xA7D4 pieza_30  Pieza de decorado 0x30: 24 x 58 puntos, dos bits por punto
+F 0xA678 6
+D 0xA7D4 0xA8F4 pieza_31  Pieza de decorado 0x31: 48 x 24 puntos, dos bits por punto
+F 0xA7D4 12
+D 0xA8F4 0xA960 pieza_32  Pieza de decorado 0x32: 48 x 9 puntos, dos bits por punto
+F 0xA8F4 12
+D 0xA960 0xA996 pieza_33  Pieza de decorado 0x33: 24 x 9 puntos, dos bits por punto
+F 0xA960 6
+D 0xA996 0xA9CC pieza_34  Pieza de decorado 0x34: 24 x 9 puntos, dos bits por punto
+F 0xA996 6
+D 0xA9CC 0xAA77 pieza_35  Pieza de decorado 0x35: 36 x 19 puntos, dos bits por punto
+F 0xA9CC 9
+D 0xAA77 0xAAD1 pieza_36  Pieza de decorado 0x36: 24 x 15 puntos, dos bits por punto
+F 0xAA77 6
+D 0xAAD1 0xAB31 pieza_37  Pieza de decorado 0x37: 24 x 16 puntos, dos bits por punto
+F 0xAAD1 6
+D 0xAB31 0xAB46 pieza_38  Pieza de decorado 0x38: 12 x 7 puntos, dos bits por punto
+F 0xAB31 3
+D 0xAB46 0xAB5E pieza_39  Pieza de decorado 0x39: 12 x 8 puntos, dos bits por punto
+F 0xAB46 3
+D 0xAB5E 0xABAC pieza_3A  Pieza de decorado 0x3A: 24 x 13 puntos, dos bits por punto
+F 0xAB5E 6
+D 0xABAC 0xAC7E pieza_3B  Pieza de decorado 0x3B: 12 x 70 puntos, dos bits por punto
+F 0xABAC 3
+D 0xAC7E 0xAF1E pieza_3C  Pieza de decorado 0x3C: 48 x 56 puntos, dos bits por punto
+F 0xAC7E 12
+D 0xAF1E 0xAF7E pieza_3D  Pieza de decorado 0x3D: 48 x 8 puntos, dos bits por punto
+F 0xAF1E 12
+D 0xAF7E 0xAFCF pieza_3E  Pieza de decorado 0x3E: 36 x 9 puntos, dos bits por punto
+F 0xAF7E 9
+D 0xAFCF 0xB011 pieza_3F  Pieza de decorado 0x3F: 24 x 11 puntos, dos bits por punto
+F 0xAFCF 6
+D 0xB011 0xB071 pieza_40  Pieza de decorado 0x40: 48 x 8 puntos, dos bits por punto
+F 0xB011 12
+D 0xB071 0xB1AC pieza_41  Pieza de decorado 0x41: 36 x 35 puntos, dos bits por punto
+F 0xB071 9
+D 0xB1AC 0xB224 pieza_42  Pieza de decorado 0x42: 24 x 20 puntos, dos bits por punto
+F 0xB1AC 6
+D 0xB224 0xB284 pieza_43  Pieza de decorado 0x43: 24 x 16 puntos, dos bits por punto
+F 0xB224 6
+D 0xB284 0xB3DA pieza_44  Pieza de decorado 0x44: 12 x 114 puntos, dos bits por punto
+F 0xB284 3
+D 0xB3DA 0xB752 pieza_45  Pieza de decorado 0x45: 48 x 74 puntos, dos bits por punto
+F 0xB3DA 12
+D 0xB752 0xB84E pieza_46  Pieza de decorado 0x46: 36 x 28 puntos, dos bits por punto
+F 0xB752 9
+D 0xB84E 0xB986 pieza_47  Pieza de decorado 0x47: 48 x 26 puntos, dos bits por punto
+F 0xB84E 12
+D 0xB986 0xBBF6 pieza_48  Pieza de decorado 0x48: 48 x 52 puntos, dos bits por punto
+F 0xB986 12
+D 0xBBF6 0xBD2E pieza_49  Pieza de decorado 0x49: 24 x 52 puntos, dos bits por punto
+F 0xBBF6 6
+D 0xBD2E 0xBE4E pieza_4A  Pieza de decorado 0x4A: 36 x 32 puntos, dos bits por punto
+F 0xBD2E 9
+D 0xBE4E 0xBFC8 pieza_4B  Pieza de decorado 0x4B: 36 x 42 puntos, dos bits por punto
+F 0xBE4E 9
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

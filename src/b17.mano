@@ -1,0 +1,5 @@
+B 0x6000 ===== BANCO 0x17: Raistlin, Tanis =====
+D 0x6DF3 0x701C dibujo_sin_uso_6DF3  No lo pide ninguna lista: Raistlin de pie
+F 0x6DF3 16
+D 0x7F25 0x8000 libre  Hueco: 0xFF
+F 0x7F25 16

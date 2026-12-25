@@ -1,0 +1,4 @@
+B 0xA000 ===== BANCO 5: las listas de dibujos de los heroes, los monstruos y los objetos; las tablas de pantallas y las letras =====
+D 0xA0BF 0xA0C6 ficha_8C  La ficha de la pieza 0x8C, que no pide ninguna sala
+D 0xB3F7 0xC000 libre  Hueco: 3.081 bytes a cero
+F 0xB3F7 16

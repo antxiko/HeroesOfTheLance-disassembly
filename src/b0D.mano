@@ -1,0 +1,5 @@
+B 0xA000 ===== BANCO 0x0D: piezas de decorado =====
+D 0xBC7A 0xBD0A pieza_sin_ficha  Un trozo de decorado de 48 puntos de ancho que no esta en la tabla
+F 0xBC7A 12
+D 0xBD0A 0xC000 libre  Hueco: 0xFF
+F 0xBD0A 16

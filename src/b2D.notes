@@ -1,0 +1,60 @@
+B 0xA000 ===== BANCO 0x2D: dibujos rectangulares =====
+D 0xBFF0 0xC000 libre  Hueco: 0xFF
+F 0xBFF0 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA2B0 cuadro_00_2  Dibujo rectangular 0x00: 240 x 74 puntos (sigue)
+D 0xA2B0 0xA430 cuadro_01  Dibujo rectangular 0x01: 24 x 32 puntos
+F 0xA2B0 12
+D 0xA430 0xA5B0 cuadro_02  Dibujo rectangular 0x02: 24 x 32 puntos
+F 0xA430 12
+D 0xA5B0 0xA730 cuadro_03  Dibujo rectangular 0x03: 24 x 32 puntos
+F 0xA5B0 12
+D 0xA730 0xA8B0 cuadro_04  Dibujo rectangular 0x04: 24 x 32 puntos
+F 0xA730 12
+D 0xA8B0 0xAA30 cuadro_05  Dibujo rectangular 0x05: 24 x 32 puntos
+F 0xA8B0 12
+D 0xAA30 0xABB0 cuadro_06  Dibujo rectangular 0x06: 24 x 32 puntos
+F 0xAA30 12
+D 0xABB0 0xAD30 cuadro_07  Dibujo rectangular 0x07: 24 x 32 puntos
+F 0xABB0 12
+D 0xAD30 0xAEB0 cuadro_08  Dibujo rectangular 0x08: 24 x 32 puntos
+F 0xAD30 12
+D 0xAEB0 0xB030 cuadro_09  Dibujo rectangular 0x09: 24 x 32 puntos
+F 0xAEB0 12
+D 0xB030 0xB1B0 cuadro_0A  Dibujo rectangular 0x0A: 24 x 32 puntos
+F 0xB030 12
+D 0xB1B0 0xB330 cuadro_0B  Dibujo rectangular 0x0B: 24 x 32 puntos
+F 0xB1B0 12
+D 0xB330 0xB4B0 cuadro_0C  Dibujo rectangular 0x0C: 24 x 32 puntos
+F 0xB330 12
+D 0xB4B0 0xB630 cuadro_0D  Dibujo rectangular 0x0D: 24 x 32 puntos
+F 0xB4B0 12
+D 0xB630 0xB7B0 cuadro_0E  Dibujo rectangular 0x0E: 24 x 32 puntos
+F 0xB630 12
+D 0xB7B0 0xB930 cuadro_0F  Dibujo rectangular 0x0F: 24 x 32 puntos
+F 0xB7B0 12
+D 0xB930 0xBAB0 cuadro_10  Dibujo rectangular 0x10: 24 x 32 puntos
+F 0xB930 12
+D 0xBAB0 0xBC30 cuadro_11  Dibujo rectangular 0x11: 24 x 32 puntos
+F 0xBAB0 12
+D 0xBC30 0xBC84 cuadro_12  Dibujo rectangular 0x12: 12 x 14 puntos
+F 0xBC30 6
+D 0xBC84 0xBCD8 cuadro_13  Dibujo rectangular 0x13: 12 x 14 puntos
+F 0xBC84 6
+D 0xBCD8 0xBD2C cuadro_14  Dibujo rectangular 0x14: 12 x 14 puntos
+F 0xBCD8 6
+D 0xBD2C 0xBD80 cuadro_15  Dibujo rectangular 0x15: 12 x 14 puntos
+F 0xBD2C 6
+D 0xBD80 0xBDD4 cuadro_16  Dibujo rectangular 0x16: 12 x 14 puntos
+F 0xBD80 6
+D 0xBDD4 0xBE28 cuadro_17  Dibujo rectangular 0x17: 12 x 14 puntos
+F 0xBDD4 6
+D 0xBE28 0xBE7C cuadro_18  Dibujo rectangular 0x18: 12 x 14 puntos
+F 0xBE28 6
+D 0xBE7C 0xBED0 cuadro_19  Dibujo rectangular 0x19: 12 x 14 puntos
+F 0xBE7C 6
+D 0xBED0 0xBF60 cuadro_1A  Dibujo rectangular 0x1A: 36 x 8 puntos
+F 0xBED0 18
+D 0xBF60 0xBFF0 cuadro_1B  Dibujo rectangular 0x1B: 36 x 8 puntos
+F 0xBF60 18
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

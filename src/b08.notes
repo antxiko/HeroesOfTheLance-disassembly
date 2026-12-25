@@ -1,0 +1,42 @@
+B 0x8000 ===== BANCO 0x08: piezas de decorado =====
+# --- DATOS (tools/datos.py) ---
+D 0x8000 0x80A7 pieza_1A_2  Pieza de decorado 0x1A: 24 x 70 puntos, dos bits por punto (sigue)
+D 0x80A7 0x8257 pieza_1B  Pieza de decorado 0x1B: 24 x 72 puntos, dos bits por punto
+F 0x80A7 6
+D 0x8257 0x827B pieza_1C  Pieza de decorado 0x1C: 12 x 12 puntos, dos bits por punto
+F 0x8257 3
+D 0x827B 0x82F9 pieza_1D  Pieza de decorado 0x1D: 24 x 21 puntos, dos bits por punto
+F 0x827B 6
+D 0x82F9 0x8347 pieza_1E  Pieza de decorado 0x1E: 12 x 26 puntos, dos bits por punto
+F 0x82F9 3
+D 0x8347 0x8467 pieza_1F  Pieza de decorado 0x1F: 48 x 24 puntos, dos bits por punto
+F 0x8347 12
+D 0x8467 0x85F3 pieza_20  Pieza de decorado 0x20: 48 x 33 puntos, dos bits por punto
+F 0x8467 12
+D 0x85F3 0x86BF pieza_21  Pieza de decorado 0x21: 24 x 34 puntos, dos bits por punto
+F 0x85F3 6
+D 0x86BF 0x88E7 pieza_22  Pieza de decorado 0x22: 48 x 46 puntos, dos bits por punto
+F 0x86BF 12
+D 0x88E7 0x8BB7 pieza_23  Pieza de decorado 0x23: 48 x 60 puntos, dos bits por punto
+F 0x88E7 12
+D 0x8BB7 0x8D0D pieza_24  Pieza de decorado 0x24: 12 x 114 puntos, dos bits por punto
+F 0x8BB7 3
+D 0x8D0D 0x8E12 pieza_25  Pieza de decorado 0x25: 12 x 87 puntos, dos bits por punto
+F 0x8D0D 3
+D 0x8E12 0x8F56 pieza_26  Pieza de decorado 0x26: 48 x 27 puntos, dos bits por punto
+F 0x8E12 12
+D 0x8F56 0x9088 pieza_27  Pieza de decorado 0x27: 36 x 34 puntos, dos bits por punto
+F 0x8F56 9
+D 0x9088 0x9448 pieza_28  Pieza de decorado 0x28: 48 x 80 puntos, dos bits por punto
+F 0x9088 12
+D 0x9448 0x97E4 pieza_29  Pieza de decorado 0x29: 48 x 77 puntos, dos bits por punto
+F 0x9448 12
+D 0x97E4 0x986E pieza_2A  Pieza de decorado 0x2A: 24 x 23 puntos, dos bits por punto
+F 0x97E4 6
+D 0x986E 0x98F8 pieza_2B  Pieza de decorado 0x2B: 24 x 23 puntos, dos bits por punto
+F 0x986E 6
+D 0x98F8 0x9E50 pieza_2C  Pieza de decorado 0x2C: 48 x 114 puntos, dos bits por punto
+F 0x98F8 12
+D 0x9E50 0xA000 pieza_2D  Pieza de decorado 0x2D: 48 x 82 puntos, dos bits por punto
+F 0x9E50 12
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,4 @@
+0x4000  # tabla de saltos del principio
+0x4003  # tabla de saltos del principio
+0x4006  # tabla de saltos del principio
+0x4009  # tabla de saltos del principio

@@ -1,0 +1,9 @@
+B 0x6000 ===== BANCO 0x1B: Tasslehoff, Riverwind =====
+D 0x6151 0x62A9 dibujo_sin_uso_6151  No lo pide ninguna lista: una caja lisa y un heroe agachado con la espada
+F 0x6151 16
+D 0x67C5 0x67C9 dibujo_sin_uso_67C5  No lo pide ninguna lista: una caja lisa y un heroe agachado con la espada
+F 0x67C5 16
+D 0x7729 0x7831 dibujo_sin_uso_7729  No lo pide ninguna lista: una caja lisa y un heroe agachado con la espada
+F 0x7729 16
+D 0x7FB4 0x8000 libre  Hueco: 0xFF
+F 0x7FB4 16

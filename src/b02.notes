@@ -1,0 +1,666 @@
+B 0x4000 ===== BANCO 2: cargar una sala, la presentacion, la pantalla de opciones, la cascada y la caida; y detras, las salas =====
+L 0x4000 t_carga_sala
+L 0x4003 t_presentacion
+L 0x4006 t_cascada
+L 0x4009 t_caida
+L 0x4040 carga_sala  Copia a la RAM las listas de la sala A, que estan en las paginas 1 y 2
+C 0x4040 dos bytes por sala
+C 0x404F los diez bytes de la sala
+C 0x405F su decorado, hasta el 0xFF
+C 0x4072 sus simas, hasta el 0
+C 0x4083 sus puertas, hasta el 0
+C 0x409A las piezas de decorado, en 9CEB
+L 0x40A1 presentacion  La pantalla de opciones y, si se pide, el titulo y las fichas de los ocho heroes
+C 0x40A5 lo que se eligio
+C 0x40A8 un segundo
+C 0x40B2 la musica del titulo, dos vueltas
+C 0x40B8 la paleta, a negro de golpe
+C 0x40CC la portada
+C 0x40DB tres segundos
+C 0x40E0 la musica de los heroes, sin fin
+C 0x4103 los creditos, dos paginas
+C 0x413F los ocho heroes: su dibujo y su ficha
+C 0x414F la puerta de las ruinas
+C 0x41AA la puerta se abre: dos dibujos
+C 0x4200 y se acabo
+D 0x4224 0x422B orden_puerta  La copia de una pagina a la otra, para abrir la puerta
+F 0x4224 7
+D 0x422B 0x4236 textos_presentacion  «Prepare to enter Xak Tsaroth», las dos paginas de creditos y las ocho fichas, por orden
+F 0x422B 1,10
+L 0x4236 pinta_heroe  La ficha del heroe A: dibujo grande, texto y su paleta
+L 0x4271 cascada  La cascada de la sala 9: cura a todos los vivos
+C 0x42C6 hace correr el agua girando la paleta
+C 0x42D9 el disparo o ESC
+C 0x4308 cada heroe, con todos los puntos de golpe que puede tener
+C 0x4328 la bandera de la cascada, fuera
+D 0x436D 0x436F textos_cascada  «You are at the waterfall» y «The Waterfall has cured some of your wounds»
+L 0x436F caida  Por el agujero: la escalera y dos heroes que caen; y se baja de fase
+C 0x43D0 suenan campanas a lo lejos
+C 0x43DD la musica de la fase siguiente
+L 0x43EA cae_uno  Un heroe cae por la pantalla
+D 0x443F 0x4447 orden_caida  La copia de la pantalla de la escalera
+F 0x443F 8
+D 0x4447 0x4448 texto_caida  «You hear the sound of distant alarm bells»
+L 0x4448 pr_espera  Espera A cuadros
+L 0x4450 pr_aparece  Aparece desde el negro, y medio segundo
+L 0x4466 pr_llama17  Llama a la rutina IX de la pagina 0x17
+L 0x4471 pr_llama0  Llama a la rutina IX del banco 0
+L 0x447C pr_marco  Pinta el marco y los retratos con todo apagado
+L 0x449D opciones  La pantalla del principio: idioma, sonido y ver o no el titulo
+C 0x44AC 0xD202: 1, japones; 2, con sonido; 3, ver el titulo
+C 0x44DD arriba?
+C 0x44E6 la linea de antes; antes de la primera, la tercera
+C 0x4500 abajo?
+C 0x4520 a los lados: cambia la opcion
+C 0x452A el espacio
+C 0x4532 las tres opciones, a su sitio
+C 0x4553 sin sonido
+D 0x458A 0x4591 textos_opciones  Las tres parejas de opciones y «Hit space»
+L 0x4591 escribe_pareja  Vuelve a escribir la linea, con el color de la elegida
+L 0x45A4 dos_opciones  Las dos opciones de una linea: la elegida, en color E
+C 0x4146 el heroe siguiente
+C 0x417D la copia que descubre la puerta
+C 0x41B1 columna 4, linea 0x63
+C 0x4242 la musica no se para
+C 0x42ED gasta azar mientras espera
+C 0x431B el que puede tener cero... no se cura
+C 0x43B9 dos heroes, uno detras de otro
+C 0x43FE la casilla 11, arriba
+C 0x4412 hasta la linea 0x7C
+C 0x4424 siete lineas y una casilla por paso
+C 0x4437 y se va
+C 0x44B0 las tres parejas
+C 0x44B9 el color de las elegidas
+C 0x44D6 las teclas
+C 0x45A8 bit 0: la primera; si no, la segunda
+# --- DATOS (tools/datos.py) ---
+D 0x400C 0x401C listas_heroes  Donde esta la lista de dibujos de cada heroe
+F 0x400C w8
+D 0x401C 0x4034 listas_monstruos  Y la de cada clase de monstruo; la 0 no existe
+F 0x401C w12
+D 0x4034 0x403A listas_cosas  Un dibujo suelto, y las dos mitades de la de objetos y efectos
+F 0x4034 w3
+D 0x403A 0x4040 tablas_dibujo  Los dibujos rectangulares, las letras y las pantallas comprimidas
+F 0x403A w3
+D 0x45C1 0x466F tabla_salas  Donde esta cada sala, de la 1 a la 0x56; la 0 no existe
+F 0x45C1 w8
+D 0x466F 0x4679 sala_01  Sala 0x01: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x466F 1,w4,1
+D 0x4679 0x4683 sala_02  Sala 0x02: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4679 1,w4,1
+D 0x4683 0x468D sala_03  Sala 0x03: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4683 1,w4,1
+D 0x468D 0x4697 sala_04  Sala 0x04: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x468D 1,w4,1
+D 0x4697 0x46A1 sala_05  Sala 0x05: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4697 1,w4,1
+D 0x46A1 0x46AB sala_06  Sala 0x06: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46A1 1,w4,1
+D 0x46AB 0x46B5 sala_07  Sala 0x07: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46AB 1,w4,1
+D 0x46B5 0x46BF sala_08  Sala 0x08: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46B5 1,w4,1
+D 0x46BF 0x46C9 sala_09  Sala 0x09: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46BF 1,w4,1
+D 0x46C9 0x46D3 sala_0A  Sala 0x0A: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46C9 1,w4,1
+D 0x46D3 0x46DD sala_0B  Sala 0x0B: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46D3 1,w4,1
+D 0x46DD 0x46E7 sala_0C  Sala 0x0C: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46DD 1,w4,1
+D 0x46E7 0x46F1 sala_0D  Sala 0x0D: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46E7 1,w4,1
+D 0x46F1 0x46FB sala_0E  Sala 0x0E: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46F1 1,w4,1
+D 0x46FB 0x4705 sala_0F  Sala 0x0F: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x46FB 1,w4,1
+D 0x4705 0x470F sala_10  Sala 0x10: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4705 1,w4,1
+D 0x470F 0x4719 sala_11  Sala 0x11: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x470F 1,w4,1
+D 0x4719 0x4723 sala_12  Sala 0x12: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4719 1,w4,1
+D 0x4723 0x472D sala_13  Sala 0x13: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4723 1,w4,1
+D 0x472D 0x4737 sala_14  Sala 0x14: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x472D 1,w4,1
+D 0x4737 0x4741 sala_15  Sala 0x15: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4737 1,w4,1
+D 0x4741 0x474B sala_16  Sala 0x16: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4741 1,w4,1
+D 0x474B 0x4755 sala_17  Sala 0x17: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x474B 1,w4,1
+D 0x4755 0x475F sala_18  Sala 0x18: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4755 1,w4,1
+D 0x475F 0x4769 sala_19  Sala 0x19: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x475F 1,w4,1
+D 0x4769 0x4773 sala_1A  Sala 0x1A: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4769 1,w4,1
+D 0x4773 0x477D sala_1B  Sala 0x1B: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4773 1,w4,1
+D 0x477D 0x4787 sala_1C  Sala 0x1C: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x477D 1,w4,1
+D 0x4787 0x4791 sala_1D  Sala 0x1D: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4787 1,w4,1
+D 0x4791 0x479B sala_1E  Sala 0x1E: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4791 1,w4,1
+D 0x479B 0x47A5 sala_1F  Sala 0x1F: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x479B 1,w4,1
+D 0x47A5 0x47AF sala_20  Sala 0x20: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47A5 1,w4,1
+D 0x47AF 0x47B9 sala_21  Sala 0x21: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47AF 1,w4,1
+D 0x47B9 0x47C3 sala_22  Sala 0x22: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47B9 1,w4,1
+D 0x47C3 0x47CD sala_23  Sala 0x23: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47C3 1,w4,1
+D 0x47CD 0x47D7 sala_24  Sala 0x24: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47CD 1,w4,1
+D 0x47D7 0x47E1 sala_25  Sala 0x25: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47D7 1,w4,1
+D 0x47E1 0x47EB sala_26  Sala 0x26: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47E1 1,w4,1
+D 0x47EB 0x47F5 sala_27  Sala 0x27: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47EB 1,w4,1
+D 0x47F5 0x47FF sala_28  Sala 0x28: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47F5 1,w4,1
+D 0x47FF 0x4809 sala_29  Sala 0x29: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x47FF 1,w4,1
+D 0x4809 0x4813 sala_2A  Sala 0x2A: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4809 1,w4,1
+D 0x4813 0x481D sala_2B  Sala 0x2B: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4813 1,w4,1
+D 0x481D 0x4827 sala_2C  Sala 0x2C: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x481D 1,w4,1
+D 0x4827 0x4831 sala_2D  Sala 0x2D: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4827 1,w4,1
+D 0x4831 0x483B sala_2E  Sala 0x2E: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4831 1,w4,1
+D 0x483B 0x4845 sala_2F  Sala 0x2F: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x483B 1,w4,1
+D 0x4845 0x484F sala_30  Sala 0x30: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4845 1,w4,1
+D 0x484F 0x4859 sala_31  Sala 0x31: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x484F 1,w4,1
+D 0x4859 0x4863 sala_32  Sala 0x32: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4859 1,w4,1
+D 0x4863 0x486D sala_33  Sala 0x33: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4863 1,w4,1
+D 0x486D 0x4877 sala_34  Sala 0x34: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x486D 1,w4,1
+D 0x4877 0x4881 sala_35  Sala 0x35: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4877 1,w4,1
+D 0x4881 0x488B sala_36  Sala 0x36: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4881 1,w4,1
+D 0x488B 0x4895 sala_37  Sala 0x37: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x488B 1,w4,1
+D 0x4895 0x489F sala_38  Sala 0x38: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4895 1,w4,1
+D 0x489F 0x48A9 sala_39  Sala 0x39: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x489F 1,w4,1
+D 0x48A9 0x48B3 sala_3A  Sala 0x3A: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48A9 1,w4,1
+D 0x48B3 0x48BD sala_3B  Sala 0x3B: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48B3 1,w4,1
+D 0x48BD 0x48C7 sala_3C  Sala 0x3C: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48BD 1,w4,1
+D 0x48C7 0x48D1 sala_3D  Sala 0x3D: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48C7 1,w4,1
+D 0x48D1 0x48DB sala_3E  Sala 0x3E: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48D1 1,w4,1
+D 0x48DB 0x48E5 sala_3F  Sala 0x3F: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48DB 1,w4,1
+D 0x48E5 0x48EF sala_40  Sala 0x40: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48E5 1,w4,1
+D 0x48EF 0x48F9 sala_41  Sala 0x41: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48EF 1,w4,1
+D 0x48F9 0x4903 sala_42  Sala 0x42: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x48F9 1,w4,1
+D 0x4903 0x490D sala_43  Sala 0x43: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4903 1,w4,1
+D 0x490D 0x4917 sala_44  Sala 0x44: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x490D 1,w4,1
+D 0x4917 0x4921 sala_45  Sala 0x45: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4917 1,w4,1
+D 0x4921 0x492B sala_46  Sala 0x46: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4921 1,w4,1
+D 0x492B 0x4935 sala_47  Sala 0x47: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x492B 1,w4,1
+D 0x4935 0x493F sala_48  Sala 0x48: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4935 1,w4,1
+D 0x493F 0x4949 sala_49  Sala 0x49: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x493F 1,w4,1
+D 0x4949 0x4953 sala_4A  Sala 0x4A: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4949 1,w4,1
+D 0x4953 0x495D sala_4B  Sala 0x4B: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4953 1,w4,1
+D 0x495D 0x4967 sala_4C  Sala 0x4C: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x495D 1,w4,1
+D 0x4967 0x4971 sala_4D  Sala 0x4D: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4967 1,w4,1
+D 0x4971 0x497B sala_4E  Sala 0x4E: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4971 1,w4,1
+D 0x497B 0x4985 sala_4F  Sala 0x4F: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x497B 1,w4,1
+D 0x4985 0x498F sala_50  Sala 0x50: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4985 1,w4,1
+D 0x498F 0x4999 sala_51  Sala 0x51: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x498F 1,w4,1
+D 0x4999 0x49A3 sala_52  Sala 0x52: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x4999 1,w4,1
+D 0x49A3 0x49AD sala_53  Sala 0x53: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x49A3 1,w4,1
+D 0x49AD 0x49B7 sala_54  Sala 0x54: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x49AD 1,w4,1
+D 0x49B7 0x49C1 sala_55  Sala 0x55: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x49B7 1,w4,1
+D 0x49C1 0x49CB sala_56  Sala 0x56: ancho, decorado, simas, puertas, la ultima lista y la brujula
+F 0x49C1 1,w4,1
+D 0x49CB 0x4A23 decorado_01  Decorado de la sala 0x01: columna y lista de piezas
+F 0x49CB 3
+D 0x4A23 0x4A6F decorado_02  Decorado de la sala 0x02: columna y lista de piezas
+F 0x4A23 3
+D 0x4A6F 0x4AAC decorado_03  Decorado de la sala 0x03: columna y lista de piezas
+F 0x4A6F 3
+D 0x4AAC 0x4AEC decorado_04  Decorado de la sala 0x04: columna y lista de piezas
+F 0x4AAC 3
+D 0x4AEC 0x4B35 decorado_05  Decorado de la sala 0x05: columna y lista de piezas
+F 0x4AEC 3
+D 0x4B35 0x4B90 decorado_06  Decorado de la sala 0x06: columna y lista de piezas
+F 0x4B35 3
+D 0x4B90 0x4C03 decorado_07  Decorado de la sala 0x07: columna y lista de piezas
+F 0x4B90 3
+D 0x4C03 0x4C25 decorado_08  Decorado de la sala 0x08: columna y lista de piezas
+F 0x4C03 3
+D 0x4C25 0x4D0A decorado_09  Decorado de la sala 0x09: columna y lista de piezas
+F 0x4C25 3
+D 0x4D0A 0x4D38 decorado_0A  Decorado de la sala 0x0A: columna y lista de piezas
+F 0x4D0A 3
+D 0x4D38 0x4D90 decorado_0B  Decorado de la sala 0x0B: columna y lista de piezas
+F 0x4D38 3
+D 0x4D90 0x4E2A decorado_0C  Decorado de la sala 0x0C: columna y lista de piezas
+F 0x4D90 3
+D 0x4E2A 0x4EF1 decorado_0D  Decorado de la sala 0x0D: columna y lista de piezas
+F 0x4E2A 3
+D 0x4EF1 0x4F91 decorado_0E  Decorado de la sala 0x0E: columna y lista de piezas
+F 0x4EF1 3
+D 0x4F91 0x505B decorado_0F  Decorado de la sala 0x0F: columna y lista de piezas
+F 0x4F91 3
+D 0x505B 0x511F decorado_10  Decorado de la sala 0x10: columna y lista de piezas
+F 0x505B 3
+D 0x511F 0x5120 decorado_11  Decorado de la sala 0x11: columna y lista de piezas
+F 0x511F 3
+D 0x5120 0x51E1 decorado_12  Decorado de la sala 0x12: columna y lista de piezas
+F 0x5120 3
+D 0x51E1 0x5260 decorado_13  Decorado de la sala 0x13: columna y lista de piezas
+F 0x51E1 3
+D 0x5260 0x52F7 decorado_14  Decorado de la sala 0x14: columna y lista de piezas
+F 0x5260 3
+D 0x52F7 0x536D decorado_15  Decorado de la sala 0x15: columna y lista de piezas
+F 0x52F7 3
+D 0x536D 0x53B9 decorado_16  Decorado de la sala 0x16: columna y lista de piezas
+F 0x536D 3
+D 0x53B9 0x544D decorado_17  Decorado de la sala 0x17: columna y lista de piezas
+F 0x53B9 3
+D 0x544D 0x54B7 decorado_18  Decorado de la sala 0x18: columna y lista de piezas
+F 0x544D 3
+D 0x54B7 0x54FD decorado_19  Decorado de la sala 0x19: columna y lista de piezas
+F 0x54B7 3
+D 0x54FD 0x5516 decorado_1A  Decorado de la sala 0x1A: columna y lista de piezas
+F 0x54FD 3
+D 0x5516 0x5547 decorado_1B  Decorado de la sala 0x1B: columna y lista de piezas
+F 0x5516 3
+D 0x5547 0x5566 decorado_1C  Decorado de la sala 0x1C: columna y lista de piezas
+F 0x5547 3
+D 0x5566 0x5591 decorado_1D  Decorado de la sala 0x1D: columna y lista de piezas
+F 0x5566 3
+D 0x5591 0x55F2 decorado_1E  Decorado de la sala 0x1E: columna y lista de piezas
+F 0x5591 3
+D 0x55F2 0x562F decorado_1F  Decorado de la sala 0x1F: columna y lista de piezas
+F 0x55F2 3
+D 0x562F 0x5648 decorado_20  Decorado de la sala 0x20: columna y lista de piezas
+F 0x562F 3
+D 0x5648 0x5661 decorado_21  Decorado de la sala 0x21: columna y lista de piezas
+F 0x5648 3
+D 0x5661 0x567A decorado_22  Decorado de la sala 0x22: columna y lista de piezas
+F 0x5661 3
+D 0x567A 0x569C decorado_23  Decorado de la sala 0x23: columna y lista de piezas
+F 0x567A 3
+D 0x569C 0x56CA decorado_24  Decorado de la sala 0x24: columna y lista de piezas
+F 0x569C 3
+D 0x56CA 0x571C decorado_25  Decorado de la sala 0x25: columna y lista de piezas
+F 0x56CA 3
+D 0x571C 0x576E decorado_26  Decorado de la sala 0x26: columna y lista de piezas
+F 0x571C 3
+D 0x576E 0x57C3 decorado_27  Decorado de la sala 0x27: columna y lista de piezas
+F 0x576E 3
+D 0x57C3 0x586F decorado_28  Decorado de la sala 0x28: columna y lista de piezas
+F 0x57C3 3
+D 0x586F 0x588E decorado_29  Decorado de la sala 0x29: columna y lista de piezas
+F 0x586F 3
+D 0x588E 0x58A7 decorado_2A  Decorado de la sala 0x2A: columna y lista de piezas
+F 0x588E 3
+D 0x58A7 0x58DB decorado_2B  Decorado de la sala 0x2B: columna y lista de piezas
+F 0x58A7 3
+D 0x58DB 0x58FD decorado_2C  Decorado de la sala 0x2C: columna y lista de piezas
+F 0x58DB 3
+D 0x58FD 0x5916 decorado_2D  Decorado de la sala 0x2D: columna y lista de piezas
+F 0x58FD 3
+D 0x5916 0x5932 decorado_2E  Decorado de la sala 0x2E: columna y lista de piezas
+F 0x5916 3
+D 0x5932 0x5975 decorado_2F  Decorado de la sala 0x2F: columna y lista de piezas
+F 0x5932 3
+D 0x5975 0x5994 decorado_30  Decorado de la sala 0x30: columna y lista de piezas
+F 0x5975 3
+D 0x5994 0x59B3 decorado_31  Decorado de la sala 0x31: columna y lista de piezas
+F 0x5994 3
+D 0x59B3 0x59D8 decorado_32  Decorado de la sala 0x32: columna y lista de piezas
+F 0x59B3 3
+D 0x59D8 0x5A0F decorado_33  Decorado de la sala 0x33: columna y lista de piezas
+F 0x59D8 3
+D 0x5A0F 0x5A40 decorado_34  Decorado de la sala 0x34: columna y lista de piezas
+F 0x5A0F 3
+D 0x5A40 0x5A83 decorado_35  Decorado de la sala 0x35: columna y lista de piezas
+F 0x5A40 3
+D 0x5A83 0x5AD8 decorado_36  Decorado de la sala 0x36: columna y lista de piezas
+F 0x5A83 3
+D 0x5AD8 0x5C41 decorado_37  Decorado de la sala 0x37: columna y lista de piezas
+F 0x5AD8 3
+D 0x5C41 0x5DAA decorado_38  Decorado de la sala 0x38: columna y lista de piezas
+F 0x5C41 3
+D 0x5DAA 0x5F13 decorado_39  Decorado de la sala 0x39: columna y lista de piezas
+F 0x5DAA 3
+D 0x5F13 0x6000 decorado_3A  Decorado de la sala 0x3A: columna y lista de piezas
+F 0x5F13 3
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x4000 Copia a la RAM las listas de la sala A, que estan en las paginas 1 y 2
+C 0x4003 La pantalla de opciones y, si se pide, el titulo y las fichas de los ocho heroes
+C 0x4006 La cascada de la sala 9
+C 0x4009 Por el agujero
+C 0x4044 Donde esta cada sala, de la 1 a la 0x56
+C 0x404a una palabra, a DE
+C 0x404b la palabra que habia en la tabla
+C 0x404c su ancho, en trozos de 12 puntos
+C 0x4054 su lista de decorado
+C 0x4057 bufer de las listas de la sala
+C 0x405b su lista de decorado
+C 0x4060 3 bytes
+C 0x4067 a: su decorado, hasta el 0xFF
+C 0x406b su lista de simas
+C 0x406e su lista de simas
+C 0x4073 2 bytes
+C 0x4079 a: sus simas, hasta el 0
+C 0x407c su lista de puertas
+C 0x407f su lista de puertas
+C 0x4084 5 bytes
+C 0x408a a: sus puertas, hasta el 0
+C 0x4090 su ultima lista
+C 0x4093 su ultima lista
+C 0x4097 el dato de esa tabla
+C 0x409d la tabla de piezas de decorado
+C 0x40a2 La pantalla del principio
+C 0x40aa con titulo: no
+C 0x40ad Espera A cuadros
+C 0x40b0 blanco
+C 0x40bc b2E:8033: Pone la paleta
+C 0x40c0 Llama a la rutina IX de la pagina 0x17
+C 0x40c5 b2E:802D: Carga la paleta A, sin ponerla
+C 0x40c9 Llama a la rutina IX de la pagina 0x17
+C 0x40d0 Descomprime la pantalla A en la RAM y la pinta en la columna y linea DE
+C 0x40d3 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x40d6 que la interrupcion cambie de pagina
+C 0x40d8 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x40dd Espera A cuadros
+C 0x40e4 Orden 2
+C 0x40e7 Aparece desde el negro, y medio segundo
+C 0x40ea b00:4010: Espera el disparo o ESC
+C 0x40ee Llama a la rutina IX del banco 0
+C 0x40f8 b2E:8036: Pasa poco a poco
+C 0x40fc Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x4106 2 veces
+C 0x410a Escribe el texto cuyo numero hay en
+C 0x410d 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4110 que la interrupcion cambie de pagina
+C 0x4112 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4117 b2E:802D: Carga la paleta A, sin ponerla
+C 0x411b Llama a la rutina IX de la pagina 0x17
+C 0x411e Aparece desde el negro, y medio segundo
+C 0x4121 b00:4010: Espera el disparo o ESC
+C 0x4125 Llama a la rutina IX del banco 0
+C 0x412f b2E:8036: Pasa poco a poco
+C 0x4133 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x413d otra vuelta
+C 0x4141 8 veces
+C 0x414d otra vuelta
+C 0x4154 Descomprime la pantalla A en la RAM y la pinta en la columna y linea DE
+C 0x4157 blanco
+C 0x4159 el color del texto
+C 0x415c «Prepare to enter Xak Tsaroth», las dos paginas de creditos y las ocho fichas, por orden
+C 0x415f Escribe el texto cuyo numero hay en
+C 0x4162 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4165 que la interrupcion cambie de pagina
+C 0x4167 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x416c b2E:802D: Carga la paleta A, sin ponerla
+C 0x4170 Llama a la rutina IX de la pagina 0x17
+C 0x4173 Aparece desde el negro, y medio segundo
+C 0x4176 b2E:8018: Borra la pagina que se pinta
+C 0x417a Llama a la rutina IX de la pagina 0x17
+C 0x4184 La copia de una pagina a la otra, para abrir la puerta
+C 0x418a la pagina en la que se pinta
+C 0x418d 1 por 2, y al reves
+C 0x4197 la pagina en la que se pinta
+C 0x41a3 b2E:801B: La copia rapida del fondo
+C 0x41a7 Llama a la rutina IX de la pagina 0x17
+C 0x41ac columna, en bytes
+C 0x41b5 la linea; y en el byte siguiente, la pagina
+C 0x41ba Pinta el dibujo rectangular A en la columna y linea de 0xD6AC
+C 0x41bd 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x41c0 que la interrupcion cambie de pagina
+C 0x41c2 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x41c7 Espera A cuadros
+C 0x41cc columna, en bytes
+C 0x41d1 la pagina en la que se pinta
+C 0x41d5 la linea; y en el byte siguiente, la pagina
+C 0x41da Pinta el dibujo rectangular A en la columna y linea de 0xD6AC
+C 0x41dd 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x41e0 que la interrupcion cambie de pagina
+C 0x41e2 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x41e7 Espera A cuadros
+C 0x41ea b00:4010: Espera el disparo o ESC
+C 0x41ee Llama a la rutina IX del banco 0
+C 0x41f8 b2E:8036: Pasa poco a poco
+C 0x41fc Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x4205 Espera A cuadros
+C 0x4208 b2E:8018: Borra la pagina que se pinta
+C 0x420c Llama a la rutina IX de la pagina 0x17
+C 0x420f 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4212 que la interrupcion cambie de pagina
+C 0x4214 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4219 Espera A cuadros
+C 0x421c b2E:8018: Borra la pagina que se pinta
+C 0x4220 Llama a la rutina IX de la pagina 0x17
+C 0x423b Descomprime la pantalla A en la RAM y la pinta en la columna y linea DE
+C 0x423f Escribe el texto cuyo numero hay en
+C 0x4245 que la interrupcion cambie de pagina
+C 0x4247 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x424d b2E:802D: Carga la paleta A, sin ponerla
+C 0x4251 Llama a la rutina IX de la pagina 0x17
+C 0x4254 Aparece desde el negro, y medio segundo
+C 0x4257 b00:4010: Espera el disparo o ESC
+C 0x425b Llama a la rutina IX del banco 0
+C 0x4265 b2E:8036: Pasa poco a poco
+C 0x4269 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x4271 b00:4016: Abre el pergamino en la pagina que se ve
+C 0x4275 Llama a la rutina IX del banco 0
+C 0x4278 «Estás ante la cascada»
+C 0x427b Escribe el texto cuyo numero hay en
+C 0x427e b00:4010: Espera el disparo o ESC
+C 0x4282 Llama a la rutina IX del banco 0
+C 0x428c b2E:8036: Pasa poco a poco
+C 0x4290 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x4297 b2E:8018: Borra la pagina que se pinta
+C 0x429b Llama a la rutina IX de la pagina 0x17
+C 0x42a3 Descomprime la pantalla A en la RAM y la pinta en la columna y linea DE
+C 0x42a8 b2E:802D: Carga la paleta A, sin ponerla
+C 0x42ac Llama a la rutina IX de la pagina 0x17
+C 0x42b1 b2E:8036: Pasa poco a poco
+C 0x42b5 Llama a la rutina IX de la pagina 0x17
+C 0x42bc Orden 2
+C 0x42bf b00:402E: Espera a que se suelten las teclas
+C 0x42c3 Llama a la rutina IX del banco 0
+C 0x42ca Llama a la rutina IX de la pagina 0x17
+C 0x42cf Espera A cuadros
+C 0x42d2 b00:402B: Teclas y mando, a 0xD475
+C 0x42d6 Llama a la rutina IX del banco 0
+C 0x42e2 b2E:8039: Lee la fila A del teclado
+C 0x42e6 Llama a la rutina IX de la pagina 0x17
+C 0x42f1 la semilla del azar
+C 0x42f4 a: hace correr el agua girando la paleta
+C 0x42fd b2E:8036: Pasa poco a poco
+C 0x4301 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x430c 8 veces
+C 0x4311 los que puede tener
+C 0x4314 y su parte alta
+C 0x4317 es cero?
+C 0x431e y su parte alta
+C 0x4323 otra vuelta
+C 0x4325 las banderas de la puerta por la que se entra
+C 0x432a las banderas de la puerta por la que se entra
+C 0x432f Espera A cuadros
+C 0x4332 b2E:8018: Borra la pagina que se pinta
+C 0x4336 Llama a la rutina IX de la pagina 0x17
+C 0x4339 Pinta el marco y los retratos con todo apagado
+C 0x433c 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x433f que la interrupcion cambie de pagina
+C 0x4341 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4348 Llama a la rutina IX de la pagina 0x17
+C 0x434b «La cascada ha curado / algunas de tus heridas»
+C 0x434e Escribe el texto cuyo numero hay en
+C 0x4351 b00:4010: Espera el disparo o ESC
+C 0x4355 Llama a la rutina IX del banco 0
+C 0x4358 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x435c la otra pagina
+C 0x435f la pagina en la que se pinta
+C 0x4363 1 por 2, y al reves
+C 0x4366 la musica que toca
+C 0x4369 La musica de la fase A
+C 0x436f 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4372 queda cambio de pagina por hacer?
+C 0x4374 Por el agujero
+C 0x4376 b2E:8018: Borra la pagina que se pinta
+C 0x437a Llama a la rutina IX de la pagina 0x17
+C 0x437d Pinta el marco y los retratos con todo apagado
+C 0x4385 Descomprime la pantalla A en la RAM y la pinta en la columna y linea DE
+C 0x4388 La copia de la pantalla de la escalera
+C 0x438b bufer de 16 bytes: ordenes del VDP y musica
+C 0x438f el dato de esa tabla
+C 0x4393 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4396 la pagina que se pinta
+C 0x4399 la pagina 1 o la 2
+C 0x439c 7 bytes
+C 0x43a1 bufer de 16 bytes: ordenes del VDP y musica
+C 0x43a4 b2E:801B: La copia rapida del fondo
+C 0x43a8 Llama a la rutina IX de la pagina 0x17
+C 0x43ab 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x43ae que la interrupcion cambie de pagina
+C 0x43b0 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x43b3 Orden 4
+C 0x43b6 la casilla del heroe
+C 0x43ba Un heroe cae por la pantalla
+C 0x43bd Un heroe cae por la pantalla
+C 0x43c1 la casilla del heroe
+C 0x43c6 Orden 3
+C 0x43c9 b00:4016: Abre el pergamino en la pagina que se ve
+C 0x43cd Llama a la rutina IX del banco 0
+C 0x43d3 Escribe el texto cuyo numero hay en
+C 0x43d6 b00:4010: Espera el disparo o ESC
+C 0x43da Llama a la rutina IX del banco 0
+C 0x43e1 La musica de la fase A
+C 0x43e4 de pie
+C 0x43e6 el dibujo del heroe
+C 0x43ec cuantos dibujos hay en la lista
+C 0x43ef la lista de lo que hay que pintar
+C 0x43f6 por donde va esa lista
+C 0x43f9 cayendo
+C 0x43fb el dibujo del heroe
+C 0x4400 la casilla del heroe
+C 0x4403 a cero
+C 0x4404 la camara: la primera casilla que se ve
+C 0x4407 su linea
+C 0x440a las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x440f Orden 3
+C 0x4419 b00:401C: Pinta el heroe solo y espera al cuadro siguiente
+C 0x441d Llama a la rutina IX del banco 0
+C 0x4420 su linea
+C 0x4427 la casilla del heroe
+C 0x442a uno mas
+C 0x442d Espera A cuadros
+C 0x4430 a: hasta la linea 0x7C
+C 0x4432 no se le ve
+C 0x4434 el dibujo del heroe
+C 0x443b Llama a la rutina IX del banco 0
+C 0x4448 b00:4013: Espera A cuadros
+C 0x444c Llama a la rutina IX del banco 0
+C 0x4452 b2E:8036: Pasa poco a poco
+C 0x4456 Llama a la rutina IX de la pagina 0x17
+C 0x4459 b2E:8018: Borra la pagina que se pinta
+C 0x445d Llama a la rutina IX de la pagina 0x17
+C 0x4462 Espera A cuadros
+C 0x446e Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x4479 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x447c b2E:8018: Borra la pagina que se pinta
+C 0x4480 Llama a la rutina IX de la pagina 0x17
+C 0x4485 columna, en bytes
+C 0x448a la linea; y en el byte siguiente, la pagina
+C 0x4492 Llama a la rutina IX del banco 0
+C 0x4495 b00:401F: Pinta los ocho retratos y sus barras
+C 0x4499 Llama a la rutina IX del banco 0
+C 0x449d b00:4016: Abre el pergamino en la pagina que se ve
+C 0x44a1 Llama a la rutina IX del banco 0
+C 0x44a4 2 veces
+C 0x44a6 opciones: 0, inmortal; 1, japones; 2, con sonido; 3, ver el titulo
+C 0x44ad «Japonés / (JAPANESE)»
+C 0x44b2 Las dos opciones de una linea
+C 0x44be otra vuelta
+C 0x44c0 blanco
+C 0x44c2 el color del texto
+C 0x44c5 Escribe el texto cuyo numero hay en
+C 0x44c8 opciones: 0, inmortal; 1, japones; 2, con sonido; 3, ver el titulo
+C 0x44d1 «Japonés / (JAPANESE)»
+C 0x44da Llama a la rutina IX del banco 0
+C 0x44de las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x44e4 a: abajo
+C 0x44e8 Vuelve a escribir la linea, con el color de la elegida
+C 0x44fb «Ver la pantalla del título»
+C 0x4502 a: a los lados: cambia la opcion
+C 0x4506 Vuelve a escribir la linea, con el color de la elegida
+C 0x451b «Japonés / (JAPANESE)»
+C 0x4522 a: el espacio
+C 0x452d el disparo
+C 0x452f otra vuelta
+C 0x4538 a: las tres opciones, a su sitio
+C 0x453c opciones: 0, inmortal; 1, japones; 2, con sonido; 3, ver el titulo
+C 0x453f inmortal?
+C 0x4542 opciones: 0, inmortal; 1, japones; 2, con sonido; 3, ver el titulo
+C 0x4549 Vuelve a escribir la linea, con el color de la elegida
+C 0x454c otra vuelta
+C 0x454e opciones: 0, inmortal; 1, japones; 2, con sonido; 3, ver el titulo
+C 0x4551 con sonido?
+C 0x4557 1: sin sonido
+C 0x4561 b2E:8036: Pasa poco a poco
+C 0x4565 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x456e Espera A cuadros
+C 0x4571 b2E:8018: Borra la pagina que se pinta
+C 0x4575 Llama a la rutina IX de la pagina 0x17
+C 0x4578 la pagina en la que se pinta
+C 0x457b 1 por 2, y al reves
+C 0x457d la pagina en la que se pinta
+C 0x4580 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x4595 Las dos opciones de una linea
+C 0x4599 b00:402E: Espera a que se suelten las teclas
+C 0x459d Llama a la rutina IX del banco 0
+C 0x45a0 y los deja como estaban
+C 0x45b0 el color del texto
+C 0x45b4 Escribe el texto cuyo numero hay en
+C 0x45b9 el color del texto
+C 0x45bc Escribe el texto cuyo numero hay en

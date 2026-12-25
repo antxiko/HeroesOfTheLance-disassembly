@@ -1,0 +1,15 @@
+B 0x4000 ===== BANCO 0x26: Hatchling, Khisanth =====
+# --- DATOS (tools/datos.py) ---
+D 0x4000 0x4371 monstruo_10_0A  Hatchling, dibujo 0x0A: 45 filas; de cada una, hueco, bytes y puntos
+F 0x4000 16
+D 0x4371 0x45B0 monstruo_10_0B  Hatchling, dibujo 0x0B: 34 filas; de cada una, hueco, bytes y puntos
+F 0x4371 16
+D 0x45B0 0x4831 monstruo_10_0C  Hatchling, dibujo 0x0C: 34 filas; de cada una, hueco, bytes y puntos
+F 0x45B0 16
+D 0x4831 0x4BC6 monstruo_10_0D  Hatchling, dibujo 0x0D: 34 filas; de cada una, hueco, bytes y puntos
+F 0x4831 16
+D 0x4BC6 0x599F monstruo_11_00  Khisanth, dibujo 0x00: 96 filas; de cada una, hueco, bytes y puntos
+F 0x4BC6 16
+D 0x599F 0x6000 monstruo_11_01  Khisanth, dibujo 0x01: 99 filas; de cada una, hueco, bytes y puntos
+F 0x599F 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,36 @@
+B 0xA000 ===== BANCO 0x15: Caramon =====
+D 0xBF1D 0xC000 libre  Hueco: 0xFF
+F 0xBF1D 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA234 heroe_2_0C_2  Caramon, dibujo 0x0C: 46 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0xA234 0xA454 heroe_2_0D  Caramon, dibujo 0x0D: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA234 16
+D 0xA454 0xA65B heroe_2_0E  Caramon, dibujo 0x0E: 46 filas; de cada una, hueco, bytes y puntos
+F 0xA454 16
+D 0xA65B 0xA878 heroe_2_0F  Caramon, dibujo 0x0F: 46 filas; de cada una, hueco, bytes y puntos
+F 0xA65B 16
+D 0xA878 0xAABF heroe_2_10  Caramon, dibujo 0x10: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA878 16
+D 0xAABF 0xACF1 heroe_2_11  Caramon, dibujo 0x11: 46 filas; de cada una, hueco, bytes y puntos
+F 0xAABF 16
+D 0xACF1 0xAEBE heroe_2_12  Caramon, dibujo 0x12: 46 filas; de cada una, hueco, bytes y puntos
+F 0xACF1 16
+D 0xAEBE 0xB0D3 heroe_2_13  Caramon, dibujo 0x13: 45 filas; de cada una, hueco, bytes y puntos
+F 0xAEBE 16
+D 0xB0D3 0xB2AC heroe_2_14  Caramon, dibujo 0x14: 37 filas; de cada una, hueco, bytes y puntos
+F 0xB0D3 16
+D 0xB2AC 0xB3F6 heroe_2_15  Caramon, dibujo 0x15: 31 filas; de cada una, hueco, bytes y puntos
+F 0xB2AC 16
+D 0xB3F6 0xB584 heroe_2_18  Caramon, dibujo 0x18: 46 filas; de cada una, hueco, bytes y puntos
+F 0xB3F6 16
+D 0xB584 0xB72D heroe_2_19  Caramon, dibujo 0x19: 46 filas; de cada una, hueco, bytes y puntos
+F 0xB584 16
+D 0xB72D 0xB90B heroe_2_16  Caramon, dibujo 0x16: 46 filas; de cada una, hueco, bytes y puntos
+F 0xB72D 16
+D 0xB90B 0xBAD8 heroe_2_1B  Caramon, dibujo 0x1B: 46 filas; de cada una, hueco, bytes y puntos
+F 0xB90B 16
+D 0xBAD8 0xBCD3 heroe_2_1C  Caramon, dibujo 0x1C: 46 filas; de cada una, hueco, bytes y puntos
+F 0xBAD8 16
+D 0xBCD3 0xBF1D heroe_2_1D  Caramon, dibujo 0x1D: 45 filas; de cada una, hueco, bytes y puntos
+F 0xBCD3 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

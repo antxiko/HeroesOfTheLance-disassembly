@@ -1,0 +1,32 @@
+B 0xA000 ===== BANCO 0x0D: piezas de decorado =====
+D 0xBC7A 0xBD0A pieza_sin_ficha  Un trozo de decorado de 48 puntos de ancho que no esta en la tabla
+F 0xBC7A 12
+D 0xBD0A 0xC000 libre  Hueco: 0xFF
+F 0xBD0A 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA252 pieza_75_2  Pieza de decorado 0x75: 48 x 64 puntos, dos bits por punto (sigue)
+D 0xA252 0xA366 pieza_76  Pieza de decorado 0x76: 48 x 23 puntos, dos bits por punto
+F 0xA252 12
+D 0xA366 0xA666 pieza_77  Pieza de decorado 0x77: 48 x 64 puntos, dos bits por punto
+F 0xA366 12
+D 0xA666 0xA6D2 pieza_78  Pieza de decorado 0x78: 48 x 9 puntos, dos bits por punto
+F 0xA666 12
+D 0xA6D2 0xA73E pieza_79  Pieza de decorado 0x79: 48 x 9 puntos, dos bits por punto
+F 0xA6D2 12
+D 0xA73E 0xA94E pieza_7A  Pieza de decorado 0x7A: 24 x 88 puntos, dos bits por punto
+F 0xA73E 6
+D 0xA94E 0xAB70 pieza_7B  Pieza de decorado 0x7B: 24 x 91 puntos, dos bits por punto
+F 0xA94E 6
+D 0xAB70 0xAD92 pieza_7C  Pieza de decorado 0x7C: 24 x 91 puntos, dos bits por punto
+F 0xAB70 6
+D 0xAD92 0xAFB4 pieza_7D  Pieza de decorado 0x7D: 24 x 91 puntos, dos bits por punto
+F 0xAD92 6
+D 0xAFB4 0xB1E2 pieza_7E  Pieza de decorado 0x7E: 24 x 93 puntos, dos bits por punto
+F 0xAFB4 6
+D 0xB1E2 0xB40A pieza_7F  Pieza de decorado 0x7F: 24 x 92 puntos, dos bits por punto
+F 0xB1E2 6
+D 0xB40A 0xB842 pieza_80  Pieza de decorado 0x80: 48 x 90 puntos, dos bits por punto
+F 0xB40A 12
+D 0xB842 0xBC7A pieza_81  Pieza de decorado 0x81: 48 x 90 puntos, dos bits por punto
+F 0xB842 12
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

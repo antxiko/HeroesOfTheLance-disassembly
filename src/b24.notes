@@ -1,0 +1,55 @@
+B 0x8000 ===== BANCO 0x24: Aghar, Men =====
+# --- DATOS (tools/datos.py) ---
+D 0x8000 0x80BF monstruo_7_02  Aghar, dibujo 0x02: 29 filas; de cada una, hueco, bytes y puntos
+F 0x8000 16
+D 0x80BF 0x8191 monstruo_7_03  Aghar, dibujo 0x03: 29 filas; de cada una, hueco, bytes y puntos
+F 0x80BF 16
+D 0x8191 0x826E monstruo_7_04  Aghar, dibujo 0x04: 28 filas; de cada una, hueco, bytes y puntos
+F 0x8191 16
+D 0x826E 0x834A monstruo_7_05  Aghar, dibujo 0x05: 28 filas; de cada una, hueco, bytes y puntos
+F 0x826E 16
+D 0x834A 0x8409 monstruo_7_06  Aghar, dibujo 0x06: 29 filas; de cada una, hueco, bytes y puntos
+F 0x834A 16
+D 0x8409 0x84E2 monstruo_7_07  Aghar, dibujo 0x07: 29 filas; de cada una, hueco, bytes y puntos
+F 0x8409 16
+D 0x84E2 0x8598 monstruo_7_08  Aghar, dibujo 0x08: 29 filas; de cada una, hueco, bytes y puntos
+F 0x84E2 16
+D 0x8598 0x8667 monstruo_7_09  Aghar, dibujo 0x09: 29 filas; de cada una, hueco, bytes y puntos
+F 0x8598 16
+D 0x8667 0x873A monstruo_7_0A  Aghar, dibujo 0x0A: 29 filas; de cada una, hueco, bytes y puntos
+F 0x8667 16
+D 0x873A 0x8811 monstruo_7_0B  Aghar, dibujo 0x0B: 28 filas; de cada una, hueco, bytes y puntos
+F 0x873A 16
+D 0x8811 0x89CF monstruo_8_00  Men, dibujo 0x00: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8811 16
+D 0x89CF 0x8B8D monstruo_8_01  Men, dibujo 0x01: 45 filas; de cada una, hueco, bytes y puntos
+F 0x89CF 16
+D 0x8B8D 0x8CE8 monstruo_8_02  Men, dibujo 0x02: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8B8D 16
+D 0x8CE8 0x8E47 monstruo_8_03  Men, dibujo 0x03: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8CE8 16
+D 0x8E47 0x8FC4 monstruo_8_04  Men, dibujo 0x04: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8E47 16
+D 0x8FC4 0x915F monstruo_8_05  Men, dibujo 0x05: 45 filas; de cada una, hueco, bytes y puntos
+F 0x8FC4 16
+D 0x915F 0x92B9 monstruo_8_06  Men, dibujo 0x06: 46 filas; de cada una, hueco, bytes y puntos
+F 0x915F 16
+D 0x92B9 0x9455 monstruo_8_07  Men, dibujo 0x07: 46 filas; de cada una, hueco, bytes y puntos
+F 0x92B9 16
+D 0x9455 0x960B monstruo_8_08  Men, dibujo 0x08: 45 filas; de cada una, hueco, bytes y puntos
+F 0x9455 16
+D 0x960B 0x97A4 monstruo_8_09  Men, dibujo 0x09: 46 filas; de cada una, hueco, bytes y puntos
+F 0x960B 16
+D 0x97A4 0x9923 monstruo_8_0A  Men, dibujo 0x0A: 46 filas; de cada una, hueco, bytes y puntos
+F 0x97A4 16
+D 0x9923 0x9AE8 monstruo_8_0B  Men, dibujo 0x0B: 42 filas; de cada una, hueco, bytes y puntos
+F 0x9923 16
+D 0x9AE8 0x9C7D monstruo_8_0C  Men, dibujo 0x0C: 42 filas; de cada una, hueco, bytes y puntos
+F 0x9AE8 16
+D 0x9C7D 0x9E66 monstruo_8_0D  Men, dibujo 0x0D: 39 filas; de cada una, hueco, bytes y puntos
+F 0x9C7D 16
+D 0x9E66 0x9FE1 monstruo_8_0E  Men, dibujo 0x0E: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9E66 16
+D 0x9FE1 0xA000 monstruo_8_0F  Men, dibujo 0x0F: 45 filas; de cada una, hueco, bytes y puntos
+F 0x9FE1 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

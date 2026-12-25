@@ -1,0 +1,46 @@
+B 0xA000 ===== BANCO 0x1D: Riverwind, Flint =====
+D 0xB6B2 0xB98C dibujo_sin_uso_B6B2  No lo pide ninguna lista: dos poses de Flint
+F 0xB6B2 16
+D 0xBEE9 0xC000 libre  Hueco: 0xFF
+F 0xBEE9 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA01B heroe_6_1B_2  Riverwind, dibujo 0x1B: 45 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0xA01B 0xA190 heroe_6_1C  Riverwind, dibujo 0x1C: 46 filas; de cada una, hueco, bytes y puntos
+F 0xA01B 16
+D 0xA190 0xA36E heroe_6_1D  Riverwind, dibujo 0x1D: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA190 16
+D 0xA36E 0xA503 heroe_6_1E  Riverwind, dibujo 0x1E: 44 filas; de cada una, hueco, bytes y puntos
+F 0xA36E 16
+D 0xA503 0xA6E1 heroe_6_1F  Riverwind, dibujo 0x1F: 43 filas; de cada una, hueco, bytes y puntos
+F 0xA503 16
+D 0xA6E1 0xA880 heroe_6_16  Riverwind, dibujo 0x16: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA6E1 16
+D 0xA880 0xAA1F heroe_6_20  Riverwind, dibujo 0x20: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA880 16
+D 0xAA1F 0xAB76 heroe_7_18  Flint, dibujo 0x18: 37 filas; de cada una, hueco, bytes y puntos
+F 0xAA1F 16
+D 0xAB76 0xACE4 heroe_7_19  Flint, dibujo 0x19: 36 filas; de cada una, hueco, bytes y puntos
+F 0xAB76 16
+D 0xACE4 0xAE24 heroe_7_1A  Flint, dibujo 0x1A: 37 filas; de cada una, hueco, bytes y puntos
+F 0xACE4 16
+D 0xAE24 0xAFC0 heroe_7_1B  Flint, dibujo 0x1B: 35 filas; de cada una, hueco, bytes y puntos
+F 0xAE24 16
+D 0xAFC0 0xB105 heroe_7_1C  Flint, dibujo 0x1C: 36 filas; de cada una, hueco, bytes y puntos
+F 0xAFC0 16
+D 0xB105 0xB242 heroe_7_1D  Flint, dibujo 0x1D: 36 filas; de cada una, hueco, bytes y puntos
+F 0xB105 16
+D 0xB242 0xB39A heroe_7_1E  Flint, dibujo 0x1E: 34 filas; de cada una, hueco, bytes y puntos
+F 0xB242 16
+D 0xB39A 0xB4FE heroe_7_1F  Flint, dibujo 0x1F: 35 filas; de cada una, hueco, bytes y puntos
+F 0xB39A 16
+D 0xB4FE 0xB6B2 heroe_7_20  Flint, dibujo 0x20: 35 filas; de cada una, hueco, bytes y puntos
+F 0xB4FE 16
+D 0xB98C 0xBAD0 heroe_7_26  Flint, dibujo 0x26: 37 filas; de cada una, hueco, bytes y puntos
+F 0xB98C 16
+D 0xBAD0 0xBC3A heroe_7_24  Flint, dibujo 0x24: 37 filas; de cada una, hueco, bytes y puntos
+F 0xBAD0 16
+D 0xBC3A 0xBD88 heroe_7_27  Flint, dibujo 0x27: 35 filas; de cada una, hueco, bytes y puntos
+F 0xBC3A 16
+D 0xBD88 0xBEE9 heroe_7_25  Flint, dibujo 0x25: 36 filas; de cada una, hueco, bytes y puntos
+F 0xBD88 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,55 @@
+B 0x8000 ===== BANCO 0x28: Khisanth, objetos y efectos =====
+# --- DATOS (tools/datos.py) ---
+D 0x8000 0x8EF4 monstruo_11_03  Khisanth, dibujo 0x03: 99 filas; de cada una, hueco, bytes y puntos
+F 0x8000 16
+D 0x8EF4 0x8FD5 cosas_FA  objetos y efectos, dibujo 0xFA: 24 filas; de cada una, hueco, bytes y puntos
+F 0x8EF4 16
+D 0x8FD5 0x932E cosas_FB  objetos y efectos, dibujo 0xFB: 40 filas; de cada una, hueco, bytes y puntos
+F 0x8FD5 16
+D 0x932E 0x964D cosas_FC  objetos y efectos, dibujo 0xFC: 30 filas; de cada una, hueco, bytes y puntos
+F 0x932E 16
+D 0x964D 0x98F7 cosas_FD  objetos y efectos, dibujo 0xFD: 33 filas; de cada una, hueco, bytes y puntos
+F 0x964D 16
+D 0x98F7 0x9935 cosas_00  objetos y efectos, dibujo 0x00: 3 filas; de cada una, hueco, bytes y puntos
+F 0x98F7 16
+D 0x9935 0x9953 cosas_01  objetos y efectos, dibujo 0x01: 2 filas; de cada una, hueco, bytes y puntos
+F 0x9935 16
+D 0x9953 0x996A cosas_02  objetos y efectos, dibujo 0x02: 2 filas; de cada una, hueco, bytes y puntos
+F 0x9953 16
+D 0x996A 0x9988 cosas_03  objetos y efectos, dibujo 0x03: 3 filas; de cada una, hueco, bytes y puntos
+F 0x996A 16
+D 0x9988 0x99C3 cosas_04  objetos y efectos, dibujo 0x04: 3 filas; de cada una, hueco, bytes y puntos
+F 0x9988 16
+D 0x99C3 0x99E1 cosas_05  objetos y efectos, dibujo 0x05: 2 filas; de cada una, hueco, bytes y puntos
+F 0x99C3 16
+D 0x99E1 0x9A12 cosas_06  objetos y efectos, dibujo 0x06: 4 filas; de cada una, hueco, bytes y puntos
+F 0x99E1 16
+D 0x9A12 0x9A30 cosas_07  objetos y efectos, dibujo 0x07: 2 filas; de cada una, hueco, bytes y puntos
+F 0x9A12 16
+D 0x9A30 0x9A4E cosas_08  objetos y efectos, dibujo 0x08: 2 filas; de cada una, hueco, bytes y puntos
+F 0x9A30 16
+D 0x9A4E 0x9AEA cosas_09  objetos y efectos, dibujo 0x09: 26 filas; de cada una, hueco, bytes y puntos
+F 0x9A4E 16
+D 0x9AEA 0x9B86 cosas_0A  objetos y efectos, dibujo 0x0A: 26 filas; de cada una, hueco, bytes y puntos
+F 0x9AEA 16
+D 0x9B86 0x9C22 cosas_0B  objetos y efectos, dibujo 0x0B: 26 filas; de cada una, hueco, bytes y puntos
+F 0x9B86 16
+D 0x9C22 0x9CBE cosas_0C  objetos y efectos, dibujo 0x0C: 26 filas; de cada una, hueco, bytes y puntos
+F 0x9C22 16
+D 0x9CBE 0x9D5A cosas_0D  objetos y efectos, dibujo 0x0D: 26 filas; de cada una, hueco, bytes y puntos
+F 0x9CBE 16
+D 0x9D5A 0x9DF6 cosas_0E  objetos y efectos, dibujo 0x0E: 26 filas; de cada una, hueco, bytes y puntos
+F 0x9D5A 16
+D 0x9DF6 0x9E4A cosas_0F  objetos y efectos, dibujo 0x0F: 12 filas; de cada una, hueco, bytes y puntos
+F 0x9DF6 16
+D 0x9E4A 0x9E9E cosas_10  objetos y efectos, dibujo 0x10: 12 filas; de cada una, hueco, bytes y puntos
+F 0x9E4A 16
+D 0x9E9E 0x9EF2 cosas_11  objetos y efectos, dibujo 0x11: 12 filas; de cada una, hueco, bytes y puntos
+F 0x9E9E 16
+D 0x9EF2 0x9F46 cosas_12  objetos y efectos, dibujo 0x12: 12 filas; de cada una, hueco, bytes y puntos
+F 0x9EF2 16
+D 0x9F46 0x9F66 cosas_13  objetos y efectos, dibujo 0x13: 5 filas; de cada una, hueco, bytes y puntos
+F 0x9F46 16
+D 0x9F66 0xA000 cosas_14  objetos y efectos, dibujo 0x14: 20 filas; de cada una, hueco, bytes y puntos
+F 0x9F66 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

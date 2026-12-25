@@ -1,0 +1,25 @@
+B 0x4000 ===== BANCO 0x06: piezas de decorado =====
+# --- DATOS (tools/datos.py) ---
+D 0x4000 0x4003 pieza_00  Pieza de decorado 0x00: 12 x 1 puntos, dos bits por punto
+F 0x4000 3
+D 0x4003 0x455B pieza_01  Pieza de decorado 0x01: 48 x 114 puntos, dos bits por punto
+F 0x4003 12
+D 0x455B 0x4AB3 pieza_02  Pieza de decorado 0x02: 48 x 114 puntos, dos bits por punto
+F 0x455B 12
+D 0x4AB3 0x500B pieza_03  Pieza de decorado 0x03: 48 x 114 puntos, dos bits por punto
+F 0x4AB3 12
+D 0x500B 0x5563 pieza_04  Pieza de decorado 0x04: 48 x 114 puntos, dos bits por punto
+F 0x500B 12
+D 0x5563 0x58CF pieza_05  Pieza de decorado 0x05: 48 x 73 puntos, dos bits por punto
+F 0x5563 12
+D 0x58CF 0x5A7F pieza_06  Pieza de decorado 0x06: 48 x 36 puntos, dos bits por punto
+F 0x58CF 12
+D 0x5A7F 0x5C65 pieza_07  Pieza de decorado 0x07: 36 x 54 puntos, dos bits por punto
+F 0x5A7F 9
+D 0x5C65 0x5DBB pieza_08  Pieza de decorado 0x08: 12 x 114 puntos, dos bits por punto
+F 0x5C65 3
+D 0x5DBB 0x5F11 pieza_09  Pieza de decorado 0x09: 12 x 114 puntos, dos bits por punto
+F 0x5DBB 3
+D 0x5F11 0x6000 pieza_0A  Pieza de decorado 0x0A: 12 x 114 puntos, dos bits por punto
+F 0x5F11 3
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

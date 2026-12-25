@@ -1,0 +1,4 @@
+B 0x4000 ===== BANCO 0x3C: el final de la pantalla de la escalera, la tabla de textos y los textos en ingles =====
+D 0x4779 0x477D resto_4779  Cuatro bytes detras de la ultima pantalla
+D 0x477D 0x5000 libre  Hueco: 0xFF
+F 0x477D 16

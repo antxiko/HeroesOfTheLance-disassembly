@@ -1,0 +1,8 @@
+B 0x6000 ===== BANCO 0x3D: siguen los textos en ingles, y los japoneses =====
+D 0x67CE 0x67D1 texto_vacio_1  Columna, linea y nada: un texto que no pide nadie
+D 0x6EBD 0x6ED1 espacios  Veinte espacios sueltos
+D 0x750E 0x7512 texto_vacio_2  Otro texto vacio
+D 0x76FF 0x7712 texto_sin_uso  «Hit Space To Start», que no esta en la tabla
+F 0x76FF 19
+D 0x77ED 0x8000 libre  Hueco: 0xFF
+F 0x77ED 16

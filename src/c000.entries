@@ -1,0 +1,22 @@
+0xc000  # tabla de saltos del principio
+0xc003  # tabla de saltos del principio
+0xc006  # tabla de saltos del principio
+0xc009  # tabla de saltos del principio
+0xc00c  # tabla de saltos del principio
+0xc00f  # tabla de saltos del principio
+0xc012  # tabla de saltos del principio
+0xc015  # tabla de saltos del principio
+0xc018  # tabla de saltos del principio
+0xc01b  # tabla de saltos del principio
+0xc01e  # tabla de saltos del principio
+0xc021  # tabla de saltos del principio
+0xc024  # tabla de saltos del principio
+0xc027  # tabla de saltos del principio
+0xc02a  # tabla de saltos del principio
+0xc02d  # tabla de saltos del principio
+0xc030  # tabla de saltos del principio
+0xc033  # tabla de saltos del principio
+0xc036  # tabla de saltos del principio
+0xc547  # el gancho de 0x0038 que pone b00:42D1
+0xc938  # c000:C8CC la pone en el operando del call de C8FA
+0xc050  # direccion de vuelta que c000:C048 mete en la pila

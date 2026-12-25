@@ -1,0 +1,40 @@
+B 0x6000 ===== BANCO 0x13: Sturm, Caramon =====
+D 0x7F0C 0x8000 libre  Hueco: 0xFF
+F 0x7F0C 16
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x6153 heroe_1_24_2  Sturm, dibujo 0x24: 46 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0x6153 0x636F heroe_1_08  Sturm, dibujo 0x08: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6153 16
+D 0x636F 0x6533 heroe_1_09  Sturm, dibujo 0x09: 45 filas; de cada una, hueco, bytes y puntos
+F 0x636F 16
+D 0x6533 0x66B7 heroe_1_0A  Sturm, dibujo 0x0A: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6533 16
+D 0x66B7 0x6861 heroe_1_0B  Sturm, dibujo 0x0B: 46 filas; de cada una, hueco, bytes y puntos
+F 0x66B7 16
+D 0x6861 0x6A21 heroe_1_0C  Sturm, dibujo 0x0C: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6861 16
+D 0x6A21 0x6BAE heroe_1_0D  Sturm, dibujo 0x0D: 45 filas; de cada una, hueco, bytes y puntos
+F 0x6A21 16
+D 0x6BAE 0x6D58 heroe_1_0E  Sturm, dibujo 0x0E: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6BAE 16
+D 0x6D58 0x6F29 heroe_1_0F  Sturm, dibujo 0x0F: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6D58 16
+D 0x6F29 0x70F5 heroe_1_16  Sturm, dibujo 0x16: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6F29 16
+D 0x70F5 0x727C heroe_1_1A  Sturm, dibujo 0x1A: 46 filas; de cada una, hueco, bytes y puntos
+F 0x70F5 16
+D 0x727C 0x7408 heroe_1_1B  Sturm, dibujo 0x1B: 46 filas; de cada una, hueco, bytes y puntos
+F 0x727C 16
+D 0x7408 0x75FD heroe_1_1C  Sturm, dibujo 0x1C: 45 filas; de cada una, hueco, bytes y puntos
+F 0x7408 16
+D 0x75FD 0x77A4 heroe_1_1D  Sturm, dibujo 0x1D: 45 filas; de cada una, hueco, bytes y puntos
+F 0x75FD 16
+D 0x77A4 0x7994 heroe_1_1E  Sturm, dibujo 0x1E: 43 filas; de cada una, hueco, bytes y puntos
+F 0x77A4 16
+D 0x7994 0x7B58 heroe_1_1F  Sturm, dibujo 0x1F: 45 filas; de cada una, hueco, bytes y puntos
+F 0x7994 16
+D 0x7B58 0x7CFB heroe_1_20  Sturm, dibujo 0x20: 46 filas; de cada una, hueco, bytes y puntos
+F 0x7B58 16
+D 0x7CFB 0x7F0C heroe_2_00  Caramon, dibujo 0x00: 46 filas; de cada una, hueco, bytes y puntos
+F 0x7CFB 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,43 @@
+B 0x4000 ===== BANCO 0x16: Caramon, Raistlin =====
+# --- DATOS (tools/datos.py) ---
+D 0x4000 0x41E8 heroe_2_1E  Caramon, dibujo 0x1E: 44 filas; de cada una, hueco, bytes y puntos
+F 0x4000 16
+D 0x41E8 0x43F1 heroe_2_1F  Caramon, dibujo 0x1F: 43 filas; de cada una, hueco, bytes y puntos
+F 0x41E8 16
+D 0x43F1 0x455B heroe_2_20  Caramon, dibujo 0x20: 30 filas; de cada una, hueco, bytes y puntos
+F 0x43F1 16
+D 0x455B 0x4713 heroe_2_26  Caramon, dibujo 0x26: 46 filas; de cada una, hueco, bytes y puntos
+F 0x455B 16
+D 0x4713 0x48BF heroe_2_27  Caramon, dibujo 0x27: 46 filas; de cada una, hueco, bytes y puntos
+F 0x4713 16
+D 0x48BF 0x4A90 heroe_2_24  Caramon, dibujo 0x24: 46 filas; de cada una, hueco, bytes y puntos
+F 0x48BF 16
+D 0x4A90 0x4C6E heroe_2_1A  Caramon, dibujo 0x1A: 46 filas; de cada una, hueco, bytes y puntos
+F 0x4A90 16
+D 0x4C6E 0x4E0F heroe_3_00  Raistlin, dibujo 0x00: 45 filas; de cada una, hueco, bytes y puntos
+F 0x4C6E 16
+D 0x4E0F 0x4F88 heroe_3_01  Raistlin, dibujo 0x01: 44 filas; de cada una, hueco, bytes y puntos
+F 0x4E0F 16
+D 0x4F88 0x50E1 heroe_3_02  Raistlin, dibujo 0x02: 46 filas; de cada una, hueco, bytes y puntos
+F 0x4F88 16
+D 0x50E1 0x525C heroe_3_03  Raistlin, dibujo 0x03: 45 filas; de cada una, hueco, bytes y puntos
+F 0x50E1 16
+D 0x525C 0x541C heroe_3_26  Raistlin, dibujo 0x26: 44 filas; de cada una, hueco, bytes y puntos
+F 0x525C 16
+D 0x541C 0x55A5 heroe_3_27  Raistlin, dibujo 0x27: 44 filas; de cada una, hueco, bytes y puntos
+F 0x541C 16
+D 0x55A5 0x576F heroe_3_04  Raistlin, dibujo 0x04: 45 filas; de cada una, hueco, bytes y puntos
+F 0x55A5 16
+D 0x576F 0x58FB heroe_3_05  Raistlin, dibujo 0x05: 44 filas; de cada una, hueco, bytes y puntos
+F 0x576F 16
+D 0x58FB 0x5A4A heroe_3_06  Raistlin, dibujo 0x06: 46 filas; de cada una, hueco, bytes y puntos
+F 0x58FB 16
+D 0x5A4A 0x5BBF heroe_3_07  Raistlin, dibujo 0x07: 45 filas; de cada una, hueco, bytes y puntos
+F 0x5A4A 16
+D 0x5BBF 0x5CE0 heroe_3_15  Raistlin, dibujo 0x15: 32 filas; de cada una, hueco, bytes y puntos
+F 0x5BBF 16
+D 0x5CE0 0x5E7B heroe_3_24  Raistlin, dibujo 0x24: 42 filas; de cada una, hueco, bytes y puntos
+F 0x5CE0 16
+D 0x5E7B 0x6000 heroe_3_25  Raistlin, dibujo 0x25: 40 filas; de cada una, hueco, bytes y puntos
+F 0x5E7B 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

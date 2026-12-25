@@ -1,0 +1,35 @@
+B 0x6000 ===== BANCO 0x0F: objetos y efectos, pantallas comprimidas, dibujos rectangulares =====
+D 0x744F 0x7500 libre  Hueco: 0xFF
+F 0x744F 16
+D 0x7EF0 0x8000 libre  Hueco: 0xFF
+F 0x7EF0 16
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x61B3 cosas_EF  objetos y efectos, dibujo 0xEF: 17 filas; de cada una, hueco, bytes y puntos
+F 0x6000 16
+D 0x61B3 0x6366 cosas_F0  objetos y efectos, dibujo 0xF0: 17 filas; de cada una, hueco, bytes y puntos
+F 0x61B3 16
+D 0x6366 0x65BA cosas_F1  objetos y efectos, dibujo 0xF1: 48 filas; de cada una, hueco, bytes y puntos
+F 0x6366 16
+D 0x65BA 0x680E cosas_F2  objetos y efectos, dibujo 0xF2: 48 filas; de cada una, hueco, bytes y puntos
+F 0x65BA 16
+D 0x680E 0x686A cosas_F3  objetos y efectos, dibujo 0xF3: 23 filas; de cada una, hueco, bytes y puntos
+F 0x680E 16
+D 0x686A 0x68AE cosas_F4  objetos y efectos, dibujo 0xF4: 16 filas; de cada una, hueco, bytes y puntos
+F 0x686A 16
+D 0x68AE 0x690C cosas_F5  objetos y efectos, dibujo 0xF5: 21 filas; de cada una, hueco, bytes y puntos
+F 0x68AE 16
+D 0x690C 0x6990 cosas_F6  objetos y efectos, dibujo 0xF6: 27 filas; de cada una, hueco, bytes y puntos
+F 0x690C 16
+D 0x6990 0x6A9A cosas_F7  objetos y efectos, dibujo 0xF7: 41 filas; de cada una, hueco, bytes y puntos
+F 0x6990 16
+D 0x6A9A 0x6C19 cosas_F8  objetos y efectos, dibujo 0xF8: 60 filas; de cada una, hueco, bytes y puntos
+F 0x6A9A 16
+D 0x6C19 0x6D38 cosas_F9  objetos y efectos, dibujo 0xF9: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6C19 16
+D 0x6D38 0x744F pantalla_0C  Pantalla 0x0C, comprimida
+F 0x6D38 16
+D 0x7500 0x79F8 cuadro_1C  Dibujo rectangular 0x1C: 48 x 53 puntos
+F 0x7500 24
+D 0x79F8 0x7EF0 cuadro_1D  Dibujo rectangular 0x1D: 48 x 53 puntos
+F 0x79F8 24
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

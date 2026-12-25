@@ -1,0 +1,75 @@
+B 0x4000 ===== BANCO 2: cargar una sala, la presentacion, la pantalla de opciones, la cascada y la caida; y detras, las salas =====
+L 0x4000 t_carga_sala
+L 0x4003 t_presentacion
+L 0x4006 t_cascada
+L 0x4009 t_caida
+L 0x4040 carga_sala  Copia a la RAM las listas de la sala A, que estan en las paginas 1 y 2
+4040 dos bytes por sala
+404F los diez bytes de la sala
+405F su decorado, hasta el 0xFF
+4072 sus simas, hasta el 0
+4083 sus puertas, hasta el 0
+409A las piezas de decorado, en 9CEB
+L 0x40A1 presentacion  La pantalla de opciones y, si se pide, el titulo y las fichas de los ocho heroes
+40A5 lo que se eligio
+40A8 un segundo
+40B2 la musica del titulo, dos vueltas
+40B8 la paleta, a negro de golpe
+40CC la portada
+40DB tres segundos
+40E0 la musica de los heroes, sin fin
+4103 los creditos, dos paginas
+413F los ocho heroes: su dibujo y su ficha
+414F la puerta de las ruinas
+41AA la puerta se abre: dos dibujos
+4200 y se acabo
+D 0x4224 0x422B orden_puerta  La copia de una pagina a la otra, para abrir la puerta
+F 0x4224 7
+D 0x422B 0x4236 textos_presentacion  «Prepare to enter Xak Tsaroth», las dos paginas de creditos y las ocho fichas, por orden
+F 0x422B 1,10
+L 0x4236 pinta_heroe  La ficha del heroe A: dibujo grande, texto y su paleta
+L 0x4271 cascada  La cascada de la sala 9: cura a todos los vivos
+42C6 hace correr el agua girando la paleta
+42D9 el disparo o ESC
+4308 cada heroe, con todos los puntos de golpe que puede tener
+4328 la bandera de la cascada, fuera
+D 0x436D 0x436F textos_cascada  «You are at the waterfall» y «The Waterfall has cured some of your wounds»
+L 0x436F caida  Por el agujero: la escalera y dos heroes que caen; y se baja de fase
+43D0 suenan campanas a lo lejos
+43DD la musica de la fase siguiente
+L 0x43EA cae_uno  Un heroe cae por la pantalla
+D 0x443F 0x4447 orden_caida  La copia de la pantalla de la escalera
+F 0x443F 8
+D 0x4447 0x4448 texto_caida  «You hear the sound of distant alarm bells»
+L 0x4448 pr_espera  Espera A cuadros
+L 0x4450 pr_aparece  Aparece desde el negro, y medio segundo
+L 0x4466 pr_llama17  Llama a la rutina IX de la pagina 0x17
+L 0x4471 pr_llama0  Llama a la rutina IX del banco 0
+L 0x447C pr_marco  Pinta el marco y los retratos con todo apagado
+L 0x449D opciones  La pantalla del principio: idioma, sonido y ver o no el titulo
+44AC 0xD202: 1, japones; 2, con sonido; 3, ver el titulo
+44DD arriba?
+44E6 la linea de antes; antes de la primera, la tercera
+4500 abajo?
+4520 a los lados: cambia la opcion
+452A el espacio
+4532 las tres opciones, a su sitio
+4553 sin sonido
+D 0x458A 0x4591 textos_opciones  Las tres parejas de opciones y «Hit space»
+L 0x4591 escribe_pareja  Vuelve a escribir la linea, con el color de la elegida
+L 0x45A4 dos_opciones  Las dos opciones de una linea: la elegida, en color E
+4146 el heroe siguiente
+417D la copia que descubre la puerta
+41B1 columna 4, linea 0x63
+4242 la musica no se para
+42ED gasta azar mientras espera
+431B el que puede tener cero... no se cura
+43B9 dos heroes, uno detras de otro
+43FE la casilla 11, arriba
+4412 hasta la linea 0x7C
+4424 siete lineas y una casilla por paso
+4437 y se va
+44B0 las tres parejas
+44B9 el color de las elegidas
+44D6 las teclas
+45A8 bit 0: la primera; si no, la segunda

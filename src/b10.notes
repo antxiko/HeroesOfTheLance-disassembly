@@ -1,0 +1,47 @@
+B 0x8000 ===== BANCO 0x10: Goldmoon =====
+# --- DATOS (tools/datos.py) ---
+D 0x8000 0x8191 heroe_0_00  Goldmoon, dibujo 0x00: 44 filas; de cada una, hueco, bytes y puntos
+F 0x8000 16
+D 0x8191 0x82F5 heroe_0_01  Goldmoon, dibujo 0x01: 43 filas; de cada una, hueco, bytes y puntos
+F 0x8191 16
+D 0x82F5 0x8437 heroe_0_02  Goldmoon, dibujo 0x02: 44 filas; de cada una, hueco, bytes y puntos
+F 0x82F5 16
+D 0x8437 0x85A2 heroe_0_03  Goldmoon, dibujo 0x03: 44 filas; de cada una, hueco, bytes y puntos
+F 0x8437 16
+D 0x85A2 0x876E heroe_0_04  Goldmoon, dibujo 0x04: 45 filas; de cada una, hueco, bytes y puntos
+F 0x85A2 16
+D 0x876E 0x88EA heroe_0_05  Goldmoon, dibujo 0x05: 43 filas; de cada una, hueco, bytes y puntos
+F 0x876E 16
+D 0x88EA 0x8A20 heroe_0_06  Goldmoon, dibujo 0x06: 44 filas; de cada una, hueco, bytes y puntos
+F 0x88EA 16
+D 0x8A20 0x8B77 heroe_0_07  Goldmoon, dibujo 0x07: 44 filas; de cada una, hueco, bytes y puntos
+F 0x8A20 16
+D 0x8B77 0x8CF8 heroe_0_08  Goldmoon, dibujo 0x08: 43 filas; de cada una, hueco, bytes y puntos
+F 0x8B77 16
+D 0x8CF8 0x8E72 heroe_0_09  Goldmoon, dibujo 0x09: 43 filas; de cada una, hueco, bytes y puntos
+F 0x8CF8 16
+D 0x8E72 0x8FF7 heroe_0_0A  Goldmoon, dibujo 0x0A: 44 filas; de cada una, hueco, bytes y puntos
+F 0x8E72 16
+D 0x8FF7 0x9186 heroe_0_0B  Goldmoon, dibujo 0x0B: 44 filas; de cada una, hueco, bytes y puntos
+F 0x8FF7 16
+D 0x9186 0x938B heroe_0_0C  Goldmoon, dibujo 0x0C: 45 filas; de cada una, hueco, bytes y puntos
+F 0x9186 16
+D 0x938B 0x94F9 heroe_0_0D  Goldmoon, dibujo 0x0D: 43 filas; de cada una, hueco, bytes y puntos
+F 0x938B 16
+D 0x94F9 0x9652 heroe_0_0E  Goldmoon, dibujo 0x0E: 44 filas; de cada una, hueco, bytes y puntos
+F 0x94F9 16
+D 0x9652 0x97B4 heroe_0_0F  Goldmoon, dibujo 0x0F: 44 filas; de cada una, hueco, bytes y puntos
+F 0x9652 16
+D 0x97B4 0x994B heroe_0_26  Goldmoon, dibujo 0x26: 45 filas; de cada una, hueco, bytes y puntos
+F 0x97B4 16
+D 0x994B 0x9AA6 heroe_0_27  Goldmoon, dibujo 0x27: 44 filas; de cada una, hueco, bytes y puntos
+F 0x994B 16
+D 0x9AA6 0x9C21 heroe_0_25  Goldmoon, dibujo 0x25: 45 filas; de cada una, hueco, bytes y puntos
+F 0x9AA6 16
+D 0x9C21 0x9DA1 heroe_0_18  Goldmoon, dibujo 0x18: 43 filas; de cada una, hueco, bytes y puntos
+F 0x9C21 16
+D 0x9DA1 0x9EFE heroe_0_19  Goldmoon, dibujo 0x19: 41 filas; de cada una, hueco, bytes y puntos
+F 0x9DA1 16
+D 0x9EFE 0xA000 heroe_0_1A  Goldmoon, dibujo 0x1A: 39 filas; de cada una, hueco, bytes y puntos
+F 0x9EFE 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

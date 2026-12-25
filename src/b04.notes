@@ -1,0 +1,642 @@
+B 0x8000 ===== BANCO 4: sigue el decorado de las salas, y la tabla de piezas de decorado =====
+D 0x8704 0x8706 relleno_8704  Dos ceros
+D 0x9AA7 0x9AA9 relleno_9AA7  Dos ceros
+D 0x9B36 0x9B37 final_9B36  El cero del final de una lista
+D 0x9B3B 0x9B3C final_9B3B  El cero del final de una lista
+D 0x9BD0 0x9BD3 piezas_sin_uso_1  Una lista de una pieza que no usa ninguna sala
+D 0x9BD6 0x9BD9 piezas_sin_uso_2  Otra
+D 0x9C7B 0x9C7F resto_9C7B  Un resto, sin direccion en ninguna sala
+D 0x9C93 0x9C96 piezas_sin_uso_3  Otra lista de una pieza, sin sala
+D 0x9CDA 0x9CDF resto_9CDA  Un hueco que borrar y un cero, sin direccion en ninguna sala
+D 0x9C66 0x9C6A resto_9C66  Una pieza para poner encima, sin direccion en ninguna sala
+# --- DATOS (tools/datos.py) ---
+D 0x8000 0x80EB decorado_51_2  Decorado de la sala 0x51: columna y lista de piezas (sigue)
+D 0x80EB 0x8254 decorado_52  Decorado de la sala 0x52: columna y lista de piezas
+F 0x80EB 3
+D 0x8254 0x83BD decorado_53  Decorado de la sala 0x53: columna y lista de piezas
+F 0x8254 3
+D 0x83BD 0x8526 decorado_54  Decorado de la sala 0x54: columna y lista de piezas
+F 0x83BD 3
+D 0x8526 0x8529 simas_01  Simas de la sala 0x01: desde y hasta que casilla
+F 0x8526 2
+D 0x8529 0x852C simas_02  Simas de la sala 0x02: desde y hasta que casilla
+F 0x8529 2
+D 0x852C 0x852D simas_03  Simas de la sala 0x03: desde y hasta que casilla
+F 0x852C 2
+D 0x852D 0x852E simas_04  Simas de la sala 0x04: desde y hasta que casilla
+F 0x852D 2
+D 0x852E 0x852F simas_05  Simas de la sala 0x05: desde y hasta que casilla
+F 0x852E 2
+D 0x852F 0x8534 simas_06  Simas de la sala 0x06: desde y hasta que casilla
+F 0x852F 2
+D 0x8534 0x8535 simas_07  Simas de la sala 0x07: desde y hasta que casilla
+F 0x8534 2
+D 0x8535 0x8536 simas_08  Simas de la sala 0x08: desde y hasta que casilla
+F 0x8535 2
+D 0x8536 0x8539 simas_09  Simas de la sala 0x09: desde y hasta que casilla
+F 0x8536 2
+D 0x8539 0x853A simas_0A  Simas de la sala 0x0A: desde y hasta que casilla
+F 0x8539 2
+D 0x853A 0x853B simas_0B  Simas de la sala 0x0B: desde y hasta que casilla
+F 0x853A 2
+D 0x853B 0x853C simas_0C  Simas de la sala 0x0C: desde y hasta que casilla
+F 0x853B 2
+D 0x853C 0x853D simas_0D  Simas de la sala 0x0D: desde y hasta que casilla
+F 0x853C 2
+D 0x853D 0x853E simas_0E  Simas de la sala 0x0E: desde y hasta que casilla
+F 0x853D 2
+D 0x853E 0x853F simas_0F  Simas de la sala 0x0F: desde y hasta que casilla
+F 0x853E 2
+D 0x853F 0x8542 simas_10  Simas de la sala 0x10: desde y hasta que casilla
+F 0x853F 2
+D 0x8542 0x8543 simas_11  Simas de la sala 0x11: desde y hasta que casilla
+F 0x8542 2
+D 0x8543 0x8544 simas_12  Simas de la sala 0x12: desde y hasta que casilla
+F 0x8543 2
+D 0x8544 0x8545 simas_13  Simas de la sala 0x13: desde y hasta que casilla
+F 0x8544 2
+D 0x8545 0x8546 simas_14  Simas de la sala 0x14: desde y hasta que casilla
+F 0x8545 2
+D 0x8546 0x8547 simas_15  Simas de la sala 0x15: desde y hasta que casilla
+F 0x8546 2
+D 0x8547 0x8548 simas_16  Simas de la sala 0x16: desde y hasta que casilla
+F 0x8547 2
+D 0x8548 0x8549 simas_17  Simas de la sala 0x17: desde y hasta que casilla
+F 0x8548 2
+D 0x8549 0x854C simas_18  Simas de la sala 0x18: desde y hasta que casilla
+F 0x8549 2
+D 0x854C 0x854D simas_19  Simas de la sala 0x19: desde y hasta que casilla
+F 0x854C 2
+D 0x854D 0x854E simas_1A  Simas de la sala 0x1A: desde y hasta que casilla
+F 0x854D 2
+D 0x854E 0x854F simas_1B  Simas de la sala 0x1B: desde y hasta que casilla
+F 0x854E 2
+D 0x854F 0x8550 simas_1C  Simas de la sala 0x1C: desde y hasta que casilla
+F 0x854F 2
+D 0x8550 0x8551 simas_1D  Simas de la sala 0x1D: desde y hasta que casilla
+F 0x8550 2
+D 0x8551 0x8552 simas_1E  Simas de la sala 0x1E: desde y hasta que casilla
+F 0x8551 2
+D 0x8552 0x8553 simas_1F  Simas de la sala 0x1F: desde y hasta que casilla
+F 0x8552 2
+D 0x8553 0x8554 simas_20  Simas de la sala 0x20: desde y hasta que casilla
+F 0x8553 2
+D 0x8554 0x8555 simas_21  Simas de la sala 0x21: desde y hasta que casilla
+F 0x8554 2
+D 0x8555 0x8556 simas_22  Simas de la sala 0x22: desde y hasta que casilla
+F 0x8555 2
+D 0x8556 0x8557 simas_23  Simas de la sala 0x23: desde y hasta que casilla
+F 0x8556 2
+D 0x8557 0x8558 simas_24  Simas de la sala 0x24: desde y hasta que casilla
+F 0x8557 2
+D 0x8558 0x8559 simas_25  Simas de la sala 0x25: desde y hasta que casilla
+F 0x8558 2
+D 0x8559 0x855A simas_26  Simas de la sala 0x26: desde y hasta que casilla
+F 0x8559 2
+D 0x855A 0x8563 simas_27  Simas de la sala 0x27: desde y hasta que casilla
+F 0x855A 2
+D 0x8563 0x8564 simas_28  Simas de la sala 0x28: desde y hasta que casilla
+F 0x8563 2
+D 0x8564 0x8565 simas_29  Simas de la sala 0x29: desde y hasta que casilla
+F 0x8564 2
+D 0x8565 0x8566 simas_2A  Simas de la sala 0x2A: desde y hasta que casilla
+F 0x8565 2
+D 0x8566 0x8567 simas_2B  Simas de la sala 0x2B: desde y hasta que casilla
+F 0x8566 2
+D 0x8567 0x8568 simas_2C  Simas de la sala 0x2C: desde y hasta que casilla
+F 0x8567 2
+D 0x8568 0x8569 simas_2D  Simas de la sala 0x2D: desde y hasta que casilla
+F 0x8568 2
+D 0x8569 0x856A simas_2E  Simas de la sala 0x2E: desde y hasta que casilla
+F 0x8569 2
+D 0x856A 0x856B simas_2F  Simas de la sala 0x2F: desde y hasta que casilla
+F 0x856A 2
+D 0x856B 0x856C simas_30  Simas de la sala 0x30: desde y hasta que casilla
+F 0x856B 2
+D 0x856C 0x856D simas_31  Simas de la sala 0x31: desde y hasta que casilla
+F 0x856C 2
+D 0x856D 0x856E simas_32  Simas de la sala 0x32: desde y hasta que casilla
+F 0x856D 2
+D 0x856E 0x856F simas_33  Simas de la sala 0x33: desde y hasta que casilla
+F 0x856E 2
+D 0x856F 0x8570 simas_34  Simas de la sala 0x34: desde y hasta que casilla
+F 0x856F 2
+D 0x8570 0x8571 simas_35  Simas de la sala 0x35: desde y hasta que casilla
+F 0x8570 2
+D 0x8571 0x8574 simas_36  Simas de la sala 0x36: desde y hasta que casilla
+F 0x8571 2
+D 0x8574 0x8577 simas_37  Simas de la sala 0x37: desde y hasta que casilla
+F 0x8574 2
+D 0x8577 0x857C simas_38  Simas de la sala 0x38: desde y hasta que casilla
+F 0x8577 2
+D 0x857C 0x8581 simas_39  Simas de la sala 0x39: desde y hasta que casilla
+F 0x857C 2
+D 0x8581 0x8584 simas_3A  Simas de la sala 0x3A: desde y hasta que casilla
+F 0x8581 2
+D 0x8584 0x858D simas_3B  Simas de la sala 0x3B: desde y hasta que casilla
+F 0x8584 2
+D 0x858D 0x8598 simas_3C  Simas de la sala 0x3C: desde y hasta que casilla
+F 0x858D 2
+D 0x8598 0x85A1 simas_3D  Simas de la sala 0x3D: desde y hasta que casilla
+F 0x8598 2
+D 0x85A1 0x85AC simas_3E  Simas de la sala 0x3E: desde y hasta que casilla
+F 0x85A1 2
+D 0x85AC 0x85B3 simas_3F  Simas de la sala 0x3F: desde y hasta que casilla
+F 0x85AC 2
+D 0x85B3 0x85BC simas_40  Simas de la sala 0x40: desde y hasta que casilla
+F 0x85B3 2
+D 0x85BC 0x85CB simas_41  Simas de la sala 0x41: desde y hasta que casilla
+F 0x85BC 2
+D 0x85CB 0x85E4 simas_42  Simas de la sala 0x42: desde y hasta que casilla
+F 0x85CB 2
+D 0x85E4 0x85FD simas_43  Simas de la sala 0x43: desde y hasta que casilla
+F 0x85E4 2
+D 0x85FD 0x8608 simas_44  Simas de la sala 0x44: desde y hasta que casilla
+F 0x85FD 2
+D 0x8608 0x8609 simas_45  Simas de la sala 0x45: desde y hasta que casilla
+F 0x8608 2
+D 0x8609 0x8614 simas_46  Simas de la sala 0x46: desde y hasta que casilla
+F 0x8609 2
+D 0x8614 0x8627 simas_47  Simas de la sala 0x47: desde y hasta que casilla
+F 0x8614 2
+D 0x8627 0x863C simas_48  Simas de la sala 0x48: desde y hasta que casilla
+F 0x8627 2
+D 0x863C 0x864F simas_49  Simas de la sala 0x49: desde y hasta que casilla
+F 0x863C 2
+D 0x864F 0x8660 simas_4A  Simas de la sala 0x4A: desde y hasta que casilla
+F 0x864F 2
+D 0x8660 0x866F simas_4B  Simas de la sala 0x4B: desde y hasta que casilla
+F 0x8660 2
+D 0x866F 0x867C simas_4C  Simas de la sala 0x4C: desde y hasta que casilla
+F 0x866F 2
+D 0x867C 0x868B simas_4D  Simas de la sala 0x4D: desde y hasta que casilla
+F 0x867C 2
+D 0x868B 0x869C simas_4E  Simas de la sala 0x4E: desde y hasta que casilla
+F 0x868B 2
+D 0x869C 0x86B3 simas_4F  Simas de la sala 0x4F: desde y hasta que casilla
+F 0x869C 2
+D 0x86B3 0x86C6 simas_50  Simas de la sala 0x50: desde y hasta que casilla
+F 0x86B3 2
+D 0x86C6 0x86D7 simas_51  Simas de la sala 0x51: desde y hasta que casilla
+F 0x86C6 2
+D 0x86D7 0x86E6 simas_52  Simas de la sala 0x52: desde y hasta que casilla
+F 0x86D7 2
+D 0x86E6 0x86F7 simas_53  Simas de la sala 0x53: desde y hasta que casilla
+F 0x86E6 2
+D 0x86F7 0x8704 simas_54  Simas de la sala 0x54: desde y hasta que casilla
+F 0x86F7 2
+D 0x8706 0x8707 ultima_01  La ultima lista de la sala 0x01; solo se copia su primer byte
+F 0x8706 1
+D 0x8707 0x8730 puertas_01  Puertas de la sala 0x01: desde, hasta, a que sala, banderas y donde se llega
+F 0x8707 5
+D 0x8730 0x8745 puertas_02  Puertas de la sala 0x02: desde, hasta, a que sala, banderas y donde se llega
+F 0x8730 5
+D 0x8745 0x8755 puertas_03  Puertas de la sala 0x03: desde, hasta, a que sala, banderas y donde se llega
+F 0x8745 5
+D 0x8755 0x8765 puertas_04  Puertas de la sala 0x04: desde, hasta, a que sala, banderas y donde se llega
+F 0x8755 5
+D 0x8765 0x8784 puertas_05  Puertas de la sala 0x05: desde, hasta, a que sala, banderas y donde se llega
+F 0x8765 5
+D 0x8784 0x8799 puertas_06  Puertas de la sala 0x06: desde, hasta, a que sala, banderas y donde se llega
+F 0x8784 5
+D 0x8799 0x87AE puertas_07  Puertas de la sala 0x07: desde, hasta, a que sala, banderas y donde se llega
+F 0x8799 5
+D 0x87AE 0x87B9 puertas_08  Puertas de la sala 0x08: desde, hasta, a que sala, banderas y donde se llega
+F 0x87AE 5
+D 0x87B9 0x87D3 puertas_09  Puertas de la sala 0x09: desde, hasta, a que sala, banderas y donde se llega
+F 0x87B9 5
+D 0x87D3 0x87D9 puertas_0A  Puertas de la sala 0x0A: desde, hasta, a que sala, banderas y donde se llega
+F 0x87D3 5
+D 0x87D9 0x87DF puertas_0B  Puertas de la sala 0x0B: desde, hasta, a que sala, banderas y donde se llega
+F 0x87D9 5
+D 0x87DF 0x87F4 puertas_0C  Puertas de la sala 0x0C: desde, hasta, a que sala, banderas y donde se llega
+F 0x87DF 5
+D 0x87F4 0x8804 puertas_0D  Puertas de la sala 0x0D: desde, hasta, a que sala, banderas y donde se llega
+F 0x87F4 5
+D 0x8804 0x880F puertas_0E  Puertas de la sala 0x0E: desde, hasta, a que sala, banderas y donde se llega
+F 0x8804 5
+D 0x880F 0x881A puertas_0F  Puertas de la sala 0x0F: desde, hasta, a que sala, banderas y donde se llega
+F 0x880F 5
+D 0x881A 0x882A puertas_10  Puertas de la sala 0x10: desde, hasta, a que sala, banderas y donde se llega
+F 0x881A 5
+D 0x882A 0x882B puertas_11  Puertas de la sala 0x11: desde, hasta, a que sala, banderas y donde se llega
+F 0x882A 5
+D 0x882B 0x8836 puertas_12  Puertas de la sala 0x12: desde, hasta, a que sala, banderas y donde se llega
+F 0x882B 5
+D 0x8836 0x8846 puertas_13  Puertas de la sala 0x13: desde, hasta, a que sala, banderas y donde se llega
+F 0x8836 5
+D 0x8846 0x8851 puertas_14  Puertas de la sala 0x14: desde, hasta, a que sala, banderas y donde se llega
+F 0x8846 5
+D 0x8851 0x8861 puertas_15  Puertas de la sala 0x15: desde, hasta, a que sala, banderas y donde se llega
+F 0x8851 5
+D 0x8861 0x8871 puertas_16  Puertas de la sala 0x16: desde, hasta, a que sala, banderas y donde se llega
+F 0x8861 5
+D 0x8871 0x8881 puertas_17  Puertas de la sala 0x17: desde, hasta, a que sala, banderas y donde se llega
+F 0x8871 5
+D 0x8881 0x888C puertas_18  Puertas de la sala 0x18: desde, hasta, a que sala, banderas y donde se llega
+F 0x8881 5
+D 0x888C 0x8892 puertas_19  Puertas de la sala 0x19: desde, hasta, a que sala, banderas y donde se llega
+F 0x888C 5
+D 0x8892 0x889D puertas_1A  Puertas de la sala 0x1A: desde, hasta, a que sala, banderas y donde se llega
+F 0x8892 5
+D 0x889D 0x88AD puertas_1B  Puertas de la sala 0x1B: desde, hasta, a que sala, banderas y donde se llega
+F 0x889D 5
+D 0x88AD 0x88BD puertas_1C  Puertas de la sala 0x1C: desde, hasta, a que sala, banderas y donde se llega
+F 0x88AD 5
+D 0x88BD 0x88CD puertas_1D  Puertas de la sala 0x1D: desde, hasta, a que sala, banderas y donde se llega
+F 0x88BD 5
+D 0x88CD 0x88DD puertas_1E  Puertas de la sala 0x1E: desde, hasta, a que sala, banderas y donde se llega
+F 0x88CD 5
+D 0x88DD 0x88FC puertas_1F  Puertas de la sala 0x1F: desde, hasta, a que sala, banderas y donde se llega
+F 0x88DD 5
+D 0x88FC 0x8907 puertas_20  Puertas de la sala 0x20: desde, hasta, a que sala, banderas y donde se llega
+F 0x88FC 5
+D 0x8907 0x8912 puertas_21  Puertas de la sala 0x21: desde, hasta, a que sala, banderas y donde se llega
+F 0x8907 5
+D 0x8912 0x891D puertas_22  Puertas de la sala 0x22: desde, hasta, a que sala, banderas y donde se llega
+F 0x8912 5
+D 0x891D 0x8932 puertas_23  Puertas de la sala 0x23: desde, hasta, a que sala, banderas y donde se llega
+F 0x891D 5
+D 0x8932 0x893D puertas_24  Puertas de la sala 0x24: desde, hasta, a que sala, banderas y donde se llega
+F 0x8932 5
+D 0x893D 0x893E puertas_25  Puertas de la sala 0x25: desde, hasta, a que sala, banderas y donde se llega
+F 0x893D 5
+D 0x893E 0x8944 puertas_26  Puertas de la sala 0x26: desde, hasta, a que sala, banderas y donde se llega
+F 0x893E 5
+D 0x8944 0x894F puertas_27  Puertas de la sala 0x27: desde, hasta, a que sala, banderas y donde se llega
+F 0x8944 5
+D 0x894F 0x8950 puertas_28  Puertas de la sala 0x28: desde, hasta, a que sala, banderas y donde se llega
+F 0x894F 5
+D 0x8950 0x8960 puertas_29  Puertas de la sala 0x29: desde, hasta, a que sala, banderas y donde se llega
+F 0x8950 5
+D 0x8960 0x8970 puertas_2A  Puertas de la sala 0x2A: desde, hasta, a que sala, banderas y donde se llega
+F 0x8960 5
+D 0x8970 0x8980 puertas_2B  Puertas de la sala 0x2B: desde, hasta, a que sala, banderas y donde se llega
+F 0x8970 5
+D 0x8980 0x8990 puertas_2C  Puertas de la sala 0x2C: desde, hasta, a que sala, banderas y donde se llega
+F 0x8980 5
+D 0x8990 0x89A0 puertas_2D  Puertas de la sala 0x2D: desde, hasta, a que sala, banderas y donde se llega
+F 0x8990 5
+D 0x89A0 0x89AB puertas_2E  Puertas de la sala 0x2E: desde, hasta, a que sala, banderas y donde se llega
+F 0x89A0 5
+D 0x89AB 0x89C5 puertas_2F  Puertas de la sala 0x2F: desde, hasta, a que sala, banderas y donde se llega
+F 0x89AB 5
+D 0x89C5 0x89D0 puertas_30  Puertas de la sala 0x30: desde, hasta, a que sala, banderas y donde se llega
+F 0x89C5 5
+D 0x89D0 0x89DB puertas_31  Puertas de la sala 0x31: desde, hasta, a que sala, banderas y donde se llega
+F 0x89D0 5
+D 0x89DB 0x89EB puertas_32  Puertas de la sala 0x32: desde, hasta, a que sala, banderas y donde se llega
+F 0x89DB 5
+D 0x89EB 0x89F6 puertas_33  Puertas de la sala 0x33: desde, hasta, a que sala, banderas y donde se llega
+F 0x89EB 5
+D 0x89F6 0x8A06 puertas_34  Puertas de la sala 0x34: desde, hasta, a que sala, banderas y donde se llega
+F 0x89F6 5
+D 0x8A06 0x8A11 puertas_35  Puertas de la sala 0x35: desde, hasta, a que sala, banderas y donde se llega
+F 0x8A06 5
+D 0x8A11 0x8A1C puertas_36  Puertas de la sala 0x36: desde, hasta, a que sala, banderas y donde se llega
+F 0x8A11 5
+D 0x8A1C 0x8A6D puertas_37  Puertas de la sala 0x37: desde, hasta, a que sala, banderas y donde se llega
+F 0x8A1C 5
+D 0x8A6D 0x8B04 puertas_38  Puertas de la sala 0x38: desde, hasta, a que sala, banderas y donde se llega
+F 0x8A6D 5
+D 0x8B04 0x8B9B puertas_39  Puertas de la sala 0x39: desde, hasta, a que sala, banderas y donde se llega
+F 0x8B04 5
+D 0x8B9B 0x8C32 puertas_3A  Puertas de la sala 0x3A: desde, hasta, a que sala, banderas y donde se llega
+F 0x8B9B 5
+D 0x8C32 0x8CC9 puertas_3B  Puertas de la sala 0x3B: desde, hasta, a que sala, banderas y donde se llega
+F 0x8C32 5
+D 0x8CC9 0x8D60 puertas_3C  Puertas de la sala 0x3C: desde, hasta, a que sala, banderas y donde se llega
+F 0x8CC9 5
+D 0x8D60 0x8DF7 puertas_3D  Puertas de la sala 0x3D: desde, hasta, a que sala, banderas y donde se llega
+F 0x8D60 5
+D 0x8DF7 0x8E8E puertas_3E  Puertas de la sala 0x3E: desde, hasta, a que sala, banderas y donde se llega
+F 0x8DF7 5
+D 0x8E8E 0x8F25 puertas_3F  Puertas de la sala 0x3F: desde, hasta, a que sala, banderas y donde se llega
+F 0x8E8E 5
+D 0x8F25 0x8FBC puertas_40  Puertas de la sala 0x40: desde, hasta, a que sala, banderas y donde se llega
+F 0x8F25 5
+D 0x8FBC 0x9053 puertas_41  Puertas de la sala 0x41: desde, hasta, a que sala, banderas y donde se llega
+F 0x8FBC 5
+D 0x9053 0x90EA puertas_42  Puertas de la sala 0x42: desde, hasta, a que sala, banderas y donde se llega
+F 0x9053 5
+D 0x90EA 0x9181 puertas_43  Puertas de la sala 0x43: desde, hasta, a que sala, banderas y donde se llega
+F 0x90EA 5
+D 0x9181 0x9218 puertas_44  Puertas de la sala 0x44: desde, hasta, a que sala, banderas y donde se llega
+F 0x9181 5
+D 0x9218 0x9269 puertas_45  Puertas de la sala 0x45: desde, hasta, a que sala, banderas y donde se llega
+F 0x9218 5
+D 0x9269 0x92B5 puertas_46  Puertas de la sala 0x46: desde, hasta, a que sala, banderas y donde se llega
+F 0x9269 5
+D 0x92B5 0x934C puertas_47  Puertas de la sala 0x47: desde, hasta, a que sala, banderas y donde se llega
+F 0x92B5 5
+D 0x934C 0x93E3 puertas_48  Puertas de la sala 0x48: desde, hasta, a que sala, banderas y donde se llega
+F 0x934C 5
+D 0x93E3 0x947A puertas_49  Puertas de la sala 0x49: desde, hasta, a que sala, banderas y donde se llega
+F 0x93E3 5
+D 0x947A 0x9511 puertas_4A  Puertas de la sala 0x4A: desde, hasta, a que sala, banderas y donde se llega
+F 0x947A 5
+D 0x9511 0x95A8 puertas_4B  Puertas de la sala 0x4B: desde, hasta, a que sala, banderas y donde se llega
+F 0x9511 5
+D 0x95A8 0x963F puertas_4C  Puertas de la sala 0x4C: desde, hasta, a que sala, banderas y donde se llega
+F 0x95A8 5
+D 0x963F 0x96D1 puertas_4D  Puertas de la sala 0x4D: desde, hasta, a que sala, banderas y donde se llega
+F 0x963F 5
+D 0x96D1 0x9768 puertas_4E  Puertas de la sala 0x4E: desde, hasta, a que sala, banderas y donde se llega
+F 0x96D1 5
+D 0x9768 0x97FF puertas_4F  Puertas de la sala 0x4F: desde, hasta, a que sala, banderas y donde se llega
+F 0x9768 5
+D 0x97FF 0x9891 puertas_50  Puertas de la sala 0x50: desde, hasta, a que sala, banderas y donde se llega
+F 0x97FF 5
+D 0x9891 0x9928 puertas_51  Puertas de la sala 0x51: desde, hasta, a que sala, banderas y donde se llega
+F 0x9891 5
+D 0x9928 0x99BF puertas_52  Puertas de la sala 0x52: desde, hasta, a que sala, banderas y donde se llega
+F 0x9928 5
+D 0x99BF 0x9A56 puertas_53  Puertas de la sala 0x53: desde, hasta, a que sala, banderas y donde se llega
+F 0x99BF 5
+D 0x9A56 0x9AA7 puertas_54  Puertas de la sala 0x54: desde, hasta, a que sala, banderas y donde se llega
+F 0x9A56 5
+D 0x9AA9 0x9AB0 piezas_9AA9  Piezas de decorado y la linea de cada una
+F 0x9AA9 16
+D 0x9AB0 0x9AB9 piezas_9AB0  Piezas de decorado y la linea de cada una
+F 0x9AB0 16
+D 0x9AB9 0x9ABE piezas_9AB9  Piezas de decorado y la linea de cada una
+F 0x9AB9 16
+D 0x9ABE 0x9AC3 piezas_9ABE  Piezas de decorado y la linea de cada una
+F 0x9ABE 16
+D 0x9AC3 0x9AC8 piezas_9AC3  Piezas de decorado y la linea de cada una
+F 0x9AC3 16
+D 0x9AC8 0x9ACD piezas_9AC8  Piezas de decorado y la linea de cada una
+F 0x9AC8 16
+D 0x9ACD 0x9AD4 piezas_9ACD  Piezas de decorado y la linea de cada una
+F 0x9ACD 16
+D 0x9AD4 0x9ADB piezas_9AD4  Piezas de decorado y la linea de cada una
+F 0x9AD4 16
+D 0x9ADB 0x9AE0 piezas_9ADB  Piezas de decorado y la linea de cada una
+F 0x9ADB 16
+D 0x9AE0 0x9AE7 piezas_9AE0  Piezas de decorado y la linea de cada una
+F 0x9AE0 16
+D 0x9AE7 0x9AEC piezas_9AE7  Piezas de decorado y la linea de cada una
+F 0x9AE7 16
+D 0x9AEC 0x9AEF piezas_9AEC  Piezas de decorado y la linea de cada una
+F 0x9AEC 16
+D 0x9AEF 0x9AF2 piezas_9AEF  Piezas de decorado y la linea de cada una
+F 0x9AEF 16
+D 0x9AF2 0x9AF6 piezas_9AF2  Piezas de decorado y la linea de cada una
+F 0x9AF2 16
+D 0x9AF6 0x9AF9 piezas_9AF6  Piezas de decorado y la linea de cada una
+F 0x9AF6 16
+D 0x9AF9 0x9B00 piezas_9AF9  Piezas de decorado y la linea de cada una
+F 0x9AF9 16
+D 0x9B00 0x9B05 piezas_9B00  Piezas de decorado y la linea de cada una
+F 0x9B00 16
+D 0x9B05 0x9B0A piezas_9B05  Piezas de decorado y la linea de cada una
+F 0x9B05 16
+D 0x9B0A 0x9B0F piezas_9B0A  Piezas de decorado y la linea de cada una
+F 0x9B0A 16
+D 0x9B0F 0x9B14 piezas_9B0F  Piezas de decorado y la linea de cada una
+F 0x9B0F 16
+D 0x9B14 0x9B17 piezas_9B14  Piezas de decorado y la linea de cada una
+F 0x9B14 16
+D 0x9B17 0x9B20 piezas_9B17  Piezas de decorado y la linea de cada una
+F 0x9B17 16
+D 0x9B20 0x9B2A piezas_9B20  Piezas de decorado y la linea de cada una
+F 0x9B20 16
+D 0x9B2A 0x9B2E piezas_9B2A  Piezas de decorado y la linea de cada una
+F 0x9B2A 16
+D 0x9B2E 0x9B32 piezas_9B2E  Piezas de decorado y la linea de cada una
+F 0x9B2E 16
+D 0x9B32 0x9B37 piezas_9B32  Piezas de decorado y la linea de cada una
+F 0x9B32 16
+D 0x9B37 0x9B3C piezas_9B37  Piezas de decorado y la linea de cada una
+F 0x9B37 16
+D 0x9B3C 0x9B43 piezas_9B3C  Piezas de decorado y la linea de cada una
+F 0x9B3C 16
+D 0x9B43 0x9B46 piezas_9B43  Piezas de decorado y la linea de cada una
+F 0x9B43 16
+D 0x9B46 0x9B49 piezas_9B46  Piezas de decorado y la linea de cada una
+F 0x9B46 16
+D 0x9B49 0x9B50 piezas_9B49  Piezas de decorado y la linea de cada una
+F 0x9B49 16
+D 0x9B50 0x9B54 piezas_9B50  Piezas de decorado y la linea de cada una
+F 0x9B50 16
+D 0x9B54 0x9B57 piezas_9B54  Piezas de decorado y la linea de cada una
+F 0x9B54 16
+D 0x9B57 0x9B5A piezas_9B57  Piezas de decorado y la linea de cada una
+F 0x9B57 16
+D 0x9B5A 0x9B5E piezas_9B5A  Piezas de decorado y la linea de cada una
+F 0x9B5A 16
+D 0x9B5E 0x9B61 piezas_9B5E  Piezas de decorado y la linea de cada una
+F 0x9B5E 16
+D 0x9B61 0x9B64 piezas_9B61  Piezas de decorado y la linea de cada una
+F 0x9B61 16
+D 0x9B64 0x9B67 piezas_9B64  Piezas de decorado y la linea de cada una
+F 0x9B64 16
+D 0x9B67 0x9B6E piezas_9B67  Piezas de decorado y la linea de cada una
+F 0x9B67 16
+D 0x9B6E 0x9B77 piezas_9B6E  Piezas de decorado y la linea de cada una
+F 0x9B6E 16
+D 0x9B77 0x9B7C piezas_9B77  Piezas de decorado y la linea de cada una
+F 0x9B77 16
+D 0x9B7C 0x9B7F piezas_9B7C  Piezas de decorado y la linea de cada una
+F 0x9B7C 16
+D 0x9B7F 0x9B82 piezas_9B7F  Piezas de decorado y la linea de cada una
+F 0x9B7F 16
+D 0x9B82 0x9B86 piezas_9B82  Piezas de decorado y la linea de cada una
+F 0x9B82 16
+D 0x9B86 0x9B8A piezas_9B86  Piezas de decorado y la linea de cada una
+F 0x9B86 16
+D 0x9B8A 0x9B8E piezas_9B8A  Piezas de decorado y la linea de cada una
+F 0x9B8A 16
+D 0x9B8E 0x9B91 piezas_9B8E  Piezas de decorado y la linea de cada una
+F 0x9B8E 16
+D 0x9B91 0x9B95 piezas_9B91  Piezas de decorado y la linea de cada una
+F 0x9B91 16
+D 0x9B95 0x9B98 piezas_9B95  Piezas de decorado y la linea de cada una
+F 0x9B95 16
+D 0x9B98 0x9B9B piezas_9B98  Piezas de decorado y la linea de cada una
+F 0x9B98 16
+D 0x9B9B 0x9B9E piezas_9B9B  Piezas de decorado y la linea de cada una
+F 0x9B9B 16
+D 0x9B9E 0x9BA1 piezas_9B9E  Piezas de decorado y la linea de cada una
+F 0x9B9E 16
+D 0x9BA1 0x9BA4 piezas_9BA1  Piezas de decorado y la linea de cada una
+F 0x9BA1 16
+D 0x9BA4 0x9BA7 piezas_9BA4  Piezas de decorado y la linea de cada una
+F 0x9BA4 16
+D 0x9BA7 0x9BAA piezas_9BA7  Piezas de decorado y la linea de cada una
+F 0x9BA7 16
+D 0x9BAA 0x9BAD piezas_9BAA  Piezas de decorado y la linea de cada una
+F 0x9BAA 16
+D 0x9BAD 0x9BB0 piezas_9BAD  Piezas de decorado y la linea de cada una
+F 0x9BAD 16
+D 0x9BB0 0x9BB3 piezas_9BB0  Piezas de decorado y la linea de cada una
+F 0x9BB0 16
+D 0x9BB3 0x9BBE piezas_9BB3  Piezas de decorado y la linea de cada una
+F 0x9BB3 16
+D 0x9BBE 0x9BC1 piezas_9BBE  Piezas de decorado y la linea de cada una
+F 0x9BBE 16
+D 0x9BC1 0x9BC4 piezas_9BC1  Piezas de decorado y la linea de cada una
+F 0x9BC1 16
+D 0x9BC4 0x9BC9 piezas_9BC4  Piezas de decorado y la linea de cada una
+F 0x9BC4 16
+D 0x9BC9 0x9BD0 piezas_9BC9  Piezas de decorado y la linea de cada una
+F 0x9BC9 16
+D 0x9BD3 0x9BD6 piezas_9BD3  Piezas de decorado y la linea de cada una
+F 0x9BD3 16
+D 0x9BD9 0x9BDC piezas_9BD9  Piezas de decorado y la linea de cada una
+F 0x9BD9 16
+D 0x9BDC 0x9BDF piezas_9BDC  Piezas de decorado y la linea de cada una
+F 0x9BDC 16
+D 0x9BDF 0x9BE2 piezas_9BDF  Piezas de decorado y la linea de cada una
+F 0x9BDF 16
+D 0x9BE2 0x9BE5 piezas_9BE2  Piezas de decorado y la linea de cada una
+F 0x9BE2 16
+D 0x9BE5 0x9BE8 piezas_9BE5  Piezas de decorado y la linea de cada una
+F 0x9BE5 16
+D 0x9BE8 0x9BEB piezas_9BE8  Piezas de decorado y la linea de cada una
+F 0x9BE8 16
+D 0x9BEB 0x9BEE piezas_9BEB  Piezas de decorado y la linea de cada una
+F 0x9BEB 16
+D 0x9BEE 0x9BF1 piezas_9BEE  Piezas de decorado y la linea de cada una
+F 0x9BEE 16
+D 0x9BF1 0x9BF4 piezas_9BF1  Piezas de decorado y la linea de cada una
+F 0x9BF1 16
+D 0x9BF4 0x9BF7 piezas_9BF4  Piezas de decorado y la linea de cada una
+F 0x9BF4 16
+D 0x9BF7 0x9BFA piezas_9BF7  Piezas de decorado y la linea de cada una
+F 0x9BF7 16
+D 0x9BFA 0x9BFD piezas_9BFA  Piezas de decorado y la linea de cada una
+F 0x9BFA 16
+D 0x9BFD 0x9C02 piezas_9BFD  Piezas de decorado y la linea de cada una
+F 0x9BFD 16
+D 0x9C02 0x9C05 piezas_9C02  Piezas de decorado y la linea de cada una
+F 0x9C02 16
+D 0x9C05 0x9C08 piezas_9C05  Piezas de decorado y la linea de cada una
+F 0x9C05 16
+D 0x9C08 0x9C0B piezas_9C08  Piezas de decorado y la linea de cada una
+F 0x9C08 16
+D 0x9C0B 0x9C0E piezas_9C0B  Piezas de decorado y la linea de cada una
+F 0x9C0B 16
+D 0x9C0E 0x9C11 piezas_9C0E  Piezas de decorado y la linea de cada una
+F 0x9C0E 16
+D 0x9C11 0x9C14 piezas_9C11  Piezas de decorado y la linea de cada una
+F 0x9C11 16
+D 0x9C14 0x9C17 piezas_9C14  Piezas de decorado y la linea de cada una
+F 0x9C14 16
+D 0x9C17 0x9C1A piezas_9C17  Piezas de decorado y la linea de cada una
+F 0x9C17 16
+D 0x9C1A 0x9C1D piezas_9C1A  Piezas de decorado y la linea de cada una
+F 0x9C1A 16
+D 0x9C1D 0x9C20 piezas_9C1D  Piezas de decorado y la linea de cada una
+F 0x9C1D 16
+D 0x9C20 0x9C23 piezas_9C20  Piezas de decorado y la linea de cada una
+F 0x9C20 16
+D 0x9C23 0x9C26 piezas_9C23  Piezas de decorado y la linea de cada una
+F 0x9C23 16
+D 0x9C26 0x9C29 piezas_9C26  Piezas de decorado y la linea de cada una
+F 0x9C26 16
+D 0x9C29 0x9C2C piezas_9C29  Piezas de decorado y la linea de cada una
+F 0x9C29 16
+D 0x9C2C 0x9C2F piezas_9C2C  Piezas de decorado y la linea de cada una
+F 0x9C2C 16
+D 0x9C2F 0x9C33 piezas_9C2F  Piezas de decorado y la linea de cada una
+F 0x9C2F 16
+D 0x9C33 0x9C36 piezas_9C33  Piezas de decorado y la linea de cada una
+F 0x9C33 16
+D 0x9C36 0x9C3A piezas_9C36  Piezas de decorado y la linea de cada una
+F 0x9C36 16
+D 0x9C3A 0x9C3E piezas_9C3A  Piezas de decorado y la linea de cada una
+F 0x9C3A 16
+D 0x9C3E 0x9C42 piezas_9C3E  Piezas de decorado y la linea de cada una
+F 0x9C3E 16
+D 0x9C42 0x9C46 piezas_9C42  Piezas de decorado y la linea de cada una
+F 0x9C42 16
+D 0x9C46 0x9C4A piezas_9C46  Piezas de decorado y la linea de cada una
+F 0x9C46 16
+D 0x9C4A 0x9C4E piezas_9C4A  Piezas de decorado y la linea de cada una
+F 0x9C4A 16
+D 0x9C4E 0x9C52 piezas_9C4E  Piezas de decorado y la linea de cada una
+F 0x9C4E 16
+D 0x9C52 0x9C56 piezas_9C52  Piezas de decorado y la linea de cada una
+F 0x9C52 16
+D 0x9C56 0x9C5A piezas_9C56  Piezas de decorado y la linea de cada una
+F 0x9C56 16
+D 0x9C5A 0x9C5E piezas_9C5A  Piezas de decorado y la linea de cada una
+F 0x9C5A 16
+D 0x9C5E 0x9C62 piezas_9C5E  Piezas de decorado y la linea de cada una
+F 0x9C5E 16
+D 0x9C62 0x9C66 piezas_9C62  Piezas de decorado y la linea de cada una
+F 0x9C62 16
+D 0x9C6A 0x9C6D piezas_9C6A  Piezas de decorado y la linea de cada una
+F 0x9C6A 16
+D 0x9C6D 0x9C70 piezas_9C6D  Piezas de decorado y la linea de cada una
+F 0x9C6D 16
+D 0x9C70 0x9C73 piezas_9C70  Piezas de decorado y la linea de cada una
+F 0x9C70 16
+D 0x9C73 0x9C78 piezas_9C73  Piezas de decorado y la linea de cada una
+F 0x9C73 16
+D 0x9C78 0x9C7B piezas_9C78  Piezas de decorado y la linea de cada una
+F 0x9C78 16
+D 0x9C7F 0x9C82 piezas_9C7F  Piezas de decorado y la linea de cada una
+F 0x9C7F 16
+D 0x9C82 0x9C86 piezas_9C82  Piezas de decorado y la linea de cada una
+F 0x9C82 16
+D 0x9C86 0x9C89 piezas_9C86  Piezas de decorado y la linea de cada una
+F 0x9C86 16
+D 0x9C89 0x9C8C piezas_9C89  Piezas de decorado y la linea de cada una
+F 0x9C89 16
+D 0x9C8C 0x9C90 piezas_9C8C  Piezas de decorado y la linea de cada una
+F 0x9C8C 16
+D 0x9C90 0x9C93 piezas_9C90  Piezas de decorado y la linea de cada una
+F 0x9C90 16
+D 0x9C96 0x9C99 piezas_9C96  Piezas de decorado y la linea de cada una
+F 0x9C96 16
+D 0x9C99 0x9C9C piezas_9C99  Piezas de decorado y la linea de cada una
+F 0x9C99 16
+D 0x9C9C 0x9C9F piezas_9C9C  Piezas de decorado y la linea de cada una
+F 0x9C9C 16
+D 0x9C9F 0x9CA2 piezas_9C9F  Piezas de decorado y la linea de cada una
+F 0x9C9F 16
+D 0x9CA2 0x9CA5 piezas_9CA2  Piezas de decorado y la linea de cada una
+F 0x9CA2 16
+D 0x9CA5 0x9CA8 piezas_9CA5  Piezas de decorado y la linea de cada una
+F 0x9CA5 16
+D 0x9CA8 0x9CAB piezas_9CA8  Piezas de decorado y la linea de cada una
+F 0x9CA8 16
+D 0x9CAB 0x9CAE piezas_9CAB  Piezas de decorado y la linea de cada una
+F 0x9CAB 16
+D 0x9CAE 0x9CB1 piezas_9CAE  Piezas de decorado y la linea de cada una
+F 0x9CAE 16
+D 0x9CB1 0x9CB4 piezas_9CB1  Piezas de decorado y la linea de cada una
+F 0x9CB1 16
+D 0x9CB4 0x9CB7 piezas_9CB4  Piezas de decorado y la linea de cada una
+F 0x9CB4 16
+D 0x9CB7 0x9CBA piezas_9CB7  Piezas de decorado y la linea de cada una
+F 0x9CB7 16
+D 0x9CBA 0x9CBD piezas_9CBA  Piezas de decorado y la linea de cada una
+F 0x9CBA 16
+D 0x9CBD 0x9CC1 piezas_9CBD  Piezas de decorado y la linea de cada una
+F 0x9CBD 16
+D 0x9CC1 0x9CC5 piezas_9CC1  Piezas de decorado y la linea de cada una
+F 0x9CC1 16
+D 0x9CC5 0x9CC8 piezas_9CC5  Piezas de decorado y la linea de cada una
+F 0x9CC5 16
+D 0x9CC8 0x9CCC piezas_9CC8  Piezas de decorado y la linea de cada una
+F 0x9CC8 16
+D 0x9CCC 0x9CCF piezas_9CCC  Piezas de decorado y la linea de cada una
+F 0x9CCC 16
+D 0x9CCF 0x9CD2 piezas_9CCF  Piezas de decorado y la linea de cada una
+F 0x9CCF 16
+D 0x9CD2 0x9CD6 piezas_9CD2  Piezas de decorado y la linea de cada una
+F 0x9CD2 16
+D 0x9CD6 0x9CDA piezas_9CD6  Piezas de decorado y la linea de cada una
+F 0x9CD6 16
+D 0x9CDF 0x9CE3 piezas_9CDF  Piezas de decorado y la linea de cada una
+F 0x9CDF 16
+D 0x9CE3 0x9CE7 piezas_9CE3  Piezas de decorado y la linea de cada una
+F 0x9CE3 16
+D 0x9CE7 0x9CEB piezas_9CE7  Piezas de decorado y la linea de cada una
+F 0x9CE7 16
+D 0x9CEB 0xA000 tabla_piezas  Las piezas de decorado: pagina, direccion, bytes, ancho y filas
+F 0x9CEB 7
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

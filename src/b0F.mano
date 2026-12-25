@@ -1,0 +1,5 @@
+B 0x6000 ===== BANCO 0x0F: objetos y efectos, pantallas comprimidas, dibujos rectangulares =====
+D 0x744F 0x7500 libre  Hueco: 0xFF
+F 0x744F 16
+D 0x7EF0 0x8000 libre  Hueco: 0xFF
+F 0x7EF0 16

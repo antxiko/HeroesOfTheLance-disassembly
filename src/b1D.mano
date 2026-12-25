@@ -1,0 +1,5 @@
+B 0xA000 ===== BANCO 0x1D: Riverwind, Flint =====
+D 0xB6B2 0xB98C dibujo_sin_uso_B6B2  No lo pide ninguna lista: dos poses de Flint
+F 0xB6B2 16
+D 0xBEE9 0xC000 libre  Hueco: 0xFF
+F 0xBEE9 16

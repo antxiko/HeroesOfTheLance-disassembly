@@ -1,0 +1,84 @@
+B 0xA000 ===== BANCO 0x3F: las tablas del juego: objetos, tamaños, proyectiles, trampas, monstruos, golpes, heroes y conjuros =====
+D 0xA000 0xA131 objetos_2  Siguen los objetos: los proyectiles y los que caen
+F 0xA000 1,9
+D 0xA131 0xA179 proyectiles  Lo que quita cada proyectil, en decimas como mucho, y como vuela: velocidad arriba, alcance abajo
+F 0xA131 2
+D 0xA179 0xA18F tamano_monstruo  De cada clase, de la 1 a la 11: ancho en casillas y alto
+F 0xA179 2
+D 0xA18F 0xA38B tamano_objeto  De cada dibujo de objeto: ancho en casillas y alto
+F 0xA18F 16
+D 0xA38B 0xA3B9 trampas  Las quince trampas del suelo: clase, sala y columna; 0x80, siguen las del final
+F 0xA38B 3
+D 0xA3B9 0xA3C9 derrumbes_final  Las cinco del final, en la guarida; su columna se pone al morir Khisanth
+F 0xA3B9 3
+D 0xA3C9 0xA40C piedras  Las cinco piedras: objeto, y lo que cae, rompe y quita cada una
+F 0xA3C9 13
+D 0xA40C 0xA43A dibujos_andar  Los ocho dibujos de andar de cada clase
+F 0xA40C w8
+D 0xA43A 0xA450 tabla_muertes  De cada clase, los dibujos de su muerte
+F 0xA43A w11
+D 0xA450 0xA487 dibujos_muerte  Los dibujos: 0x80, una nube; 0x40, el ruido de cada clase; 0xFF, el final
+F 0xA450 16
+D 0xA487 0xA48F altura_heroe  A que altura se le da a cada heroe: 0x41; a Flint, 0x50
+D 0xA48F 0xA4A3 sitio_puntos  Donde va cada cuenta en «SCORE»: columna y linea
+F 0xA48F 2
+D 0xA4A3 0xA4AF alto_minimo  Lo bajo que tiene que ir el golpe para dar a cada clase
+D 0xA4AF 0xA4BB dura_conjuro  Lo que le dura un conjuro a cada clase; 0 vale por 256
+D 0xA4BB 0xA4C7 prob_roce  De 100, desde que tirada hiere en cada paso al que tiene a tiro; 0, nunca
+D 0xA4C7 0xA4DF experiencia_paso  La experiencia que da cada clase
+F 0xA4C7 w12
+D 0xA4DF 0xA4EB roce_encima  De 20, desde que tirada hiere al que tiene encima; 21, nunca
+D 0xA4EB 0xA4F7 vida_clase  La vida de cada clase: entre la mitad y vez y media menos uno
+D 0xA4F7 0xA503 ruido_clase  El ruido de cada clase al morir, menos uno
+D 0xA503 0xA50F dibujo_golpeado  El dibujo de cada clase al recibir
+D 0xA50F 0xA51B distancia_clase  A que distancia se pone a atacar cada clase
+D 0xA51B 0xA55D tabla_ataques  Tres ataques de cada clase
+F 0xA51B w3
+D 0xA55D 0xA5DA dibujos_ataque  Los dibujos de cada ataque; 0xFF, el golpe
+F 0xA55D 16
+D 0xA5DA 0xA60A tabla_golpes  Tres golpes de cada heroe: alto, medio y bajo
+F 0xA5DA w3
+D 0xA60A 0xA66A dibujos_golpe  Los dibujos de cada golpe
+F 0xA60A 16
+D 0xA66A 0xA6CA alcance_golpe  De cada heroe y golpe: casillas y altura, a la derecha y a la izquierda
+F 0xA66A 12
+D 0xA6CA 0xA74E alcance_ataque  De cada clase y ataque, lo mismo
+F 0xA6CA 12
+D 0xA74E 0xA75A defensa_clase  Lo que hay que sacar para darle a cada clase...
+D 0xA75A 0xA762 punteria_heroe  ...mas lo de cada heroe
+D 0xA762 0xA76A defensa_heroe  Lo que hay que sacar para darle a cada heroe...
+D 0xA76A 0xA776 punteria_clase  ...mas lo de cada clase
+D 0xA776 0xA7A6 golpe_heroe  Lo que quita cada heroe: fijo y tirada, y cuatro bytes a cero
+F 0xA776 6
+D 0xA7A6 0xA7BC golpe_clase  Lo que quita cada clase, en decimas: como poco y la tirada
+F 0xA7A6 2
+D 0xA7BC 0xA7D4 disparo_heroe  Ocho `jp`: lo que hace cada heroe al disparar
+F 0xA7BC 3
+D 0xA7D4 0xA7E4 tabla_disparos  Los dibujos del disparo de cada heroe
+F 0xA7D4 w8
+D 0xA7E4 0xA843 dibujos_disparo  Los dibujos; 0xFD, suelta; 0xFE, recoge; 0xFF, se acabo
+F 0xA7E4 16
+D 0xA843 0xA853 tabla_saltos  El salto de cada heroe
+F 0xA843 w8
+D 0xA853 0xA879 dibujos_salto  Los dibujos de los tres saltos: once, once y doce pasos, y el 0xFF, que tambien avanza
+F 0xA853 12
+D 0xA879 0xA87A texto_sin_arma  «No range Weapon»
+D 0xA87A 0xA880 sitio_retratos  La columna y la fila de los retratos, para el recuadro
+D 0xA880 0xA890 sitio_retratos_2  Columna y linea de cada retrato
+F 0xA880 2
+D 0xA890 0xA910 heroes  Las ocho fichas: Strength, Intelligence, Wisdom, Dexterity, Constitution, Charisma y puntos de golpe, cada una con su maximo; y lo que lleva
+F 0xA890 14,w1,14,w1,14,w1,14,w1,14,w1,14,w1,14,w1,14,w1
+D 0xA910 0xA942 conjuros_mago  Los ocho conjuros: quitado, al momento, nombre y rutina
+F 0xA910 6
+D 0xA942 0xA97A conjuros_baculo  Los nueve del baculo azul
+F 0xA942 6
+D 0xA97A 0xA98A tabla_nombres_heroe  Donde esta el numero de su nombre
+F 0xA97A w8
+D 0xA98A 0xA9E7 numeros_texto  Los numeros de texto que usa el banco 0x3E: heroes, avisos, menus y listas
+F 0xA98A 16
+D 0xA9E7 0xAA05 records  Los cinco records de fabrica: puntos en 32 bits y que nombre
+F 0xA9E7 w3
+D 0xAA05 0xAA60 nombres_records  Graeme, Brian, Dick, Cyrus y Robert
+F 0xAA05 18
+D 0xAA60 0xC000 libre  Hueco: 5.536 bytes a cero
+F 0xAA60 16

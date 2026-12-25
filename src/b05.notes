@@ -1,0 +1,55 @@
+B 0xA000 ===== BANCO 5: las listas de dibujos de los heroes, los monstruos y los objetos; las tablas de pantallas y las letras =====
+D 0xA0BF 0xA0C6 ficha_8C  La ficha de la pieza 0x8C, que no pide ninguna sala
+D 0xB3F7 0xC000 libre  Hueco: 3.081 bytes a cero
+F 0xB3F7 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA0BF tabla_piezas_2  Las piezas de decorado: pagina, direccion, bytes, ancho y filas (sigue)
+D 0xA0C6 0xA190 dibujos_heroe_0  Dibujos de Goldmoon: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA0C6 2,5
+D 0xA190 0xA25A dibujos_heroe_1  Dibujos de Sturm: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA190 2,5
+D 0xA25A 0xA324 dibujos_heroe_2  Dibujos de Caramon: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA25A 2,5
+D 0xA324 0xA3EE dibujos_heroe_3  Dibujos de Raistlin: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA324 2,5
+D 0xA3EE 0xA4B8 dibujos_heroe_4  Dibujos de Tanis: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA3EE 2,5
+D 0xA4B8 0xA582 dibujos_heroe_5  Dibujos de Tasslehoff: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA4B8 2,5
+D 0xA582 0xA65B dibujos_heroe_6  Dibujos de Riverwind: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA582 2,5
+D 0xA65B 0xA725 dibujos_heroe_7  Dibujos de Flint: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA65B 2,5
+D 0xA725 0xA79F dibujos_monstruo_1  Dibujos de Baaz: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA725 2,5
+D 0xA79F 0xA814 dibujos_monstruo_2  Dibujos de Bozak: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA79F 2,5
+D 0xA814 0xA86B dibujos_monstruo_3  Dibujos de Troll: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA814 2,5
+D 0xA86B 0xA8C7 dibujos_monstruo_4  Dibujos de Wraith: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA86B 2,5
+D 0xA8C7 0xA91E dibujos_monstruo_5  Dibujos de Spectral minion: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA8C7 2,5
+D 0xA91E 0xA970 dibujos_monstruo_6  Dibujos de Large Aghar: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA91E 2,5
+D 0xA970 0xA9C2 dibujos_monstruo_7  Dibujos de Aghar: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA970 2,5
+D 0xA9C2 0xAA19 dibujos_monstruo_8  Dibujos de Men: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xA9C2 2,5
+D 0xAA19 0xAA70 dibujos_monstruo_9  Dibujos de Giant spider: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xAA19 2,5
+D 0xAA70 0xAAC2 dibujos_monstruo_10  Dibujos de Hatchling: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xAA70 2,5
+D 0xAAC2 0xAAEC dibujos_monstruo_11  Dibujos de Khisanth: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xAAC2 2,5
+D 0xAAEC 0xAFD0 dibujos_cosas  Dibujos de objetos y efectos: dos bytes y, de cada uno, pagina, direccion y bytes
+F 0xAAEC 2,5
+D 0xAFD0 0xAFE4 dibujos_sueltos  Cuatro fichas de dibujo que no pide nadie
+F 0xAFD0 5
+D 0xAFE4 0xB0B6 tabla_cuadros  Los dibujos rectangulares: pagina, direccion, bytes, ancho en bytes y filas
+F 0xAFE4 7
+D 0xB0B6 0xB0F7 tabla_pantallas  Las trece pantallas comprimidas: pagina, direccion y bytes
+F 0xB0B6 5
+D 0xB0F7 0xB3F7 letras  Las letras, de 8 x 8: noventa y seis, desde el espacio
+F 0xB0F7 8
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

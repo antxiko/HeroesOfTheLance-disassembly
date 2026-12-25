@@ -1,0 +1,44 @@
+B 0xA000 ===== BANCO 0x19: Tanis, Tasslehoff =====
+D 0xBFD9 0xC000 libre  Hueco: 0xFF
+F 0xBFD9 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA00B heroe_4_08_2  Tanis, dibujo 0x08: 45 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0xA00B 0xA227 heroe_4_09  Tanis, dibujo 0x09: 44 filas; de cada una, hueco, bytes y puntos
+F 0xA00B 16
+D 0xA227 0xA3E3 heroe_4_0A  Tanis, dibujo 0x0A: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA227 16
+D 0xA3E3 0xA5D7 heroe_4_0B  Tanis, dibujo 0x0B: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA3E3 16
+D 0xA5D7 0xA7D0 heroe_4_0C  Tanis, dibujo 0x0C: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA5D7 16
+D 0xA7D0 0xA9F3 heroe_4_0D  Tanis, dibujo 0x0D: 44 filas; de cada una, hueco, bytes y puntos
+F 0xA7D0 16
+D 0xA9F3 0xABAC heroe_4_0E  Tanis, dibujo 0x0E: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA9F3 16
+D 0xABAC 0xADDB heroe_4_0F  Tanis, dibujo 0x0F: 45 filas; de cada una, hueco, bytes y puntos
+F 0xABAC 16
+D 0xADDB 0xAF82 heroe_4_1A  Tanis, dibujo 0x1A: 44 filas; de cada una, hueco, bytes y puntos
+F 0xADDB 16
+D 0xAF82 0xB0F4 heroe_4_1B  Tanis, dibujo 0x1B: 44 filas; de cada una, hueco, bytes y puntos
+F 0xAF82 16
+D 0xB0F4 0xB2E1 heroe_4_1C  Tanis, dibujo 0x1C: 44 filas; de cada una, hueco, bytes y puntos
+F 0xB0F4 16
+D 0xB2E1 0xB484 heroe_4_1D  Tanis, dibujo 0x1D: 43 filas; de cada una, hueco, bytes y puntos
+F 0xB2E1 16
+D 0xB484 0xB666 heroe_4_1E  Tanis, dibujo 0x1E: 42 filas; de cada una, hueco, bytes y puntos
+F 0xB484 16
+D 0xB666 0xB80D heroe_4_16  Tanis, dibujo 0x16: 44 filas; de cada una, hueco, bytes y puntos
+F 0xB666 16
+D 0xB80D 0xB96A heroe_5_20  Tasslehoff, dibujo 0x20: 37 filas; de cada una, hueco, bytes y puntos
+F 0xB80D 16
+D 0xB96A 0xBAC7 heroe_5_21  Tasslehoff, dibujo 0x21: 37 filas; de cada una, hueco, bytes y puntos
+F 0xB96A 16
+D 0xBAC7 0xBC2D heroe_5_22  Tasslehoff, dibujo 0x22: 37 filas; de cada una, hueco, bytes y puntos
+F 0xBAC7 16
+D 0xBC2D 0xBD6D heroe_5_23  Tasslehoff, dibujo 0x23: 37 filas; de cada una, hueco, bytes y puntos
+F 0xBC2D 16
+D 0xBD6D 0xBE96 heroe_5_08  Tasslehoff, dibujo 0x08: 35 filas; de cada una, hueco, bytes y puntos
+F 0xBD6D 16
+D 0xBE96 0xBFD9 heroe_5_09  Tasslehoff, dibujo 0x09: 36 filas; de cada una, hueco, bytes y puntos
+F 0xBE96 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

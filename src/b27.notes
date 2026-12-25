@@ -1,0 +1,8 @@
+B 0x6000 ===== BANCO 0x27: Khisanth =====
+D 0x76D2 0x8000 libre  Hueco: 0xFF
+F 0x76D2 16
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x6827 monstruo_11_01_2  Khisanth, dibujo 0x01: 99 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0x6827 0x76D2 monstruo_11_02  Khisanth, dibujo 0x02: 91 filas; de cada una, hueco, bytes y puntos
+F 0x6827 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

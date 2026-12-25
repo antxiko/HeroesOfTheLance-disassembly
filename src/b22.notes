@@ -1,0 +1,43 @@
+B 0x4000 ===== BANCO 0x22: Troll, Wraith, Spectral minion =====
+D 0x55C5 0x575E dibujo_sin_uso_55C5  No lo pide ninguna lista: un Wraith
+F 0x55C5 16
+# --- DATOS (tools/datos.py) ---
+D 0x4000 0x4207 monstruo_3_0B  Troll, dibujo 0x0B: 49 filas; de cada una, hueco, bytes y puntos
+F 0x4000 16
+D 0x4207 0x43BC monstruo_3_0C  Troll, dibujo 0x0C: 48 filas; de cada una, hueco, bytes y puntos
+F 0x4207 16
+D 0x43BC 0x45CF monstruo_3_0D  Troll, dibujo 0x0D: 46 filas; de cada una, hueco, bytes y puntos
+F 0x43BC 16
+D 0x45CF 0x47D9 monstruo_3_0E  Troll, dibujo 0x0E: 49 filas; de cada una, hueco, bytes y puntos
+F 0x45CF 16
+D 0x47D9 0x49F5 monstruo_3_0F  Troll, dibujo 0x0F: 50 filas; de cada una, hueco, bytes y puntos
+F 0x47D9 16
+D 0x49F5 0x4B3C monstruo_4_00  Wraith, dibujo 0x00: 45 filas; de cada una, hueco, bytes y puntos
+F 0x49F5 16
+D 0x4B3C 0x4C88 monstruo_4_01  Wraith, dibujo 0x01: 45 filas; de cada una, hueco, bytes y puntos
+F 0x4B3C 16
+D 0x4C88 0x4DDC monstruo_4_02  Wraith, dibujo 0x02: 46 filas; de cada una, hueco, bytes y puntos
+F 0x4C88 16
+D 0x4DDC 0x4F75 monstruo_4_03  Wraith, dibujo 0x03: 48 filas; de cada una, hueco, bytes y puntos
+F 0x4DDC 16
+D 0x4F75 0x50D8 monstruo_4_04  Wraith, dibujo 0x04: 46 filas; de cada una, hueco, bytes y puntos
+F 0x4F75 16
+D 0x50D8 0x5246 monstruo_4_05  Wraith, dibujo 0x05: 46 filas; de cada una, hueco, bytes y puntos
+F 0x50D8 16
+D 0x5246 0x5405 monstruo_4_0F  Wraith, dibujo 0x0F: 49 filas; de cada una, hueco, bytes y puntos
+F 0x5246 16
+D 0x5405 0x55C5 monstruo_4_10  Wraith, dibujo 0x10: 49 filas; de cada una, hueco, bytes y puntos
+F 0x5405 16
+D 0x575E 0x5941 monstruo_5_00  Spectral minion, dibujo 0x00: 46 filas; de cada una, hueco, bytes y puntos
+F 0x575E 16
+D 0x5941 0x5AFE monstruo_5_01  Spectral minion, dibujo 0x01: 45 filas; de cada una, hueco, bytes y puntos
+F 0x5941 16
+D 0x5AFE 0x5C5E monstruo_5_02  Spectral minion, dibujo 0x02: 46 filas; de cada una, hueco, bytes y puntos
+F 0x5AFE 16
+D 0x5C5E 0x5DBB monstruo_5_03  Spectral minion, dibujo 0x03: 46 filas; de cada una, hueco, bytes y puntos
+F 0x5C5E 16
+D 0x5DBB 0x5F34 monstruo_5_04  Spectral minion, dibujo 0x04: 46 filas; de cada una, hueco, bytes y puntos
+F 0x5DBB 16
+D 0x5F34 0x6000 monstruo_5_05  Spectral minion, dibujo 0x05: 45 filas; de cada una, hueco, bytes y puntos
+F 0x5F34 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

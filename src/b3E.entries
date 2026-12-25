@@ -1,0 +1,30 @@
+0x80be  # tabla de b01:7F1D: opcion 10 del menu, jp (hl) de 803C
+0x8132  # direccion de vuelta que b3E:812D mete en la pila
+0x8180  # rutina de pintar que recibe 8114 en hl (la pasan 810C y otras)
+0x81b7  # tabla de b01:7F1D: opcion 0 del menu, jp (hl) de 803C
+0x8449  # tabla de b01:7F1D: opcion 1 del menu, jp (hl) de 803C
+0x8602  # rutina de un conjuro (tabla de b3F:A910, que se copia a 0xD50B)
+0x8613  # rutina de un conjuro (tabla de b3F:A910, que se copia a 0xD50B)
+0x8624  # rutina de un conjuro (tabla de b3F:A910, que se copia a 0xD50B)
+0x8635  # rutina de un conjuro (tabla de b3F:A910, que se copia a 0xD50B)
+0x8646  # rutina de un conjuro (tabla de b3F:A910, que se copia a 0xD50B)
+0x86d9  # rutina de un conjuro (tabla de b3F:A910, que se copia a 0xD50B)
+0x8780  # rutina de un conjuro (tabla de b3F:A910, que se copia a 0xD50B)
+0x87e2  # rutina de un conjuro (tabla de b3F:A910, que se copia a 0xD50B)
+0x8833  # tabla de b01:7F1D: opcion 2 del menu, jp (hl) de 803C
+0x8976  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x89da  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x89e2  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x8a7c  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x8a8d  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x8a9e  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x8aa6  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x8b07  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x8b84  # rutina de un conjuro (tabla de b3F:A942, que se copia a 0xD50B)
+0x8bdf  # tabla de b01:7F1D: opcion 3 del menu, jp (hl) de 803C
+0x8f5d  # tabla de b01:7F1D: opcion 4 del menu, jp (hl) de 803C
+0x9160  # tabla de b01:7F1D: opcion 5 del menu, jp (hl) de 803C
+0x943b  # tabla de b01:7F1D: opcion 6 del menu, jp (hl) de 803C
+0x9606  # tabla de b01:7F1D: opcion 9 del menu, jp (hl) de 803C
+0x969e  # tabla de b01:7F1D: opcion 7 del menu, jp (hl) de 803C
+0x96d2  # tabla de b01:7F1D: opcion 8 del menu, jp (hl) de 803C

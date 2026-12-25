@@ -1,0 +1,6 @@
+B 0x6000 ===== BANCO 0x33: pantallas comprimidas =====
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x6800 pantalla_02_2  Pantalla 0x02, comprimida (sigue)
+D 0x6800 0x8000 pantalla_03  Pantalla 0x03, comprimida
+F 0x6800 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

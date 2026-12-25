@@ -1,0 +1,195 @@
+B 0x8000 ===== BANCO 0x3E: el menu y sus once opciones, los conjuros, los puntos, guardar y recuperar, y el bucle principal =====
+L 0x8000 me_lineas
+L 0x8003 me_titulos
+L 0x8006 me_lista
+L 0x8009 me_once
+L 0x800E me_bucle  El menu principal: letra, arriba o abajo, espacio o ESC
+8013 la fila 7: ESC
+802D la opcion elegida, por la tabla de b01:7F1D
+D 0x803D 0x803F salto_muerto_1  Un `jr` al que no llega nadie
+L 0x803F me_mueve
+L 0x8047 me_letra  Si se aprieta la letra de una opcion, va a ella
+D 0x807D 0x8089 letras_menu  H, M, C, U, T, G, D, S, R, P y E, y un cero
+F 0x807D 12
+L 0x8089 me_cifra  En las listas, si se aprieta una cifra, va a esa linea
+L 0x80BE me_cierra  ESC o «Exit menu»: quita el letrero y lanza el conjuro elegido
+80DA la rutina del conjuro del baculo
+80E6 y la del de Raistlin, si le quedan cargas
+L 0x80F2 me_avisa
+L 0x80FB me_lanza
+L 0x80FF me_sube_y_baja  Arriba y abajo en el menu principal
+L 0x8108 ls_sube_y_baja  Cifras, arriba y abajo en una lista
+L 0x8114 sube_y_baja  Cambia de linea, dando la vuelta, y la pinta con la rutina HL
+L 0x8129 sb_pon
+L 0x8132 sb_vuelve
+L 0x8147 en_verde  Escribe el texto en el color 7
+L 0x8154 me_marca  La linea de antes en negro y la elegida en color
+L 0x8174 me_escribe
+L 0x8180 ls_marca  Lo mismo en una lista
+L 0x81A0 ls_escribe
+L 0x81B7 op_heroes  Opcion H: cambia de puesto a dos heroes y enseña sus numeros
+81D8 los cursores mueven el recuadro
+827E el espacio: el primero...
+8291 y el segundo: se cambian
+82AF los muertos no se mueven
+82C0 los dibujos del que quede delante
+L 0x82E2 sitio_recuadro  De fila y columna a puntos
+L 0x82FC ficha_heroe  Las seis caracteristicas y los puntos de golpe, en barras, y lo que lleva puesto
+832E esta muerto?
+834C cada barra, en su linea
+L 0x83BE barra_ficha  La barra de una caracteristica: valor entre maximo
+L 0x83E9 pinta_barra  Un rectangulo de E x 4 puntos
+L 0x8427 cargas_barra  Las cargas que quedan
+D 0x8448 0x8449 texto_cargas  «charges»
+L 0x8449 op_mago  Opcion M: los conjuros de Raistlin
+844F tiene que estar vivo y entre los cuatro primeros
+84FE la linea elegida
+8509 `Final strike`: solo si va delante
+8526 y pide confirmacion
+8556 seis bytes por conjuro
+8571 deja el pergamino o la varita
+8582 de los que se hacen al momento?
+85B1 Raistlin delante: lo lanzara con el disparo; si no, sale al cerrar
+L 0x85C1 varita_o_pergamino  Raistlin gasta un uso de lo que tiene
+L 0x8602 cj_charm  Charm: una carga
+L 0x8613 cj_sleep  Sleep: una carga
+L 0x8624 cj_misil  Magic missile: una carga
+L 0x8635 cj_web  Web: dos cargas
+L 0x8646 cj_magia  Detect magic: una carga; destellos en los objetos magicos de la sala
+L 0x86D9 cj_invisible  Detect invisible: dos cargas; enseña lo escondido
+870C ya se puede coger
+L 0x8780 cj_final  Final strike: mueren todos los heroes y se acaba la partida
+8780 los ocho, a cero
+8793 y perdidos
+87A4 cien pasos de nubes
+87DC y la cuenta del final
+L 0x87E2 cj_manos  Burning hands: una carga
+L 0x87F3 gasta_magia  Quita A cargas al baculo de Magius
+L 0x8800 lanza_conjuro  Suelta el proyectil del conjuro, si queda uno de sus dos libres
+L 0x8833 op_baculo  Opcion C: los conjuros del baculo azul
+8839 el que lo lleva tiene que ir entre los cuatro primeros
+887D los conjuros quitados no salen
+8931 la rutina del elegido
+893A si es de los que se hacen al momento
+8968 Goldmoon delante: lo lanzara con el disparo; si no, sale al cerrar
+L 0x8976 cb_leves  Cure light wounds: una carga, de 2 a 8 puntos
+899C de 20 a 80 decimas
+89D1 sin pasar de lo que puede tener
+L 0x89DA cb_leves_cobra  Una carga, cure o no
+L 0x89E2 cb_trampas  Find traps: dos cargas; un destello donde haya una trampa sin saltar
+L 0x8A7C cb_retiene  Hold person: dos cargas
+L 0x8A8D cb_martillo  Spiritual hammer: dos cargas
+L 0x8A9E cb_oracion  Prayer: tres cargas, y nada mas
+L 0x8AA6 cb_graves  Cure critical wounds: cinco cargas, de 6 a 31 puntos
+8ACF de 60 a 313 decimas
+L 0x8AFF cb_graves_cobra
+L 0x8B07 cb_resucita  Raise dead: cinco cargas; vuelve con la decima parte de su vida y un punto
+8B1E solo si el cuerpo sigue aqui: 0x80
+8B48 la decima parte de lo que puede tener, y un punto
+L 0x8B84 cb_desvia  Deflect dragon breath: diez cargas, 140 pasos
+L 0x8BA0 lanza_del_baculo  Suelta el proyectil del conjuro
+L 0x8BD3 gasta_cargas  Quita A cargas al baculo azul
+L 0x8BDF op_usar  Opcion U: usa o se pone un objeto
+8BF8 los que lleva el que va delante
+8CD3 y la ficha del elegido
+8D11 su clase
+8D30 este heroe puede usarlo?
+8D3F «... cannot use this item»
+8D64 menos de 7: se lo pone; lo de antes, fuera
+8D95 0x0B: el anillo; no hace nada
+8DC2 0x0D: la pocion verde, dos tragos de 4 a 9 puntos
+8DDF 0x09: la azul, de 10 a 19 puntos
+8DF4 0x07: la marron, solo un mensaje
+8E09 0x08: la roja para a los monstruos despiertos
+8E4A 0x0A: la amarilla, solo un mensaje
+8E5F 0x14: el baculo azul, y solo en la guarida
+8E70 Sturm
+8E83 Caramon
+8EA1 Riverwind
+8EBB 0x04: un pergamino de misiles
+8ECB 0x05: un pergamino de manos ardientes
+8EDB 0x06: la varita
+L 0x8DB4 us_avisa
+L 0x8DD4 us_cura
+L 0x8EE8 baculo_de_goldmoon  Nadie mas tiene el baculo para lanzarlo: todo como al principio
+L 0x8F1A cura_azar  Cura al que va delante una tirada de C puntos y B decimas
+L 0x8F5D op_coger  Opcion T: lo que hay a menos de cuatro casillas
+8FAB ni invisible ni mas lejos
+9033 nueve como mucho
+9094 el 0x64 es el baculo azul: solo Goldmoon, Sturm, Caramon y Riverwind
+9097 cogido
+90C7 el baculo de Magius quema: un punto menos
+L 0x9102 co_baculo
+L 0x9114 co_quema
+L 0x9119 co_demasiado
+L 0x9121 cuantos_lleva  Cuantas cosas lleva el heroe E
+L 0x9160 op_dar  Opcion G: da algo a otro
+927E lo que nadie suelta: el baculo de Goldmoon, su arma, el baculo de Magius, la espada de Sturm y las dos armas de Tasslehoff
+92F3 a quien
+9303 Raistlin no puede... ni nadie coger el baculo de Magius
+9311 el baculo azul solo quiere a cuatro
+932B los muertos no aceptan nada
+L 0x9360 da_no
+L 0x9377 a_quien  Elige un retrato: A = que heroe es
+L 0x938A elige_retrato  Mueve el recuadro hasta que se aprieta el espacio
+L 0x943B op_soltar  Opcion D: deja algo en el suelo
+95C9 en esta sala, a sus pies
+L 0x95F8 so_no
+L 0x9606 op_puntos  Opcion P: los monstruos de paso que ha matado cada clase, y la experiencia
+965E muertos por lo que da cada uno
+L 0x968B nombre_objeto  HL = donde esta el numero de texto del objeto que se mira
+L 0x969E op_guardar  Opcion S: guarda la partida en la RAM de pila
+L 0x96D2 op_recuperar  Opcion R: la recupera
+9700 la pagina que se ve no se toca
+971F y pinta la sala
+L 0x9738 en_guarida  Z si es la guarida del dragon: alli no se guarda
+D 0x974C 0x974E textos_guardar  «Press SPACE to save» y «Press SPACE to restore»
+L 0x974E programa  El juego: aqui salta el arranque
+9756 TAB y SELECT apretadas al encender: borra la RAM de pila
+975D japones, con sonido y con titulo
+9778 la presentacion, en la pagina 1
+979A y los records de la RAM de pila, si los hay
+97AB sala 1, casilla 2
+97C0 la musica 2, sin fin
+L 0x97D4 pr_sala  Pinta la sala y entra en ella
+97E8 por un pasadizo magico?
+L 0x9809 pr_sale_de_humo  Aparece de la nube: cuatro dibujos
+L 0x9850 pr_espera_suelta  Que se suelte arriba o abajo, para no volver a entrar
+L 0x9865 bucle  El bucle principal: una vuelta, un paso de todo
+986F la semilla del azar baja en cada vuelta
+9873 que puertas tiene a tiro
+9876 pisa una sima?
+9879 el heroe
+987C fondo y camara
+9888 las nubes
+988B los monstruos
+9894 el aliento del dragon
+9897 las trampas
+989D la marca del golpe
+98A3 el escudo contra el aliento
+98A6 objetos y proyectiles
+98AC lo del final, si Khisanth ha muerto
+98AF y a pintarlo todo
+98B2 a quien le ha dado que
+98B5 queda alguien?
+98CB pasadizo magico: se cruza sin apretar nada
+98DA cruza una puerta
+98E7 fuera de esta sala
+98EC bit 6: pasadizo magico, con humo
+9936 bit 5: la cascada
+995C bit 4: un agujero; hay 20 menos de suerte con los encuentros
+9976 bit 3: la guarida; suena la musica 4 y Goldmoon ya lanza el baculo
+L 0x999E pr_otra_sala
+L 0x99A9 lista_vacia  Vacia la lista de lo que hay que pintar, dejando el primer sitio para el heroe
+L 0x99B9 pinta_humo  Mete en la lista un dibujo de la nube, encima del heroe
+L 0x99D4 llama_17  Llama a la rutina HL de la pagina 0x17
+L 0x99DE mira_final  Con Khisanth muerto, cien pasos y se acaba
+D 0x9A0D 0x9A16 teclas_de_direccion  De 0 a 8 a bits: arriba 1, derecha 2, abajo 4, izquierda 8
+D 0x9A16 0x9B49 monstruos  Los 102 monstruos: clase, sala y casilla
+F 0x9A16 3
+D 0x9B49 0x9BF9 clases_objeto  Las 44 clases de objeto: que es, quien lo usa (un bit por heroe) y cuantos usos
+F 0x9B49 4
+D 0x9BF9 0x9C1F nombres_objeto  El numero de texto de cada nombre
+F 0x9BF9 16
+D 0x9C1F 0xA000 objetos  Los objetos, los cuerpos y los proyectiles: clase, que es, sala, casilla o dueño, altura, dibujo, banderas y donde esta el nombre
+F 0x9C1F 9

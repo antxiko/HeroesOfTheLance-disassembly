@@ -1,0 +1,42 @@
+B 0x6000 ===== BANCO 0x17: Raistlin, Tanis =====
+D 0x6DF3 0x701C dibujo_sin_uso_6DF3  No lo pide ninguna lista: Raistlin de pie
+F 0x6DF3 16
+D 0x7F25 0x8000 libre  Hueco: 0xFF
+F 0x7F25 16
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x6032 heroe_3_25_2  Raistlin, dibujo 0x25: 40 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0x6032 0x61E5 heroe_3_18  Raistlin, dibujo 0x18: 44 filas; de cada una, hueco, bytes y puntos
+F 0x6032 16
+D 0x61E5 0x6357 heroe_3_19  Raistlin, dibujo 0x19: 42 filas; de cada una, hueco, bytes y puntos
+F 0x61E5 16
+D 0x6357 0x6523 heroe_3_1A  Raistlin, dibujo 0x1A: 45 filas; de cada una, hueco, bytes y puntos
+F 0x6357 16
+D 0x6523 0x66B0 heroe_3_1B  Raistlin, dibujo 0x1B: 39 filas; de cada una, hueco, bytes y puntos
+F 0x6523 16
+D 0x66B0 0x6833 heroe_3_1C  Raistlin, dibujo 0x1C: 34 filas; de cada una, hueco, bytes y puntos
+F 0x66B0 16
+D 0x6833 0x6A12 heroe_3_21  Raistlin, dibujo 0x21: 44 filas; de cada una, hueco, bytes y puntos
+F 0x6833 16
+D 0x6A12 0x6BF0 heroe_3_22  Raistlin, dibujo 0x22: 44 filas; de cada una, hueco, bytes y puntos
+F 0x6A12 16
+D 0x6BF0 0x6DF3 heroe_3_23  Raistlin, dibujo 0x23: 44 filas; de cada una, hueco, bytes y puntos
+F 0x6BF0 16
+D 0x701C 0x71F9 heroe_3_10  Raistlin, dibujo 0x10: 46 filas; de cada una, hueco, bytes y puntos
+F 0x701C 16
+D 0x71F9 0x73D8 heroe_3_16  Raistlin, dibujo 0x16: 44 filas; de cada una, hueco, bytes y puntos
+F 0x71F9 16
+D 0x73D8 0x7563 heroe_4_26  Tanis, dibujo 0x26: 44 filas; de cada una, hueco, bytes y puntos
+F 0x73D8 16
+D 0x7563 0x76AE heroe_4_18  Tanis, dibujo 0x18: 44 filas; de cada una, hueco, bytes y puntos
+F 0x7563 16
+D 0x76AE 0x783C heroe_4_19  Tanis, dibujo 0x19: 45 filas; de cada una, hueco, bytes y puntos
+F 0x76AE 16
+D 0x783C 0x795A heroe_4_15  Tanis, dibujo 0x15: 29 filas; de cada una, hueco, bytes y puntos
+F 0x783C 16
+D 0x795A 0x7AF5 heroe_4_27  Tanis, dibujo 0x27: 44 filas; de cada una, hueco, bytes y puntos
+F 0x795A 16
+D 0x7AF5 0x7D09 heroe_4_10  Tanis, dibujo 0x10: 44 filas; de cada una, hueco, bytes y puntos
+F 0x7AF5 16
+D 0x7D09 0x7F25 heroe_4_11  Tanis, dibujo 0x11: 46 filas; de cada una, hueco, bytes y puntos
+F 0x7D09 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

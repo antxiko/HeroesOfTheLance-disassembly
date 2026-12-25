@@ -1,0 +1,58 @@
+B 0x6000 ===== BANCO 0x23: Spectral minion, Large Aghar, Aghar =====
+D 0x7FE0 0x8000 libre  Hueco: 0xFF
+F 0x7FE0 16
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x60CB monstruo_5_05_2  Spectral minion, dibujo 0x05: 45 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0x60CB 0x622B monstruo_5_06  Spectral minion, dibujo 0x06: 46 filas; de cada una, hueco, bytes y puntos
+F 0x60CB 16
+D 0x622B 0x63CB monstruo_5_07  Spectral minion, dibujo 0x07: 46 filas; de cada una, hueco, bytes y puntos
+F 0x622B 16
+D 0x63CB 0x657F monstruo_5_08  Spectral minion, dibujo 0x08: 45 filas; de cada una, hueco, bytes y puntos
+F 0x63CB 16
+D 0x657F 0x6712 monstruo_5_09  Spectral minion, dibujo 0x09: 46 filas; de cada una, hueco, bytes y puntos
+F 0x657F 16
+D 0x6712 0x688F monstruo_5_0A  Spectral minion, dibujo 0x0A: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6712 16
+D 0x688F 0x6A52 monstruo_5_0B  Spectral minion, dibujo 0x0B: 42 filas; de cada una, hueco, bytes y puntos
+F 0x688F 16
+D 0x6A52 0x6BE5 monstruo_5_0C  Spectral minion, dibujo 0x0C: 42 filas; de cada una, hueco, bytes y puntos
+F 0x6A52 16
+D 0x6BE5 0x6DCB monstruo_5_0D  Spectral minion, dibujo 0x0D: 39 filas; de cada una, hueco, bytes y puntos
+F 0x6BE5 16
+D 0x6DCB 0x6F45 monstruo_5_0E  Spectral minion, dibujo 0x0E: 46 filas; de cada una, hueco, bytes y puntos
+F 0x6DCB 16
+D 0x6F45 0x70BF monstruo_5_0F  Spectral minion, dibujo 0x0F: 45 filas; de cada una, hueco, bytes y puntos
+F 0x6F45 16
+D 0x70BF 0x71C2 monstruo_6_00  Large Aghar, dibujo 0x00: 31 filas; de cada una, hueco, bytes y puntos
+F 0x70BF 16
+D 0x71C2 0x72BD monstruo_6_01  Large Aghar, dibujo 0x01: 31 filas; de cada una, hueco, bytes y puntos
+F 0x71C2 16
+D 0x72BD 0x739E monstruo_6_02  Large Aghar, dibujo 0x02: 32 filas; de cada una, hueco, bytes y puntos
+F 0x72BD 16
+D 0x739E 0x748E monstruo_6_03  Large Aghar, dibujo 0x03: 32 filas; de cada una, hueco, bytes y puntos
+F 0x739E 16
+D 0x748E 0x758F monstruo_6_04  Large Aghar, dibujo 0x04: 31 filas; de cada una, hueco, bytes y puntos
+F 0x748E 16
+D 0x758F 0x768C monstruo_6_05  Large Aghar, dibujo 0x05: 31 filas; de cada una, hueco, bytes y puntos
+F 0x758F 16
+D 0x768C 0x7772 monstruo_6_06  Large Aghar, dibujo 0x06: 32 filas; de cada una, hueco, bytes y puntos
+F 0x768C 16
+D 0x7772 0x7867 monstruo_6_07  Large Aghar, dibujo 0x07: 32 filas; de cada una, hueco, bytes y puntos
+F 0x7772 16
+D 0x7867 0x7966 monstruo_6_08  Large Aghar, dibujo 0x08: 31 filas; de cada una, hueco, bytes y puntos
+F 0x7867 16
+D 0x7966 0x7A83 monstruo_6_09  Large Aghar, dibujo 0x09: 31 filas; de cada una, hueco, bytes y puntos
+F 0x7966 16
+D 0x7A83 0x7BA1 monstruo_6_0A  Large Aghar, dibujo 0x0A: 31 filas; de cada una, hueco, bytes y puntos
+F 0x7A83 16
+D 0x7BA1 0x7C86 monstruo_6_0B  Large Aghar, dibujo 0x0B: 29 filas; de cada una, hueco, bytes y puntos
+F 0x7BA1 16
+D 0x7C86 0x7D5C monstruo_6_0C  Large Aghar, dibujo 0x0C: 32 filas; de cada una, hueco, bytes y puntos
+F 0x7C86 16
+D 0x7D5C 0x7E23 monstruo_6_0D  Large Aghar, dibujo 0x0D: 32 filas; de cada una, hueco, bytes y puntos
+F 0x7D5C 16
+D 0x7E23 0x7F02 monstruo_7_00  Aghar, dibujo 0x00: 28 filas; de cada una, hueco, bytes y puntos
+F 0x7E23 16
+D 0x7F02 0x7FE0 monstruo_7_01  Aghar, dibujo 0x01: 28 filas; de cada una, hueco, bytes y puntos
+F 0x7F02 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,52 @@
+B 0x6000 ===== BANCO 0x1B: Tasslehoff, Riverwind =====
+D 0x6151 0x62A9 dibujo_sin_uso_6151  No lo pide ninguna lista: una caja lisa y un heroe agachado con la espada
+F 0x6151 16
+D 0x67C5 0x67C9 dibujo_sin_uso_67C5  No lo pide ninguna lista: una caja lisa y un heroe agachado con la espada
+F 0x67C5 16
+D 0x7729 0x7831 dibujo_sin_uso_7729  No lo pide ninguna lista: una caja lisa y un heroe agachado con la espada
+F 0x7729 16
+D 0x7FB4 0x8000 libre  Hueco: 0xFF
+F 0x7FB4 16
+# --- DATOS (tools/datos.py) ---
+D 0x6000 0x6151 heroe_5_03_2  Tasslehoff, dibujo 0x03: 38 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0x62A9 0x6424 heroe_5_04  Tasslehoff, dibujo 0x04: 37 filas; de cada una, hueco, bytes y puntos
+F 0x62A9 16
+D 0x6424 0x6578 heroe_5_05  Tasslehoff, dibujo 0x05: 36 filas; de cada una, hueco, bytes y puntos
+F 0x6424 16
+D 0x6578 0x66A2 heroe_5_06  Tasslehoff, dibujo 0x06: 37 filas; de cada una, hueco, bytes y puntos
+F 0x6578 16
+D 0x66A2 0x67C5 heroe_5_07  Tasslehoff, dibujo 0x07: 37 filas; de cada una, hueco, bytes y puntos
+F 0x66A2 16
+D 0x67C9 0x6936 heroe_6_26  Riverwind, dibujo 0x26: 45 filas; de cada una, hueco, bytes y puntos
+F 0x67C9 16
+D 0x6936 0x6A76 heroe_6_18  Riverwind, dibujo 0x18: 45 filas; de cada una, hueco, bytes y puntos
+F 0x6936 16
+D 0x6A76 0x6BDC heroe_6_19  Riverwind, dibujo 0x19: 45 filas; de cada una, hueco, bytes y puntos
+F 0x6A76 16
+D 0x6BDC 0x6CD7 heroe_6_15  Riverwind, dibujo 0x15: 29 filas; de cada una, hueco, bytes y puntos
+F 0x6BDC 16
+D 0x6CD7 0x6E68 heroe_6_27  Riverwind, dibujo 0x27: 45 filas; de cada una, hueco, bytes y puntos
+F 0x6CD7 16
+D 0x6E68 0x6FED heroe_6_24  Riverwind, dibujo 0x24: 44 filas; de cada una, hueco, bytes y puntos
+F 0x6E68 16
+D 0x6FED 0x71B0 heroe_6_10  Riverwind, dibujo 0x10: 44 filas; de cada una, hueco, bytes y puntos
+F 0x6FED 16
+D 0x71B0 0x735C heroe_6_11  Riverwind, dibujo 0x11: 46 filas; de cada una, hueco, bytes y puntos
+F 0x71B0 16
+D 0x735C 0x74BB heroe_6_12  Riverwind, dibujo 0x12: 46 filas; de cada una, hueco, bytes y puntos
+F 0x735C 16
+D 0x74BB 0x7619 heroe_6_13  Riverwind, dibujo 0x13: 46 filas; de cada una, hueco, bytes y puntos
+F 0x74BB 16
+D 0x7619 0x7729 heroe_6_14  Riverwind, dibujo 0x14: 33 filas; de cada una, hueco, bytes y puntos
+F 0x7619 16
+D 0x7831 0x7A02 heroe_6_00  Riverwind, dibujo 0x00: 45 filas; de cada una, hueco, bytes y puntos
+F 0x7831 16
+D 0x7A02 0x7B99 heroe_6_01  Riverwind, dibujo 0x01: 44 filas; de cada una, hueco, bytes y puntos
+F 0x7A02 16
+D 0x7B99 0x7CD7 heroe_6_02  Riverwind, dibujo 0x02: 45 filas; de cada una, hueco, bytes y puntos
+F 0x7B99 16
+D 0x7CD7 0x7E3B heroe_6_03  Riverwind, dibujo 0x03: 45 filas; de cada una, hueco, bytes y puntos
+F 0x7CD7 16
+D 0x7E3B 0x7FB4 heroe_6_04  Riverwind, dibujo 0x04: 45 filas; de cada una, hueco, bytes y puntos
+F 0x7E3B 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

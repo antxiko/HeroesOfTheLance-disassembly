@@ -1,0 +1,2199 @@
+B 0x6000 ===== BANCO 1: el heroe, sus golpes y disparos, los monstruos, los objetos y proyectiles, las trampas, la muerte y el menu =====
+D 0x6000 0x6002 corte  El resto del `ld a,(D37C)` que empieza en b00:5FFF
+C 0x6002 Raistlin no corre
+C 0x6018 disparo, andando
+C 0x6026 con pelea se para, para poder pegar
+C 0x6032 Raistlin, en vez de disparar, salta
+C 0x6050 el dibujo siguiente, y cada dos una casilla
+C 0x60A9 corriendo, el disparo es saltar
+C 0x60DA corriendo, una casilla en cada paso
+L 0x60FA mh_salta  3: salta; una casilla por paso, lo que dure la lista de dibujos
+C 0x6123 los dibujos de su salto
+C 0x6134 0xFF: ya esta en el suelo
+L 0x614F mh_cae  4: cae por la sima
+C 0x615B el efecto de caer
+C 0x616D ocho lineas mas abajo
+C 0x617C ha caido: perdido, con todo lo que llevaba
+C 0x61A5 los demas avanzan un puesto
+C 0x61B3 el siguiente aparece en el borde: cuatro casillas atras hasta que no pise sima
+L 0x61EF mh_dispara  5: dispara, lanza o tira
+C 0x6210 tiene con que?
+C 0x622D se agacha con el
+C 0x6270 el primer dibujo
+C 0x62B3 no hay ya uno en el aire?
+C 0x62C3 y mirando hacia donde apunta
+C 0x62FB suelta el proyectil
+L 0x637E mh_pega  6: pega
+C 0x63AD al soltar el disparo, deja de pegar
+C 0x63C7 que golpe: arriba y al lado, alto; al lado, medio; abajo y al lado, bajo
+C 0x6411 ya esta elegido
+C 0x6440 1: hacia delante
+C 0x6454 2: al reves, retrocede sin darse la vuelta
+C 0x6477 el dibujo siguiente del golpe
+C 0x6494 y cuando acaban, el golpe
+L 0x649C mh_agachado  7: agachado mientras apriete abajo
+L 0x64C0 mh_fin  D = 0xFF: ya ha dado el paso; si no, vuelve a mirarlo con el estado nuevo
+L 0x64D1 busca_lanza  Se coloca en el dibujo de lanzar
+L 0x64E6 busca_recoge  Se coloca en el de recoger
+L 0x64FB dibujo_disparo  El dibujo que toca del disparo, en A
+L 0x6516 da_el_golpe  El golpe llega: mira a cual de los once monstruos en marcha le da
+C 0x652C por golpe y por lado: casillas por delante y altura
+C 0x6552 los once sitios
+C 0x6574 vivo
+C 0x6593 el golpe cae entre su casilla y su casilla mas el ancho
+C 0x65B0 y a una altura a la que llega: por encima de su cabeza no da
+C 0x65B3 la espada de Caramon no hace nada a un Wraith ni a un Spectral minion
+C 0x65CE el efecto del golpe al aire
+C 0x65DC el numero que hay que sacar: el del monstruo...
+C 0x65E1 y el del heroe
+C 0x65EA un dado de 20; de 30 si esta parado por un conjuro
+C 0x65F4 la marca de sangre
+C 0x6631 el efecto del golpe
+C 0x663E el daño: los numeros del heroe
+C 0x6644 una tirada...
+C 0x664A mas lo fijo, mas lo que añadan los objetos
+C 0x6652 se queda sin vida?
+C 0x666F parado por la pocion roja y con Charm como ultimo conjuro: el golpe lo despierta
+C 0x668B el siguiente golpe, desde el principio
+L 0x66BF dibujo_golpe  El dibujo que toca del golpe, en A
+L 0x66E3 deja_golpe  Se acabo el golpe
+L 0x66EB suelta_proyectil  Pone en marcha el objeto libre A: sale de la mano del heroe
+C 0x674E donde cae: cinco casillas por cada numero de su alcance
+L 0x6789 puede_disparar  A = 0 si el que va delante no tiene que lanzar
+L 0x67B1 pd_baculo  El baculo azul en la guarida; si no, un conjuro, si quedan cargas
+L 0x67E8 pd_sturm  Solo el baculo azul, si lo lleva para lanzarlo
+L 0x67FA pd_caramon  El baculo o su lanza, si la tiene
+L 0x6823 pd_raistlin  Un conjuro, un pergamino o la varita
+L 0x6851 pd_tanis  Una flecha, si tiene puesto un carcaj
+L 0x686A pd_tasslehoff  Su honda, si lleva la bolsa
+L 0x687E pd_riverwind  El baculo o una flecha
+L 0x68A8 pd_flint  Su hacha, si la tiene
+L 0x68BB pd_si
+L 0x68BE pd_no
+L 0x68C0 sitio_para_disparar  Queda un proyectil libre de los suyos? A = 0, no
+L 0x68CE sp_tabla
+L 0x68E6 sp_goldmoon
+L 0x68E9 sp_sturm
+L 0x68EC sp_caramon
+L 0x68EF sp_raistlin
+L 0x68F2 sp_tanis
+L 0x6900 sp_tasslehoff
+L 0x6908 sp_riverwind
+L 0x6916 sp_flint
+L 0x691E dispara  Suelta el proyectil del que va delante, hacia arriba o hacia abajo si aprieta
+L 0x6941 di_conjuro_baculo  Goldmoon: el ultimo conjuro del baculo
+L 0x694A di_lanza  Caramon lanza su lanza
+L 0x6952 di_baculo  Lanza el baculo azul: es lo unico que mata a Khisanth
+L 0x697E di_raistlin  Raistlin: el conjuro elegido, o los pergaminos y la varita
+L 0x6990 di_tanis  Una flecha; al acabarse el carcaj, desaparece
+L 0x69DF di_tasslehoff  Una piedra de la honda
+L 0x6A27 di_riverwind  Una flecha
+L 0x6A76 di_flint  El hacha, que hay que recoger luego
+L 0x6AA9 apunta_heroe  Mete al heroe en la lista de lo que hay que pintar
+L 0x6AE2 pinta_paso  Pinta el heroe solo y espera al cuadro siguiente
+L 0x6B08 lee_teclas  Teclas y mando, a 0xD475
+L 0x6B45 se_ve  A = 0xFF si algo del monstruo cae en pantalla
+L 0x6B5F reparte_monstruos  Pone los 102 monstruos en su sitio, con la vida al azar
+C 0x6B78 entre la mitad y vez y media de la de su clase
+C 0x6B8B la lista se acaba con 0xFF
+L 0x6B9F mueve_monstruos  Da un paso a los monstruos de la sala
+C 0x6BB1 el 101 es el de paso
+C 0x6BF6 el conjuro se va gastando
+C 0x6C07 los de esta sala
+C 0x6C1C empieza a moverse en cuanto se ve
+L 0x6C44 mueve_monstruo  Un paso de un monstruo en marcha
+C 0x6C5D su ficha
+C 0x6C72 muerto, o fuera de la pantalla: deja su sitio
+C 0x6CAD con el heroe encima le hiere si la tirada llega a la de su clase
+C 0x6CBC a que distancia esta, y a que lado
+C 0x6CD6 parado por un conjuro
+C 0x6CED golpeado
+C 0x6D24 se muere: los dibujos de la muerte
+C 0x6D47 bit 7: explota y quita vida al que este cerca
+C 0x6D4F bit 6: con efecto
+C 0x6D6D ya esta muerto
+C 0x6D88 en pleno ataque?
+C 0x6DAC se acerca hasta la distancia de su clase
+C 0x6DDE anda una casilla cada dos dibujos
+C 0x6DEB el Hatchling, en todos
+C 0x6DFD ya esta cerca
+C 0x6E05 Khisanth no deja pasar: empuja dos casillas hacia atras
+C 0x6E11 y gasta de golpe el conjuro que desvia el aliento
+C 0x6E27 y ya a tiro, tambien en un tanto por ciento de los pasos
+C 0x6E69 no pisa las simas
+C 0x6E8C ni se sale de la pantalla
+C 0x6EC0 empieza un ataque, de tres al azar
+C 0x6ED3 los dibujos del ataque
+C 0x6F11 el Bozak, el dragon y el Hatchling atacan de otra manera
+C 0x6F2A a que casilla y altura llega el ataque
+C 0x6F63 agachado, el golpe pasa por encima si es alto
+C 0x6F85 con el aliento desviado, el Hatchling no hace nada
+C 0x6F8B el efecto del golpe
+C 0x6F9B lo que se defiende el heroe mas lo que pega la clase
+C 0x6FA8 un dado de 20
+C 0x6FD7 le ha dado
+C 0x6FE6 lo que quita: como poco, y la tirada
+C 0x6FFE Khisanth echa el aliento
+C 0x7005 un conjuro del Bozak: uno de los cinco proyectiles
+C 0x7042 a la altura 0x1A
+C 0x7074 uno de cada cinco va hacia abajo
+C 0x7090 a la lista de lo que hay que pintar
+L 0x70DE gana_cargas  Cada golpe de un ser magico recarga: al baculo azul si va Goldmoon delante, al de Magius si va Raistlin
+L 0x7107 apunta_muerto  Un muerto mas de su clase, y su experiencia al que va delante
+C 0x711B solo cuentan los de paso
+L 0x7142 roza  Hiere al heroe con solo estar cerca, si hay pelea: 10 decimas mas una tirada de 50
+L 0x7155 nube  Empieza una nube de humo donde esta el monstruo
+L 0x715E nube_en  Empieza una de las tres nubes en la casilla E
+L 0x718D entra_monstruo  El monstruo de una clase entra en marcha, en el sitio de su clase
+C 0x719A Khisanth, solo si no ha muerto
+L 0x71C9 reparte_objetos  Copia las fichas de los objetos: siete bytes de cada nueve
+L 0x71E7 mueve_objetos  Mueve los proyectiles y mete en la lista los objetos que se ven
+C 0x727D bit 7: ya se ha visto
+C 0x7291 su dibujo, y a que altura
+C 0x72E2 proyectil: corre
+C 0x7309 a la izquierda
+C 0x730B y sube o baja
+C 0x7329 el dibujo siguiente
+C 0x7341 llega a donde caia?
+C 0x735B se queda en el suelo
+C 0x7376 un objeto recien cogido: sala 0, y su dueño
+C 0x7398 el que se va de la pantalla se pierde
+C 0x73CE el baculo azul que sale por la derecha acaba con Khisanth, este donde este
+C 0x73EB y las rocas del final, alrededor del heroe
+D 0x7423 0x742F tabla_trampas  De cada clase de trampa, la rutina que la suelta y la que la sigue
+F 0x7423 w2
+L 0x742F pinta_nubes  Las tres nubes, un dibujo mas cada paso
+L 0x748B pinta_nube  Una nube; en el final, bailando al azar
+L 0x74CA pinta_parados  Las estrellas de los que estan parados por un conjuro
+L 0x7515 pinta_marca  La marca del ultimo golpe: tres pasos
+L 0x754E apaga_destellos  Los destellos de `Detect magic`, cuando se acaban
+L 0x7581 mira_pelea  Enciende COMBAT si hay un monstruo a menos de diez casillas, y lo apaga si no
+L 0x75B2 trampas_fijas  Los pinchos de la sala 0x35 y las rocas de las salas 0x18 y 9
+C 0x75D1 los cuatro dibujos de los pinchos, por turno
+C 0x75EB el heroe esta encima?
+C 0x75F8 saltando se libra de casi todos
+C 0x760F 10 decimas de cada, segun lo que asomen
+C 0x761F las rocas que ruedan, por la izquierda de la sala
+C 0x764C en seis de cada 64 pasos
+L 0x7671 suelta_roca  Una de las tres rocas, si queda libre
+C 0x76BB gotas de fuego
+C 0x76CA en la sala 0x35, en tres casillas
+C 0x76D5 en la sala 0x0C, en la 0x7C
+L 0x76DB suelta_gota  Una de las tres gotas, seis de cada diez veces
+L 0x7737 trampas  Las trampas de la sala: saltan al pisar su casilla
+L 0x7741 tr_siguiente
+C 0x777B saltando no salta
+C 0x7792 va Tasslehoff delante?
+C 0x77A2 dos de cada tres veces la encuentra y la quita
+C 0x77C3 salta la trampa
+L 0x7808 tr_piedra  Suelta la piedra
+L 0x7826 tr_piedra_sigue
+L 0x7849 tr_derrumbe  Suelta las cuatro, cada una a su altura
+L 0x788B tr_derrumbe_sigue
+L 0x78BE tr_derrumbe_2  Lo mismo, mas atras
+D 0x7751 0x7752 ret_suelto  Un `ret` al que no llega nadie
+L 0x7900 caen_piedras  Las piedras de las trampas caen un poco mas
+C 0x7969 choca con el suelo o se sale
+C 0x79A2 y si es de las que dejan cascotes, se quedan
+C 0x79C7 le cae encima?
+C 0x79E7 el golpe, contado una vez
+L 0x7A33 choca_proyectiles  Lo que da cada proyectil: a los monstruos los del heroe, y al heroe los demas
+C 0x7A79 los once monstruos en marcha
+C 0x7AB8 la primera de las dos flechas no hace nada a un Wraith ni a un Spectral minion; la segunda, si
+C 0x7B05 Khisanth solo hace caso del baculo azul
+C 0x7B14 segun el proyectil
+C 0x7B5E Khisanth ha muerto
+L 0x7B63 cp_quita  Le quita vida
+L 0x7B6E cp_hiere  El proyectil le quita vida al azar, hasta lo de su clase
+L 0x7BBC cp_duerme  Sleep: 2
+L 0x7BC0 cp_ata  Web: 1
+L 0x7BC4 cp_hechiza  Charm y Hold person: 6
+C 0x7BD5 lo que dura, segun la clase del monstruo; 0 es 256 pasos
+L 0x7BE3 ficha_proyectil  HL = donde cae el proyectil; 0xD6AC = lo que quita
+L 0x7BF9 cp_al_heroe  Y al heroe
+C 0x7C1E agachado se libra de los altos
+C 0x7C37 un golpe en el aire, encima de una sima, y cae
+C 0x7C68 20 decimas mas una tirada de 100
+D 0x7C75 0x7CAF tabla_impactos  De cada proyectil (mas 11), la rutina de cuando da; 0xFF, el final
+F 0x7C75 3
+L 0x7CAF aliento  El aliento de Khisanth: cuatro dibujos, y quita 255 decimas mas otras tantas
+C 0x7D0F con el aliento desviado no quita nada
+L 0x7D63 muertos_y_dibujos  Revisa los muertos y busca los dibujos del que va delante
+L 0x7D69 revisa_muertos  Redondea la vida a puntos enteros, y el que se queda a cero muere
+C 0x7D8C fuera las decimas
+C 0x7DA2 sobre una sima?
+C 0x7DB5 muerto, y se le puede resucitar
+C 0x7DC4 cayendo, perdido
+C 0x7DD2 los vivos delante, luego los muertos y al final los perdidos
+C 0x7DFA va Goldmoon delante y le quedan menos de 3,8 puntos?
+C 0x7E14 y Riverwind esta bien: se pone en su sitio
+L 0x7E36 deja_sus_cosas  El muerto se queda en la sala, con lo que llevaba
+C 0x7E3C sin Goldmoon no hay `Raise dead` ni otros cuatro conjuros
+L 0x7ECB queda_alguien  Z si queda alguien vivo
+L 0x7EDA junta_los  Apunta en el orden nuevo a los que estan como C
+L 0x7EF4 pinta_desvio  El escudo de `Deflect dragon breath`, que parpadea delante del heroe
+D 0x7F1D 0x7F33 tabla_menu  Las once rutinas del menu, por el orden de sus letras: H M C U T G D S R P E
+F 0x7F1D w11
+L 0x7F33 escribe_lineas  Escribe B textos seguidos desde HL
+L 0x7F42 ventana  Pinta el pergamino vacio
+D 0x7F7B 0x7F84 orden_ventana  La copia del pergamino, que esta en la pagina 3
+F 0x7F7B 9
+L 0x7F84 empieza_lista  Las listas de los menus se escriben a partir de 0x400 del bufer grande
+L 0x7F91 mete_texto  Mete el texto en la lista
+L 0x7F94 mete_byte  Mete A en la lista
+L 0x7F9F mete_sitio  Mete la columna y la linea
+L 0x7FAA escribe_lista  Escribe la lista entera
+L 0x7FC3 menu  Abre el menu principal
+L 0x7FDF menu_otra_vez  Vuelve al menu
+C 0x7FFB diez lineas mas; sigue en el banco 0x3E
+C 0x6186 no hay cuerpo que recoger
+C 0x6196 su vida
+C 0x6524 doce bytes por heroe
+C 0x652D cuatro por golpe
+C 0x6536 mirando a la izquierda, los otros dos
+C 0x6563 su sitio
+C 0x656E y sus datos
+C 0x657E sin ficha: libre
+C 0x6587 ya no tiene vida
+C 0x6592 el golpe cae antes que el
+C 0x65A3 o despues
+C 0x65AF por encima de su cabeza
+C 0x65F3 no llega
+C 0x65FF el objeto de la marca
+C 0x6614 la altura se cuenta desde abajo
+C 0x6622 tres dibujos de golpeado
+C 0x662A golpeado
+C 0x663A seis bytes por heroe
+C 0x6655 le queda vida?
+C 0x665C a morir: los dibujos, desde el principio
+C 0x66C5 seis bytes por heroe
+C 0x66D2 dos por golpe
+C 0x66E1 el dibujo
+C 0x671B por delante de el
+C 0x672D menos lo que mide el dibujo
+C 0x6732 el primer proyectil es el 0x5F
+C 0x6740 si sube o baja
+C 0x674C 0x0F: vuela hasta salirse
+C 0x6769 no pasa del principio de la sala
+C 0x6778 ni del final
+C 0x69B2 el objeto que estaba libre
+C 0x69CB le quedan
+C 0x69D0 el carcaj, vacio
+C 0x69D4 fuera del mapa
+C 0x69D9 y nada puesto
+C 0x69FA la piedra que estaba libre
+C 0x6A13 le quedan
+C 0x6A18 la bolsa, vacia
+C 0x6A34 la flecha que estaba libre
+C 0x6A62 le quedan
+C 0x6A67 el carcaj, vacio
+C 0x6A82 su hacha
+C 0x6A87 deja de tenerla: esta volando
+C 0x6AB3 su lista de dibujos
+C 0x6AC6 el bit 5 de las teclas, al 7: del reves
+C 0x6ACC del reves se corre cuatro casillas
+C 0x6B26 a donde mira, y las teclas de ahora
+C 0x6B3E el disparo
+C 0x6B75 la mitad
+C 0x6B85 estado y cuenta, a cero
+C 0x6BC9 sus cuatro bytes, a mano
+C 0x6BCD la sala
+C 0x6BDC dos bytes por clase
+C 0x6BDF donde acaba
+C 0x6C50 cinco bytes por sitio
+C 0x6C95 el heroe esta a menos de tres casillas?
+C 0x6CA4 y vivo
+C 0x6CB8 llega a la tirada de su clase?
+C 0x6D31 el dibujo siguiente de la muerte
+C 0x6D5F el efecto de esa clase
+C 0x6DBB ha llegado a su distancia?
+C 0x6DCD ocho dibujos de andar
+C 0x6DD8 el Wraith solo tiene seis
+C 0x6E87 se saldria por la izquierda de la sala
+C 0x6E91 o de la pantalla
+C 0x6E9C o por la derecha
+C 0x6ED9 seis bytes por clase
+C 0x6EEA dos por ataque
+C 0x6EFD el dibujo del ataque
+C 0x6F24 doce bytes por clase
+C 0x6F37 cuatro por ataque
+C 0x6F43 el heroe, a su izquierda: los otros dos
+C 0x6FA6 lo del heroe mas lo de la clase
+C 0x6FAE la tirada no llega
+C 0x6FCE la altura, desde abajo
+C 0x7012 uno libre: lo suelta
+C 0x7115 uno mas
+C 0x711D dos bytes por clase
+C 0x7138 se suma a la del que va delante
+C 0x71AA sin ataque
+C 0x71AC la distancia, por poner algo
+C 0x71C0 en marcha y despierto
+C 0x723D donde acaba
+C 0x7266 el baculo que se cae fuera...
+C 0x7274 ...vuelve a ser el objeto 0x5F
+C 0x72A2 la altura, desde abajo
+C 0x72B1 los dibujos de 0 a 0x7F
+C 0x72B8 y de 0x80 en adelante
+C 0x72E5 el primer proyectil es el 0x5F
+C 0x72F2 el medio byte alto: lo que corre
+C 0x7305 a la derecha
+C 0x7319 ha llegado al suelo, o arriba del todo
+C 0x733C tras el ultimo dibujo, el primero
+C 0x73A8 0x0F: era de los que se salen
+C 0x73E7 la vida de Khisanth, a cero
+C 0x73F5 cinco rocas, una cada dos casillas
+C 0x74EB sitio libre
+C 0x74FC solo los de Web
+C 0x7509 a la altura 0x41
+C 0x750B la telaraña
+C 0x7527 tres pasos
+C 0x7531 la marca, fuera
+C 0x75BE cambia en cada vuelta
+C 0x75CC los cuatro objetos de pinchos
+C 0x75F1 en su casilla o en la de al lado
+C 0x76B2 se sale por la izquierda
+C 0x76B5 y baja diez
+C 0x76FA cuatro de cada diez, no
+C 0x770A dos a cinco casillas por delante
+C 0x7719 y a una altura entre 0x18 y 0x2B
+C 0x775B 1: ya ha saltado
+C 0x776E y no hay otra igual cayendo
+C 0x7778 esta sala?
+C 0x778C esta casilla?
+C 0x77C0 0xFF: ya no salta mas
+C 0x77D7 cayendo
+C 0x7864 seis casillas antes
+C 0x78D9 nueve casillas antes
+C 0x7923 siete bytes por objeto
+C 0x795B la altura, desde abajo
+C 0x79CE esta mas a la izquierda
+C 0x79D6 o mas a la derecha
+C 0x79E2 o ya paso por el
+C 0x79F1 la marca del golpe, en la cabeza
+C 0x7A8B los once
+C 0x7A97 sitio libre
+C 0x7AA2 en marcha?
+C 0x7B80 la marca del golpe
+C 0x7C2B lo que mide
+C 0x7C30 pasa por encima
+C 0x7C42 no hay sima debajo
+C 0x7CB4 no
+C 0x7CCE donde esta Khisanth
+C 0x7CD4 una casilla por delante
+C 0x7D7F 30 bytes por heroe
+C 0x7D92 por diez
+C 0x7D9F sigue vivo?
+C 0x7DBB ya lo estaba
+C 0x7DBF 0x80: muerto en esta sala
+C 0x7E54 los cuerpos: del 0x53 al 0x5A
+# --- DATOS (tools/datos.py) ---
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x6005 a: disparo, andando
+C 0x6008 arriba
+C 0x600a a: disparo, andando
+C 0x600d corre
+C 0x600f lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x6013 acaba de empezar: si
+C 0x601a el disparo: no
+C 0x601d bit 5, hay pelea; bit 6, golpe recibido; bit 7, le ha dado una piedra
+C 0x6022 a: Raistlin, en vez de disparar, salta
+C 0x6025 quieto
+C 0x602a de pie
+C 0x602c el dibujo del heroe
+C 0x6035 Raistlin?
+C 0x6037 Raistlin: no
+C 0x603a salta
+C 0x603c lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x6040 acaba de empezar: si
+C 0x6045 dispara
+C 0x6047 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x604b acaba de empezar: si
+C 0x6056 el dibujo del heroe
+C 0x605e la casilla del heroe
+C 0x6061 mira a la izquierda?
+C 0x6063 mira a la izquierda: si
+C 0x606b la casilla del heroe
+C 0x6070 D = 0xFF
+C 0x6075 3
+C 0x6078 acaba de empezar?
+C 0x607a acaba de empezar: no
+C 0x607d acaba de empezar: ya no
+C 0x607f el ultimo de andar
+C 0x6081 el dibujo del heroe
+C 0x6085 mira a la izquierda
+C 0x608b quieto
+C 0x608c lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x6090 de pie
+C 0x6092 el dibujo del heroe
+C 0x6098 el heroe que va delante, y detras los demas
+C 0x609b Raistlin?
+C 0x609d Raistlin: no
+C 0x60a0 anda
+C 0x60a2 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x60ab el disparo: no
+C 0x60ae salta
+C 0x60b0 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x60b4 acaba de empezar: si
+C 0x60ba a un lado
+C 0x60bf anda
+C 0x60c1 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x60c6 el dibujo del heroe
+C 0x60cd arriba
+C 0x60cf a: corriendo, una casilla en cada paso
+C 0x60d3 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x60e2 el dibujo del heroe
+C 0x60e5 la casilla del heroe
+C 0x60e8 mira a la izquierda?
+C 0x60ea mira a la izquierda: si
+C 0x60f2 la casilla del heroe
+C 0x60f7 D = 0xFF
+C 0x60fc 4
+C 0x60ff acaba de empezar?
+C 0x6101 acaba de empezar: no
+C 0x6104 acaba de empezar: ya no
+C 0x6107 El salto de cada heroe
+C 0x610a el heroe que va delante, y detras los demas
+C 0x610d dos bytes por entrada
+C 0x6114 una palabra, a DE
+C 0x6115 por donde va el salto
+C 0x611a la casilla del heroe
+C 0x611d mira a la izquierda?
+C 0x611f mira a la izquierda: si
+C 0x6127 la casilla del heroe
+C 0x612b por donde va el salto
+C 0x6130 por donde va el salto
+C 0x6139 quieto
+C 0x613a lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x613f de pie
+C 0x6141 el dibujo del heroe
+C 0x6147 el dibujo del heroe
+C 0x614c D = 0xFF
+C 0x6151 5
+C 0x6154 acaba de empezar?
+C 0x6156 acaba de empezar: no
+C 0x6159 de espaldas
+C 0x615e acaba de empezar: ya no
+C 0x6162 Orden 3
+C 0x616a su linea
+C 0x6171 a: ha caido: perdido, con todo lo que llevaba
+C 0x6174 su linea
+C 0x617f como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x6192 por 16
+C 0x6193 Goldmoon?
+C 0x6194 menos dos: 30 bytes por ficha
+C 0x619f el segundo
+C 0x61a2 el heroe que va delante, y detras los demas
+C 0x61ac el ultimo
+C 0x61af Pinta los ocho retratos y sus barras
+C 0x61b5 mira a la izquierda: si
+C 0x61bf la casilla del heroe
+C 0x61c3 la casilla del heroe
+C 0x61c6 quieto
+C 0x61c7 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x61cb Si anda, mira si pisa una sima
+C 0x61cf lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x61d2 quieto?
+C 0x61d3 quieto: no
+C 0x61d9 a: el siguiente aparece en el borde: cuatro casillas atras hasta que no p
+C 0x61dd Revisa los muertos y busca los dibujos del que va delante
+C 0x61e0 la casilla del heroe
+C 0x61e3 la casilla a la que se llega
+C 0x61e6 La camara, centrada en el heroe sin salirse de la sala, y pinta las 40 columnas
+C 0x61ec D = 0xFF
+C 0x61f1 6
+C 0x61f5 direcciones y disparo
+C 0x61f7 abajo y disparo?
+C 0x61f9 abajo y disparo: no
+C 0x61fe a: se agacha con el
+C 0x6201 bit 5, hay pelea; bit 6, golpe recibido; bit 7, le ha dado una piedra
+C 0x620b a: se agacha con el
+C 0x620e acaba de empezar?
+C 0x6213 A = 0 si el que va delante no tiene que lanzar
+C 0x621f a cero
+C 0x6220 que golpe; bit 7, en marcha
+C 0x6223 acaba de empezar: ya no
+C 0x6225 a: se agacha con el
+C 0x6228 que golpe; bit 7, en marcha
+C 0x622b cual
+C 0x6232 acaba de empezar: si
+C 0x6234 agachado
+C 0x6236 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x6239 agachado
+C 0x623b el dibujo del heroe
+C 0x623e Se acabo el golpe
+C 0x6249 acaba de empezar: si
+C 0x624b quieto
+C 0x624c lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x624f de pie
+C 0x6251 el dibujo del heroe
+C 0x6254 Se acabo el golpe
+C 0x625f que golpe; bit 7, en marcha
+C 0x6264 a: el primer dibujo
+C 0x6269 que golpe; bit 7, en marcha
+C 0x626c a cero
+C 0x626d el dibujo del golpe
+C 0x627a que golpe; bit 7, en marcha
+C 0x6280 el dibujo del heroe
+C 0x6283 el dibujo del golpe
+C 0x6287 el dibujo del golpe
+C 0x628f a: suelta el proyectil
+C 0x6294 que golpe; bit 7, en marcha
+C 0x629d Se coloca en el dibujo de lanzar
+C 0x62a0 El dibujo que toca del disparo, en A
+C 0x62a3 el dibujo del heroe
+C 0x62a6 el disparo?
+C 0x62a8 el disparo: si
+C 0x62ad que golpe; bit 7, en marcha
+C 0x62bb Queda un proyectil libre de los suyos? A = 0, no
+C 0x62c4 a donde mira y a donde aprieta
+C 0x62c6 mira a la derecha y aprieta a la derecha?
+C 0x62c8 mira a la derecha y aprieta a la derecha: si
+C 0x62cb mira a la izquierda y aprieta a la izquierda?
+C 0x62cd mira a la izquierda y aprieta a la izquierda: no
+C 0x62d1 que golpe; bit 7, en marcha
+C 0x62d6 que golpe; bit 7, en marcha
+C 0x62de El dibujo que toca del disparo, en A
+C 0x62e8 que golpe; bit 7, en marcha
+C 0x62ee el dibujo del heroe
+C 0x62f1 el dibujo del golpe
+C 0x62f5 el dibujo del golpe
+C 0x6300 que golpe; bit 7, en marcha
+C 0x6309 Suelta el proyectil del que va delante, hacia arriba o hacia abajo si aprieta
+C 0x630d el dibujo del golpe
+C 0x6311 el dibujo del golpe
+C 0x6314 El dibujo que toca del disparo, en A
+C 0x6317 el dibujo del heroe
+C 0x631a que golpe; bit 7, en marcha
+C 0x631f que golpe; bit 7, en marcha
+C 0x6327 el disparo?
+C 0x6329 el disparo: si
+C 0x632e que golpe; bit 7, en marcha
+C 0x6339 que golpe; bit 7, en marcha
+C 0x6341 Se coloca en el de recoger
+C 0x6344 el dibujo del golpe
+C 0x6348 el dibujo del golpe
+C 0x634b que golpe; bit 7, en marcha
+C 0x6350 que golpe; bit 7, en marcha
+C 0x6353 El dibujo que toca del disparo, en A
+C 0x6356 0xFF: el final o nada
+C 0x635b de pie
+C 0x635d el dibujo del heroe
+C 0x6360 quieto
+C 0x6361 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x6364 acaba de empezar: si
+C 0x6366 Se acabo el golpe
+C 0x636c el dibujo del heroe
+C 0x636f el dibujo del golpe
+C 0x6373 el dibujo del golpe
+C 0x637b D = 0xFF
+C 0x6380 7
+C 0x6383 acaba de empezar?
+C 0x6385 acaba de empezar: no
+C 0x6388 acaba de empezar: ya no
+C 0x638a de pie
+C 0x638c el dibujo del heroe
+C 0x6393 las direcciones
+C 0x6395 solo abajo?
+C 0x6397 solo abajo: no
+C 0x639a acaba de empezar: si
+C 0x639c Se acabo el golpe
+C 0x639f agachado
+C 0x63a1 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x63a5 agachado
+C 0x63a7 el dibujo del heroe
+C 0x63af el disparo: si
+C 0x63b3 sin las teclas: a donde mira
+C 0x63b8 Se acabo el golpe
+C 0x63bb lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x63bf de pie
+C 0x63c1 el dibujo del heroe
+C 0x63cc a: el dibujo siguiente del golpe
+C 0x63cf mira a la izquierda?
+C 0x63d1 mira a la izquierda: si
+C 0x63d5 las direcciones
+C 0x63d7 arriba y a la derecha?
+C 0x63d9 arriba y a la derecha: no
+C 0x63f1 a: ya esta elegido
+C 0x63f5 las direcciones
+C 0x63f7 arriba y a la izquierda?
+C 0x63f9 arriba y a la izquierda: no
+C 0x63fd a: ya esta elegido
+C 0x6407 a: ya esta elegido
+C 0x640c a: ya esta elegido
+C 0x6414 mira a la izquierda?
+C 0x6416 mira a la izquierda: si
+C 0x641a derecha?
+C 0x641c derecha: no
+C 0x6424 izquierda?
+C 0x6426 izquierda: no
+C 0x642b a: 1: hacia delante
+C 0x642f izquierda?
+C 0x6431 izquierda: no
+C 0x6436 a: 1: hacia delante
+C 0x6439 derecha?
+C 0x643b derecha: no
+C 0x6442 a: 2: al reves, retrocede sin darse la vuelta
+C 0x6445 que golpe; bit 7, en marcha
+C 0x644a que golpe; bit 7, en marcha
+C 0x644d a cero
+C 0x644e el dibujo del golpe
+C 0x6451 a: el dibujo siguiente del golpe
+C 0x6456 a: el dibujo siguiente del golpe
+C 0x6459 el dibujo del heroe
+C 0x645f el dibujo del heroe
+C 0x6464 a: el dibujo siguiente del golpe
+C 0x6467 la casilla del heroe
+C 0x646a mira a la izquierda?
+C 0x646c mira a la izquierda: si
+C 0x6474 la casilla del heroe
+C 0x647f El dibujo que toca del golpe, en A
+C 0x6482 0xFF: el final o nada
+C 0x6484 a: y cuando acaban, el golpe
+C 0x6487 el dibujo del heroe
+C 0x648a el dibujo del golpe
+C 0x648e el dibujo del golpe
+C 0x6499 D = 0xFF
+C 0x649e D = 0xFF
+C 0x64a1 acaba de empezar?
+C 0x64a3 acaba de empezar: no
+C 0x64a6 acaba de empezar: ya no
+C 0x64a9 las direcciones
+C 0x64ab solo abajo?
+C 0x64ad solo abajo: si
+C 0x64b0 quieto
+C 0x64b1 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x64b4 de pie
+C 0x64b6 el dibujo del heroe
+C 0x64b9 acaba de empezar: si
+C 0x64bd D = 0xFF
+C 0x64c1 0xFF: el final o nada
+C 0x64c9 Segun lo que este haciendo
+C 0x64cd las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x64d1 a cero
+C 0x64d2 el dibujo del golpe
+C 0x64d5 El dibujo que toca del disparo, en A
+C 0x64d9 el dibujo del golpe
+C 0x64dd el dibujo del golpe
+C 0x64e3 otra vuelta
+C 0x64e6 a cero
+C 0x64e7 el dibujo del golpe
+C 0x64ea El dibujo que toca del disparo, en A
+C 0x64ee el dibujo del golpe
+C 0x64f2 el dibujo del golpe
+C 0x64f8 otra vuelta
+C 0x64fd el heroe que va delante, y detras los demas
+C 0x6500 dos bytes por entrada
+C 0x6504 la animacion del disparo de cada heroe
+C 0x650a una palabra, a DE
+C 0x650b el dibujo del golpe
+C 0x6518 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x651b el heroe que va delante, y detras los demas
+C 0x651f por 4
+C 0x6526 que golpe; bit 7, en marcha
+C 0x6529 cual de los tres
+C 0x6538 De cada heroe y golpe
+C 0x653c la casilla del heroe
+C 0x6540 la casilla del golpe
+C 0x6545 su altura
+C 0x6548 que golpe; bit 7, en marcha
+C 0x654b cual
+C 0x654d que golpe; bit 7, en marcha
+C 0x6550 de pie
+C 0x6555 los once que se mueven: cinco bytes cada uno
+C 0x655d ficha: el ataque y por donde va
+C 0x6560 5 bytes
+C 0x6565 ficha: donde estan sus datos
+C 0x6568 su vida
+C 0x656b 4 bytes
+C 0x6571 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6579 ficha: donde estan sus datos
+C 0x657f 0xFF: el final o nada
+C 0x6584 su vida
+C 0x658b la casilla del golpe
+C 0x658f su casilla
+C 0x6597 dos bytes por entrada
+C 0x659b el ancho de cada clase
+C 0x659f su casilla
+C 0x65a8 el golpe mas alto que le da a cada clase
+C 0x65ac su altura
+C 0x65b8 Caramon?
+C 0x65ba Caramon: no
+C 0x65be Wraith?
+C 0x65c0 Wraith: si
+C 0x65c3 Spectral minion?
+C 0x65c5 Spectral minion: no
+C 0x65d0 Orden 3
+C 0x65d3 lo dificil que es cada clase
+C 0x65d8 el heroe que va delante, y detras los demas
+C 0x65e3 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x65e6 parado?
+C 0x65ed de 0 a eso menos uno: 30
+C 0x65ef Un numero al azar de 0 a A - 1
+C 0x65f7 bit 7: la marca del golpe; el resto, su cuenta
+C 0x65fa hay marca?
+C 0x65fc hay marca: si
+C 0x6602 los objetos: siete bytes cada uno
+C 0x6606 la sala
+C 0x660b la casilla del golpe
+C 0x6610 su altura
+C 0x661a bit 7: la marca del golpe; el resto, su cuenta
+C 0x661d ficha: el ataque y por donde va
+C 0x6620 desde el principio
+C 0x6624 ficha: el ataque y por donde va
+C 0x6627 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x662c su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6634 el heroe que va delante, y detras los demas
+C 0x6642 el dato de esa tabla
+C 0x6648 con el de la tabla: la tirada del golpe de cada heroe
+C 0x664b con el de la tabla: la tirada del golpe de cada heroe
+C 0x664d con el de la tabla: la tirada del golpe de cada heroe
+C 0x6650 con el de la tabla: la tirada del golpe de cada heroe
+C 0x6656 a: a morir: los dibujos, desde el principio
+C 0x665f desde el principio
+C 0x6661 ficha: el ataque y por donde va
+C 0x6664 a cero
+C 0x6665 su vida
+C 0x6668 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x666b parado?
+C 0x666d por la pocion roja?
+C 0x6672 el primer objeto del conjuro
+C 0x667c a: el siguiente golpe, desde el principio
+C 0x667f a cero
+C 0x6680 lo que le queda al conjuro
+C 0x6683 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6686 ya no esta parado
+C 0x6688 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x668e sin las direcciones
+C 0x6690 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x6693 ficha: donde estan sus datos
+C 0x6697 su vida
+C 0x669a 4 bytes
+C 0x66a0 ficha: el ataque y por donde va
+C 0x66a3 5 bytes
+C 0x66b4 el final: once clases?
+C 0x66b6 otra vuelta
+C 0x66ba las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x66bf el heroe que va delante, y detras los demas
+C 0x66c9 Tres golpes de cada heroe
+C 0x66cd que golpe; bit 7, en marcha
+C 0x66d0 cual de los tres
+C 0x66d9 una palabra, a BC
+C 0x66da el dibujo del golpe
+C 0x66e3 a cero
+C 0x66e4 que golpe; bit 7, en marcha
+C 0x66e7 el dibujo del golpe
+C 0x66ee la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x66f1 7 bytes
+C 0x66f6 la sala
+C 0x66f9 su sala
+C 0x66fc la casilla del heroe
+C 0x6700 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x6708 a la izquierda
+C 0x6711 casillas por delante a la derecha
+C 0x6717 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x671c su casilla o su dueño
+C 0x671f su dibujo
+C 0x6725 el alto de cada dibujo de objeto
+C 0x672a a que altura sale
+C 0x672e su altura
+C 0x6734 dos bytes por entrada
+C 0x6739 lo que sube o baja cada proyectil
+C 0x673d lo que sube o baja
+C 0x6744 lo que quita cada proyectil
+C 0x6749 el dato de esa tabla
+C 0x6757 por 4
+C 0x675a las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x675d mira a la izquierda
+C 0x675f su casilla o su dueño
+C 0x676d su casilla o su dueño
+C 0x6772 su ancho, en trozos de 12 puntos
+C 0x677f la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x6782 7 bytes
+C 0x678a el heroe que va delante, y detras los demas
+C 0x678f por tres
+C 0x6799 El baculo azul en la guarida
+C 0x679c Solo el baculo azul, si lo lleva para lanzarlo
+C 0x679f El baculo o su lanza, si la tiene
+C 0x67a2 Un conjuro, un pergamino o la varita
+C 0x67a5 Una flecha, si tiene puesto un carcaj
+C 0x67a8 Su honda, si lleva la bolsa
+C 0x67ab El baculo o una flecha
+C 0x67ae Su hacha, si la tiene
+C 0x67b1 quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x67b4 Goldmoon?
+C 0x67b5 Goldmoon: no
+C 0x67b7 1: el baculo ya esta lanzado
+C 0x67ba lo tiene en la mano?
+C 0x67bb lo tiene en la mano: no
+C 0x67c1 cargas del baculo azul
+C 0x67c7 Abre el pergamino en la pagina que se ve
+C 0x67ca «El bastón de cristal azul / no tiene ningún poder / por ahora»
+C 0x67cd Escribe el texto cuyo numero hay en
+C 0x67d0 Espera el disparo o ESC
+C 0x67d3 Quita el pergamino y vuelve a pintar la sala
+C 0x67d6 20 cuadros
+C 0x67d8 Espera A cuadros
+C 0x67db las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x67de mira a la izquierda
+C 0x67e0 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x67e4 cargas del baculo azul
+C 0x67e8 quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x67eb Sturm?
+C 0x67ed Sturm: no
+C 0x67f0 1: el baculo ya esta lanzado
+C 0x67f3 lo tiene en la mano?
+C 0x67f4 lo tiene en la mano: no
+C 0x67fa quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x67fd Caramon?
+C 0x67ff Caramon: no
+C 0x6801 1: el baculo ya esta lanzado
+C 0x6804 lo tiene en la mano?
+C 0x6805 lo tiene en la mano: no
+C 0x680b los objetos: siete bytes cada uno
+C 0x6823 lo que lanza Raistlin: 0, un conjuro; 1, un pergamino de misiles; 2, uno de los otros o la varita
+C 0x6826 un conjuro?
+C 0x6827 un conjuro: no
+C 0x682a cargas del baculo de Magius
+C 0x6830 Abre el pergamino en la pagina que se ve
+C 0x6833 «El bastón de Magius no / tiene ningún poder / por ahora»
+C 0x6836 Escribe el texto cuyo numero hay en
+C 0x6839 Espera el disparo o ESC
+C 0x683c Quita el pergamino y vuelve a pintar la sala
+C 0x683f 20 cuadros
+C 0x6841 Espera A cuadros
+C 0x6844 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x6847 mira a la izquierda
+C 0x6849 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x684d cargas del baculo de Magius
+C 0x6851 lo que tiene puesto Tanis
+C 0x6854 es cero?
+C 0x6859 la clase de lo de Tanis
+C 0x686a lo que tiene puesto Tasslehoff
+C 0x686d es cero?
+C 0x6872 la clase de lo de Tasslehoff
+C 0x687e quien tiene el baculo azul para lanzarlo, en la guarida
+C 0x6881 Riverwind?
+C 0x6883 Riverwind: no
+C 0x6885 1: el baculo ya esta lanzado
+C 0x6888 lo tiene en la mano?
+C 0x6889 lo tiene en la mano: no
+C 0x688f lo que tiene puesto Riverwind
+C 0x6892 es cero?
+C 0x6897 la clase de lo de Riverwind
+C 0x68a8 los objetos: siete bytes cada uno
+C 0x68c0 el heroe que va delante, y detras los demas
+C 0x68c5 por tres
+C 0x68f2 el objeto 0x61
+C 0x68f4 Z si el objeto A esta en uso
+C 0x68f8 el objeto 0x62
+C 0x68fa Z si el objeto A esta en uso
+C 0x6900 el objeto 0x66
+C 0x6902 Z si el objeto A esta en uso
+C 0x6908 el objeto 0x61
+C 0x690a Z si el objeto A esta en uso
+C 0x690e el objeto 0x62
+C 0x6910 Z si el objeto A esta en uso
+C 0x6916 el objeto 0x67
+C 0x6918 Z si el objeto A esta en uso
+C 0x691e a cero
+C 0x691f lo que sube o baja
+C 0x6922 abajo?
+C 0x6924 abajo: no
+C 0x6928 arriba?
+C 0x692a arriba: no
+C 0x692e lo que sube o baja
+C 0x6931 el heroe que va delante, y detras los demas
+C 0x6937 por tres
+C 0x693b lo que hace cada heroe al disparar: ocho jp
+C 0x6941 la rutina del conjuro del baculo
+C 0x6946 0xFF: el final o nada
+C 0x694a el objeto 0x60
+C 0x694c Z si el objeto A esta en uso
+C 0x6952 el objeto 0x5F
+C 0x6954 Z si el objeto A esta en uso
+C 0x695a 1: el baculo ya esta lanzado
+C 0x6962 casillas por delante a la derecha
+C 0x6967 a la izquierda
+C 0x696c a que altura sale
+C 0x6971 pasos entre disparos
+C 0x6975 Pone en marcha el objeto libre A
+C 0x697a Orden 3
+C 0x697e lo que lanza Raistlin: 0, un conjuro; 1, un pergamino de misiles; 2, uno de los otros o la varita
+C 0x6981 un conjuro?
+C 0x6982 un conjuro: si
+C 0x6984 Raistlin gasta un uso de lo que tiene
+C 0x6987 la rutina del conjuro de Raistlin
+C 0x698c 0xFF: el final o nada
+C 0x6990 el objeto 0x61
+C 0x6992 Z si el objeto A esta en uso
+C 0x6997 el objeto 0x62
+C 0x6999 Z si el objeto A esta en uso
+C 0x69a0 casillas por delante a la derecha
+C 0x69a5 a la izquierda
+C 0x69aa a que altura sale
+C 0x69af pasos entre disparos
+C 0x69b3 Pone en marcha el objeto libre A
+C 0x69b8 Orden 3
+C 0x69bb la clase de lo de Tanis
+C 0x69c3 una palabra, a DE
+C 0x69c4 un uso menos
+C 0x69c8 se ha acabado?
+C 0x69cc lo que tiene puesto Tanis
+C 0x69d6 lo que tiene puesto Tanis
+C 0x69df el objeto 0x66
+C 0x69e1 Z si el objeto A esta en uso
+C 0x69e8 casillas por delante a la derecha
+C 0x69ed a la izquierda
+C 0x69f2 a que altura sale
+C 0x69f7 pasos entre disparos
+C 0x69fb Pone en marcha el objeto libre A
+C 0x6a00 Orden 3
+C 0x6a03 la clase de lo de Tasslehoff
+C 0x6a0b una palabra, a DE
+C 0x6a0c un uso menos
+C 0x6a10 se ha acabado?
+C 0x6a14 lo que tiene puesto Tasslehoff
+C 0x6a1e lo que tiene puesto Tasslehoff
+C 0x6a27 el objeto 0x61
+C 0x6a29 Z si el objeto A esta en uso
+C 0x6a2c a: la flecha que estaba libre
+C 0x6a2e el objeto 0x62
+C 0x6a30 Z si el objeto A esta en uso
+C 0x6a37 casillas por delante a la derecha
+C 0x6a3c a la izquierda
+C 0x6a41 a que altura sale
+C 0x6a46 pasos entre disparos
+C 0x6a4a Pone en marcha el objeto libre A
+C 0x6a4f Orden 3
+C 0x6a52 la clase de lo de Riverwind
+C 0x6a5a una palabra, a DE
+C 0x6a5b un uso menos
+C 0x6a5f se ha acabado?
+C 0x6a63 lo que tiene puesto Riverwind
+C 0x6a6d lo que tiene puesto Riverwind
+C 0x6a76 el objeto 0x67
+C 0x6a78 Z si el objeto A esta en uso
+C 0x6a7e los objetos: siete bytes cada uno
+C 0x6a8c casillas por delante a la derecha
+C 0x6a91 a la izquierda
+C 0x6a96 a que altura sale
+C 0x6a9b pasos entre disparos
+C 0x6aa0 Pone en marcha el objeto libre A
+C 0x6aa5 Orden 3
+C 0x6aa9 guarda los registros que va a usar
+C 0x6aac el heroe que va delante, y detras los demas
+C 0x6aaf dos bytes por entrada
+C 0x6ab8 la lista de lo que hay que pintar
+C 0x6abd y guardada la palabra
+C 0x6ac1 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x6ace el dibujo del heroe
+C 0x6ad4 la casilla del heroe, en la pantalla
+C 0x6ada su linea
+C 0x6ade y los deja como estaban
+C 0x6ae2 guarda los registros que va a usar
+C 0x6ae5 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x6ae8 queda cambio de pagina por hacer?
+C 0x6aea queda cambio de pagina por hacer: si
+C 0x6af0 otra vuelta
+C 0x6af3 Copia el fondo limpio a la pagina que se pinta
+C 0x6af6 Mete al heroe en la lista de lo que hay que pintar
+C 0x6af9 Pinta todos los dibujos de la lista, del ultimo al primero
+C 0x6afc 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x6aff que la interrupcion cambie de pagina
+C 0x6b01 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x6b04 y los deja como estaban
+C 0x6b09 llamada a otra pagina, sin tocar los registros
+C 0x6b0a guarda los de repuesto
+C 0x6b0c la pagina de 0x4000 y la de 0x8000
+C 0x6b0f b2E:803C: La direccion de los cursores, el teclado numerico o el mando
+C 0x6b13 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x6b16 los de repuesto, como estaban
+C 0x6b1d De 0 a 8 a bits
+C 0x6b21 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x6b24 sin las teclas: a donde mira
+C 0x6b29 llamada a otra pagina, sin tocar los registros
+C 0x6b2a guarda los de repuesto
+C 0x6b2c la pagina de 0x4000 y la de 0x8000
+C 0x6b2f b2E:803F: 0 si se aprieta el espacio o el boton 1
+C 0x6b33 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x6b36 los de repuesto, como estaban
+C 0x6b41 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x6b45 la camara: la primera casilla que se ve
+C 0x6b5f los monstruos
+C 0x6b62 los 102 monstruos: vida, casilla, estado y cuenta
+C 0x6b66 el dato de esa tabla
+C 0x6b67 0xFF: el final o nada
+C 0x6b69 a: la lista se acaba con 0xFF
+C 0x6b6f La vida de cada clase
+C 0x6b73 el dato de esa tabla
+C 0x6b80 el dato de esa tabla
+C 0x6b89 otra vuelta
+C 0x6b90 los once que se mueven: cinco bytes cada uno
+C 0x6b93 55 veces
+C 0x6b99 otra vuelta
+C 0x6b9b su final de lista
+C 0x6b9f los 102 monstruos: vida, casilla, estado y cuenta
+C 0x6ba3 los monstruos
+C 0x6ba6 desde el primero
+C 0x6ba7 que monstruo se mira
+C 0x6bac 0xFF: el final o nada
+C 0x6bb4 el de paso?
+C 0x6bb6 el de paso: no
+C 0x6bb9 el monstruo de paso: clase, sala y casilla
+C 0x6bbf un hueco para apuntar: la VRAM, una ficha
+C 0x6bc3 su vida
+C 0x6bc6 4 bytes
+C 0x6bcf su casilla
+C 0x6bd8 el ancho de cada clase
+C 0x6be3 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6be6 parado?
+C 0x6be8 muerto?
+C 0x6bea muerto: si
+C 0x6bed acaba de morir?
+C 0x6bef acaba de morir: si
+C 0x6bf2 despierto?
+C 0x6bf3 despierto: si
+C 0x6bf7 lo que le queda al conjuro
+C 0x6bfa uno menos
+C 0x6bfb despierto: si
+C 0x6bfe su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6c01 ya no esta parado
+C 0x6c03 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6c0e su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6c11 en marcha
+C 0x6c13 a: empieza a moverse en cuanto se ve
+C 0x6c16 Un paso de un monstruo en marcha
+C 0x6c28 El monstruo de una clase entra en marcha, en el sitio de su clase
+C 0x6c2d su vida
+C 0x6c30 4 bytes
+C 0x6c37 que monstruo se mira
+C 0x6c3b que monstruo se mira
+C 0x6c40 otra vuelta
+C 0x6c47 su clase
+C 0x6c4e por 4
+C 0x6c4f por cinco
+C 0x6c53 los once que se mueven: cinco bytes cada uno
+C 0x6c57 un hueco para apuntar: la VRAM, una ficha
+C 0x6c5a ficha: el ataque y por donde va
+C 0x6c63 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6c66 parado?
+C 0x6c68 acaba de morir?
+C 0x6c6a acaba de morir: si
+C 0x6c6c A = 0xFF si algo del monstruo cae en pantalla
+C 0x6c74 ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x6c77 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6c7a parado?
+C 0x6c7c acaba de morir?
+C 0x6c7e acaba de morir: no
+C 0x6c83 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6c86 a cero
+C 0x6c87 ficha: el ataque y por donde va
+C 0x6c8d su casilla
+C 0x6c91 la casilla del heroe
+C 0x6c98 a: a que distancia esta, y a que lado
+C 0x6c9a su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6c9d parado?
+C 0x6c9f parado: si
+C 0x6ca1 su vida
+C 0x6ca5 a: a que distancia esta, y a que lado
+C 0x6ca7 de 0 a eso menos uno: 20
+C 0x6ca9 Un numero al azar de 0 a A - 1
+C 0x6cb3 cuando hiere cada clase al que tiene encima
+C 0x6cb9 Hiere al heroe con solo estar cerca, si hay pelea
+C 0x6cc0 la casilla del heroe
+C 0x6cc8 ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x6ccb a: parado por un conjuro
+C 0x6cd3 ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x6cd9 parado o golpeado
+C 0x6cdb a: en pleno ataque
+C 0x6cde su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6ce1 golpeado
+C 0x6ce3 a: golpeado
+C 0x6ce6 a cero
+C 0x6ce7 ficha: el dibujo
+C 0x6cea a: a la lista de lo que hay que pintar
+C 0x6cf1 a: se muere: los dibujos de la muerte
+C 0x6cf3 ficha: el ataque y por donde va
+C 0x6cfc su clase
+C 0x6d02 el dibujo del golpeado
+C 0x6d06 el dato de esa tabla
+C 0x6d07 ficha: el dibujo
+C 0x6d0a a: a la lista de lo que hay que pintar
+C 0x6d0d su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6d10 se acabo el golpe
+C 0x6d14 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6d1d a cero
+C 0x6d1e ficha: el dibujo
+C 0x6d21 a: a la lista de lo que hay que pintar
+C 0x6d2b Un muerto mas de su clase, y su experiencia al que va delante
+C 0x6d32 su clase
+C 0x6d35 dos bytes por entrada
+C 0x6d3f una palabra, a DE
+C 0x6d40 la palabra que habia en la tabla
+C 0x6d43 0xFF: el final o nada
+C 0x6d45 a: ya esta muerto
+C 0x6d4a Empieza una nube de humo donde esta el monstruo
+C 0x6d54 el ruido de cada clase
+C 0x6d57 su clase
+C 0x6d60 Orden 3
+C 0x6d67 ficha: el dibujo
+C 0x6d6a a: a la lista de lo que hay que pintar
+C 0x6d70 su casilla
+C 0x6d73 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6d76 ya no esta parado
+C 0x6d7a su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6d7d su clase
+C 0x6d80 Bozak?
+C 0x6d82 Hiere al heroe con solo estar cerca, si hay pelea
+C 0x6d8b en pleno ataque
+C 0x6d8d a: los dibujos del ataque
+C 0x6d90 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6d93 recula
+C 0x6d95 a: se acerca hasta la distancia de su clase
+C 0x6d97 ficha: el ataque y por donde va
+C 0x6d9a uno menos
+C 0x6da1 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6da4 deja de recular
+C 0x6da6 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6db2 a que distancia ataca cada clase
+C 0x6db6 ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x6db9 la distancia, sin el lado
+C 0x6dbc a: ya esta cerca
+C 0x6dbe a: empieza un ataque, de tres al azar
+C 0x6dc1 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6dc4 ya no esta cerca
+C 0x6dc6 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6dc9 ficha: el dibujo
+C 0x6dd0 su clase
+C 0x6dd3 Wraith?
+C 0x6dd5 Wraith: no
+C 0x6dda a: anda una casilla cada dos dibujos
+C 0x6de4 su clase
+C 0x6de7 Hatchling?
+C 0x6de9 Hatchling: no
+C 0x6ded ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x6df0 a la izquierda del heroe
+C 0x6df2 su casilla
+C 0x6e02 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6e08 Khisanth?
+C 0x6e0a Khisanth: no
+C 0x6e0c pasos de `Deflect dragon breath`
+C 0x6e15 pasos de `Deflect dragon breath`
+C 0x6e18 la casilla del heroe
+C 0x6e1d la casilla del heroe
+C 0x6e20 aturdido
+C 0x6e22 el dibujo del heroe
+C 0x6e2d cuando hiere cada clase al que tiene a tiro
+C 0x6e31 el dato de esa tabla
+C 0x6e35 de 0 a eso menos uno: 100
+C 0x6e37 Un numero al azar de 0 a A - 1
+C 0x6e3b Hiere al heroe con solo estar cerca, si hay pelea
+C 0x6e3e ficha: el dibujo
+C 0x6e45 su clase
+C 0x6e48 Wraith?
+C 0x6e4a Wraith: no
+C 0x6e57 ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x6e5a a la izquierda del heroe
+C 0x6e5c su casilla
+C 0x6e66 su lista de simas
+C 0x6e6e a: empieza un ataque, de tres al azar
+C 0x6e73 a: empieza un ataque, de tres al azar
+C 0x6e76 a: no pisa las simas
+C 0x6e78 su clase
+C 0x6e7b Khisanth?
+C 0x6e7d Khisanth: si
+C 0x6e7f su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x6e82 ya esta cerca
+C 0x6e89 a: empieza un ataque, de tres al azar
+C 0x6e92 a: empieza un ataque, de tres al azar
+C 0x6e94 su ancho, en trozos de 12 puntos
+C 0x6e9d a: empieza un ataque, de tres al azar
+C 0x6ea0 su casilla
+C 0x6ea4 ficha: el dibujo
+C 0x6ead a: a la lista de lo que hay que pintar
+C 0x6eb0 su clase
+C 0x6eb3 Wraith?
+C 0x6eb5 Wraith: si
+C 0x6eba Orden 3
+C 0x6ebd a: a la lista de lo que hay que pintar
+C 0x6ec2 Un numero al azar de 0 a A - 1
+C 0x6ec7 a: empieza un ataque, de tres al azar
+C 0x6ecb 3 bits a la derecha
+C 0x6ed0 ficha: el ataque y por donde va
+C 0x6eda por tres
+C 0x6ede Tres ataques de cada clase
+C 0x6ee2 ficha: el ataque y por donde va
+C 0x6ee5 cual de los tres
+C 0x6ef1 una palabra, a DE
+C 0x6ef2 ficha: el ataque y por donde va
+C 0x6ef5 por donde va
+C 0x6efe 0xFF: el final o nada
+C 0x6f00 a: el Bozak, el dragon y el Hatchling atacan de otra manera
+C 0x6f02 ficha: el dibujo
+C 0x6f05 ficha: el ataque y por donde va
+C 0x6f08 desde el principio
+C 0x6f0b ficha: el ataque y por donde va
+C 0x6f0e a: a la lista de lo que hay que pintar
+C 0x6f14 Bozak?
+C 0x6f16 Bozak: si
+C 0x6f19 Khisanth?
+C 0x6f1b Khisanth: si
+C 0x6f1e Hatchling?
+C 0x6f20 Cada golpe de un ser magico recarga
+C 0x6f25 por 4
+C 0x6f28 por tres
+C 0x6f2c De cada clase y ataque, lo mismo
+C 0x6f30 ficha: el ataque y por donde va
+C 0x6f33 cual de los tres
+C 0x6f3c ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x6f3f a la izquierda del heroe
+C 0x6f47 su casilla
+C 0x6f4b la casilla del golpe
+C 0x6f51 su altura
+C 0x6f54 la casilla del heroe
+C 0x6f5e a: agachado, el golpe pasa por encima si es alto
+C 0x6f66 agachado?
+C 0x6f6c el heroe que va delante, y detras los demas
+C 0x6f72 A que altura se le da a cada heroe
+C 0x6f76 el dato de esa tabla
+C 0x6f78 su altura
+C 0x6f7e su clase
+C 0x6f81 Hatchling?
+C 0x6f83 Hatchling: no
+C 0x6f88 sin escudo?
+C 0x6f89 sin escudo: no
+C 0x6f8d Orden 3
+C 0x6f90 Lo que hay que sacar para darle a cada heroe
+C 0x6f93 el heroe que va delante, y detras los demas
+C 0x6fa1 la punteria de cada clase
+C 0x6faa Un numero al azar de 0 a A - 1
+C 0x6faf otra vuelta
+C 0x6fb1 bit 7: la marca del golpe; el resto, su cuenta
+C 0x6fb5 hay marca?
+C 0x6fb7 hay marca: si
+C 0x6fbc los objetos: siete bytes cada uno
+C 0x6fc0 la sala
+C 0x6fc5 la casilla del golpe
+C 0x6fca su altura
+C 0x6fd4 bit 7: la marca del golpe; el resto, su cuenta
+C 0x6fda su clase
+C 0x6fdd dos bytes por entrada
+C 0x6fe1 lo que quita cada clase
+C 0x6fe5 el dato de esa tabla
+C 0x6fea el dato de esa tabla
+C 0x6fec Quita al que va delante 0xD4BB decimas mas una tirada de A, y una decima parte a los de de
+C 0x6fef a cero
+C 0x6ff0 ficha: el dibujo
+C 0x6ff3 ficha: el ataque y por donde va
+C 0x6ff6 acaba el ataque
+C 0x6ff8 ficha: el ataque y por donde va
+C 0x6ffb a: a la lista de lo que hay que pintar
+C 0x7000 el aliento del dragon
+C 0x7003 otra vuelta
+C 0x700a ficha: el dibujo
+C 0x700d el objeto 0x7C
+C 0x700f Z si el objeto A esta en uso
+C 0x7014 el objeto 0x7D
+C 0x7016 Z si el objeto A esta en uso
+C 0x701b el objeto 0x7E
+C 0x701d Z si el objeto A esta en uso
+C 0x7022 el objeto 0x7F
+C 0x7024 Z si el objeto A esta en uso
+C 0x7029 el objeto 0x80
+C 0x702b Z si el objeto A esta en uso
+C 0x7030 otra vuelta
+C 0x7034 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7037 5 bytes
+C 0x703c la sala
+C 0x703f su sala
+C 0x7048 ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x704b a la izquierda del heroe
+C 0x7055 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x705a su casilla o su dueño
+C 0x705f su altura
+C 0x7065 dos bytes por entrada
+C 0x7069 lo que sube o baja cada proyectil
+C 0x706f de 0 a eso menos uno: 100
+C 0x7071 Un numero al azar de 0 a A - 1
+C 0x707e lo que corre y a donde llega
+C 0x7085 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7088 5 bytes
+C 0x708d otra vuelta
+C 0x7093 dos bytes por entrada
+C 0x7097 la camara: la primera casilla que se ve
+C 0x709b su casilla
+C 0x70a0 ficha: a que distancia del heroe; bit 7, a su izquierda
+C 0x70a3 a la izquierda del heroe
+C 0x70a9 el ancho de cada clase
+C 0x70b7 su clase
+C 0x70ba dos bytes por entrada
+C 0x70be el alto de cada clase
+C 0x70c8 ficha: el dibujo
+C 0x70cc Mete en la lista el dibujo A de la lista HL, en la columna D y linea E
+C 0x70cf un hueco para apuntar: la VRAM, una ficha
+C 0x70d2 ficha: el ataque y por donde va
+C 0x70d6 5 bytes
+C 0x70df el heroe que va delante, y detras los demas
+C 0x70e2 Goldmoon?
+C 0x70e3 Goldmoon: no
+C 0x70e5 las que puede tener
+C 0x70e9 cargas del baculo azul
+C 0x70f0 cargas del baculo azul
+C 0x70f3 el heroe que va delante, y detras los demas
+C 0x70f6 Raistlin?
+C 0x70f8 Raistlin: no
+C 0x70fa cargas del baculo de Magius
+C 0x7102 cargas del baculo de Magius
+C 0x7107 guarda los registros que va a usar
+C 0x710b su clase
+C 0x7111 muertos de cada clase
+C 0x7116 que monstruo se mira
+C 0x7119 el de paso?
+C 0x711f La experiencia que da cada clase
+C 0x7125 una palabra, a DE
+C 0x7127 el heroe que va delante, y detras los demas
+C 0x712a dos bytes por entrada
+C 0x712e la experiencia de cada heroe
+C 0x7134 una palabra, a BC
+C 0x713c y guardada la palabra
+C 0x713d y los deja como estaban
+C 0x7142 bit 5, hay pelea; bit 6, golpe recibido; bit 7, le ha dado una piedra
+C 0x7145 hay pelea?
+C 0x7147 hay pelea: no
+C 0x7148 El heroe recibe un golpe
+C 0x714d lo que quita como poco
+C 0x7152 Quita al que va delante 0xD4BB decimas mas una tirada de A, y una decima parte a los de de
+C 0x7157 Orden 3
+C 0x715a su casilla
+C 0x715e nubes de los Bozak que revientan
+C 0x7161 la primera
+C 0x7165 la primera: si
+C 0x7167 a cero
+C 0x7168 la primera
+C 0x716c su casilla
+C 0x7176 a cero
+C 0x7177 la segunda
+C 0x717b la de la segunda
+C 0x7184 a cero
+C 0x7185 la tercera
+C 0x7189 la de la tercera
+C 0x718d guarda los registros que va a usar
+C 0x7197 1: Khisanth ha muerto
+C 0x719b Khisanth vive: no
+C 0x71a0 por 4
+C 0x71a1 por cinco
+C 0x71a5 los once que se mueven: cinco bytes cada uno
+C 0x71b1 un hueco para apuntar: la VRAM, una ficha
+C 0x71b7 y guardada la palabra
+C 0x71b8 la camara: la primera casilla que se ve
+C 0x71bd su casilla
+C 0x71c2 su estado: 0, despierto; 1, Web; 2, Sleep; 3, pocion roja; 4 y 5, muerto; 6, Charm
+C 0x71c5 y los deja como estaban
+C 0x71c9 Los objetos, los cuerpos y los proyectiles
+C 0x71cc los objetos: siete bytes cada uno
+C 0x71d0 el dato de esa tabla
+C 0x71d1 0xFF: el final o nada
+C 0x71d6 7 bytes
+C 0x71dd el dato de esa tabla
+C 0x71de otra vuelta
+C 0x71e7 el baculo de Magius
+C 0x71e8 que objeto se mira
+C 0x71eb los objetos: siete bytes cada uno
+C 0x71ef la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x71f2 7 bytes
+C 0x71f7 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x71fa la clase
+C 0x71fc volando?
+C 0x71fe volando: si
+C 0x7200 en el suelo?
+C 0x7202 en el suelo: si
+C 0x7204 cayendo o brillando?
+C 0x7206 cayendo o brillando: no
+C 0x7209 su sala
+C 0x720e a: un objeto recien cogido: sala 0, y su dueño
+C 0x7214 la sala
+C 0x721b la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x721e deja de verse
+C 0x7220 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7226 sus banderas
+C 0x7229 escondido
+C 0x722e su dibujo
+C 0x7235 De cada dibujo de objeto
+C 0x7239 su casilla o su dueño
+C 0x723f A = 0xFF si algo del monstruo cae en pantalla
+C 0x7246 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7249 ya se ha visto
+C 0x7251 que objeto se mira
+C 0x7254 el hacha de Flint?
+C 0x7256 el hacha de Flint: no
+C 0x7259 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x725c la clase
+C 0x725e volando?
+C 0x7260 volando: si
+C 0x7263 su casilla o su dueño
+C 0x7269 su casilla o su dueño
+C 0x726c los objetos: siete bytes cada uno
+C 0x726f objeto 0x06: la casilla o el dueño
+C 0x7275 la sala
+C 0x727a otra vuelta
+C 0x7282 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7285 la clase
+C 0x7287 volando?
+C 0x7289 volando: si
+C 0x728c cayendo o brillando?
+C 0x728e cayendo o brillando: si
+C 0x7294 su dibujo
+C 0x729c su altura
+C 0x72a5 la camara: la primera casilla que se ve
+C 0x72a9 su casilla o su dueño
+C 0x72ae su dibujo
+C 0x72c0 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x72c3 a la izquierda
+C 0x72c9 De cada dibujo de objeto
+C 0x72cc su dibujo
+C 0x72dc Mete en la lista el dibujo A de la lista HL, en la columna D y linea E
+C 0x72ec lo que corre y a donde llega
+C 0x72f6 3 bits a la derecha
+C 0x72f8 su casilla o su dueño
+C 0x72fc la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x72ff a la izquierda
+C 0x7301 a: a la izquierda
+C 0x7306 a: y sube o baja
+C 0x7310 lo que sube o baja cada proyectil
+C 0x7314 su altura
+C 0x731e su altura
+C 0x7321 que objeto se mira
+C 0x732b por 8
+C 0x732d la ficha del objeto: su dibujo de fabrica
+C 0x7331 sus banderas
+C 0x7334 cuantos dibujos
+C 0x7338 su dibujo
+C 0x733d a: llega a donde caia
+C 0x734f 0xFF: el final o nada
+C 0x7351 a: se queda en el suelo
+C 0x7354 su casilla o su dueño
+C 0x7358 a: su dibujo, y a que altura
+C 0x735e a la izquierda
+C 0x7362 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7365 a cero
+C 0x7366 su altura
+C 0x7369 a: su dibujo, y a que altura
+C 0x736e 0xFF: el final o nada
+C 0x7370 a: su dibujo, y a que altura
+C 0x737f a cero
+C 0x7380 su sala
+C 0x7383 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7386 deja de verse
+C 0x7388 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x738f a: el que se va de la pantalla se pierde
+C 0x7393 a: el que se va de la pantalla se pierde
+C 0x739d dos bytes por entrada
+C 0x73a1 lo que corre y a donde llega
+C 0x73ad la casilla donde cae
+C 0x73b2 su casilla o su dueño
+C 0x73b5 a cero
+C 0x73b6 su altura
+C 0x73bc la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x73bf a la izquierda
+C 0x73c6 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x73d1 que objeto se mira
+C 0x73d4 el baculo azul?
+C 0x73d6 el baculo azul: no
+C 0x73d9 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x73e0 los 102 monstruos: vida, casilla, estado y cuenta
+C 0x73e3 monstruo 0x34: la vida
+C 0x73ed Khisanth ha muerto
+C 0x73ef 1: Khisanth ha muerto
+C 0x73f2 la casilla del heroe
+C 0x73f9 sus casillas
+C 0x73fc 5 veces
+C 0x7404 otra vuelta
+C 0x7407 la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x740a 7 bytes
+C 0x7410 que objeto se mira
+C 0x7414 que objeto se mira
+C 0x742f nubes de los Bozak que revientan
+C 0x7432 la primera
+C 0x7436 su casilla
+C 0x743a la primera
+C 0x7447 Una nube
+C 0x744a la primera
+C 0x744d uno mas
+C 0x744e nubes de los Bozak que revientan
+C 0x7451 la segunda
+C 0x7455 la de la segunda
+C 0x7459 la segunda
+C 0x7466 Una nube
+C 0x7469 la segunda
+C 0x746c uno mas
+C 0x746d nubes de los Bozak que revientan
+C 0x7470 la tercera
+C 0x7473 la de la tercera
+C 0x7477 la tercera
+C 0x7483 Una nube
+C 0x7486 la tercera
+C 0x7489 uno mas
+C 0x748f la camara: la primera casilla que se ve
+C 0x7495 1: Khisanth ha muerto
+C 0x7498 Khisanth vive?
+C 0x7499 Khisanth vive: si
+C 0x749c de 0 a eso menos uno: 8
+C 0x749e Un numero al azar de 0 a A - 1
+C 0x74a2 de 0 a eso menos uno: 10
+C 0x74a4 Un numero al azar de 0 a A - 1
+C 0x74b3 1: Khisanth ha muerto
+C 0x74b6 Khisanth vive?
+C 0x74b7 Khisanth vive: si
+C 0x74ba de 0 a eso menos uno: 40
+C 0x74bc Un numero al azar de 0 a A - 1
+C 0x74c3 la lista de dibujos
+C 0x74c7 Mete en la lista el dibujo A de la lista HL, en la columna D y linea E
+C 0x74ca los once que se mueven: cinco bytes cada uno
+C 0x74ce su clase
+C 0x74de su clase
+C 0x74e1 uno mas
+C 0x74e2 otra vuelta
+C 0x74ec 0xFF: el final o nada
+C 0x74ee otra vuelta
+C 0x74f1 su ficha
+C 0x74f3 el estado
+C 0x74f8 otra vuelta
+C 0x74fe otra vuelta
+C 0x7500 la camara: la primera casilla que se ve
+C 0x7504 la casilla
+C 0x750d la lista de dibujos
+C 0x7510 Mete en la lista el dibujo A de la lista HL, en la columna D y linea E
+C 0x7513 otra vuelta
+C 0x7515 bit 7: la marca del golpe; el resto, su cuenta
+C 0x7519 hay marca?
+C 0x751b hay marca: no
+C 0x751f los objetos: siete bytes cada uno
+C 0x7538 a cero
+C 0x7539 bit 7: la marca del golpe; el resto, su cuenta
+C 0x754a bit 7: la marca del golpe; el resto, su cuenta
+C 0x754e lo que le queda al primero
+C 0x7558 los objetos: siete bytes cada uno
+C 0x755b objeto 0x78: la clase
+C 0x7568 lo que le queda al segundo
+C 0x7570 los objetos: siete bytes cada uno
+C 0x7573 objeto 0x79: la clase
+C 0x7581 los once que se mueven: cinco bytes cada uno
+C 0x7585 11 veces
+C 0x7592 una palabra, a DE
+C 0x759e otra vuelta
+C 0x75a0 bit 5, hay pelea; bit 6, golpe recibido; bit 7, le ha dado una piedra
+C 0x75a5 Ya no lo hay
+C 0x75a9 bit 5, hay pelea; bit 6, golpe recibido; bit 7, le ha dado una piedra
+C 0x75ae Hay un monstruo cerca
+C 0x75b2 la sala
+C 0x75b5 la sala de los pinchos?
+C 0x75b7 la sala de los pinchos: si
+C 0x75b9 a: las rocas que ruedan, por la izquierda de la sala
+C 0x75bb cambia los pinchos cada dos pasos
+C 0x75c0 cambia los pinchos cada dos pasos
+C 0x75c3 otra vuelta
+C 0x75c5 los objetos: siete bytes cada uno
+C 0x75c9 objeto 0x5B: la clase
+C 0x75ce la casilla o el dueño
+C 0x75d5 la casilla o el dueño
+C 0x75e8 la casilla del heroe
+C 0x75f4 a: las rocas que ruedan, por la izquierda de la sala
+C 0x75fb salta?
+C 0x75fd salta: si
+C 0x7601 el dibujo
+C 0x7607 el alto de cada dibujo de objeto
+C 0x760d a: las rocas que ruedan, por la izquierda de la sala
+C 0x7610 El heroe recibe un golpe
+C 0x7616 lo que quita como poco
+C 0x761b por 4
+C 0x761c Quita al que va delante 0xD4BB decimas mas una tirada de A, y una decima parte a los de de
+C 0x7622 la sala 0x18, la de las rocas?
+C 0x7624 la sala 0x18, la de las rocas: si
+C 0x7626 la sala 9, la de la cascada?
+C 0x7628 la sala 9, la de la cascada: no
+C 0x762d a donde van
+C 0x7630 la camara: la primera casilla que se ve
+C 0x7635 a: gotas de fuego
+C 0x763a a: gotas de fuego
+C 0x763c la cuenta de las rocas
+C 0x7642 la cuenta de las rocas
+C 0x765c a: gotas de fuego
+C 0x7660 a donde van
+C 0x7663 la camara: la primera casilla que se ve
+C 0x7668 otra vuelta
+C 0x766a a: gotas de fuego
+C 0x766c Una de las tres rocas, si queda libre
+C 0x766f a: gotas de fuego
+C 0x7671 el objeto 0x7C
+C 0x7673 Z si el objeto A esta en uso
+C 0x7678 el objeto 0x7D
+C 0x767a Z si el objeto A esta en uso
+C 0x767f el objeto 0x7E
+C 0x7681 Z si el objeto A esta en uso
+C 0x7686 su ficha
+C 0x7689 la sala
+C 0x768c la sala
+C 0x768f la clase
+C 0x7693 a donde van
+C 0x7696 la casilla o el dueño
+C 0x769b la altura
+C 0x769e el dibujo
+C 0x76a9 lo que corre y a donde llega
+C 0x76ae lo que sube o baja cada proyectil
+C 0x76be la sala 0x0C, la de las gotas?
+C 0x76c0 la sala 0x0C, la de las gotas: si
+C 0x76c2 la sala de los pinchos?
+C 0x76c4 la sala de los pinchos: no
+C 0x76c5 la casilla del heroe
+C 0x76ce Una de las tres gotas, seis de cada diez veces
+C 0x76d2 Una de las tres gotas, seis de cada diez veces
+C 0x76db el objeto 0x63
+C 0x76dd Z si el objeto A esta en uso
+C 0x76e2 el objeto 0x64
+C 0x76e4 Z si el objeto A esta en uso
+C 0x76e9 el objeto 0x65
+C 0x76eb Z si el objeto A esta en uso
+C 0x76f0 su ficha
+C 0x76f3 de 0 a eso menos uno: 100
+C 0x76f5 Un numero al azar de 0 a A - 1
+C 0x76fb la sala
+C 0x76fe la sala
+C 0x7701 la clase
+C 0x7705 de 0 a eso menos uno: 4
+C 0x7707 Un numero al azar de 0 a A - 1
+C 0x770d la camara: la primera casilla que se ve
+C 0x7711 la casilla o el dueño
+C 0x7714 de 0 a eso menos uno: 20
+C 0x7716 Un numero al azar de 0 a A - 1
+C 0x771b la altura
+C 0x7725 lo que corre y a donde llega
+C 0x772a lo que sube o baja cada proyectil
+C 0x7737 Las piedras de las trampas caen un poco mas
+C 0x773e como esta cada trampa
+C 0x7741 que trampa
+C 0x7744 0xFF: el final o nada
+C 0x774b los derrumbes del final
+C 0x7758 otra vuelta
+C 0x7760 0xFF: el final o nada
+C 0x7762 otra vuelta
+C 0x7764 que trampa cae
+C 0x7767 que trampa
+C 0x7770 otra vuelta
+C 0x7772 la sala
+C 0x7775 la sala
+C 0x7779 otra vuelta
+C 0x777e salta?
+C 0x7780 salta: si
+C 0x7782 la columna
+C 0x7787 la casilla del heroe
+C 0x778d otra vuelta
+C 0x778f el heroe que va delante, y detras los demas
+C 0x7794 Tasslehoff: no
+C 0x7796 la sala
+C 0x7799 la guarida de Khisanth?
+C 0x779b la guarida de Khisanth: si
+C 0x779d de 0 a eso menos uno: 100
+C 0x779f Un numero al azar de 0 a A - 1
+C 0x77a4 a: salta la trampa
+C 0x77a7 Abre el pergamino en la pagina que se ve
+C 0x77aa «Tasslehoff encuentra / y quita una trampa»
+C 0x77ad Escribe el texto cuyo numero hay en
+C 0x77b0 Espera el disparo o ESC
+C 0x77b3 Quita el pergamino y vuelve a pintar la sala
+C 0x77b6 Pinta el heroe solo y espera al cuadro siguiente
+C 0x77ba quieto
+C 0x77bb lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x77c1 otra vuelta
+C 0x77c7 la casilla de la trampa
+C 0x77cb que trampa cae
+C 0x77ce que trampa
+C 0x77d9 De cada clase de trampa, la rutina que la suelta y la que la sigue
+C 0x77dc que trampa
+C 0x77e0 por 4
+C 0x77e8 una palabra, a DE
+C 0x77e9 la palabra que habia en la tabla
+C 0x77ec que trampa
+C 0x77ef De cada clase de trampa, la rutina que la suelta y la que la sigue
+C 0x77f3 por 4
+C 0x77fd una palabra, a DE
+C 0x77fe la palabra que habia en la tabla
+C 0x7800 la columna
+C 0x7804 la casilla de la trampa
+C 0x780a Orden 3
+C 0x780d la piedra de las trampas
+C 0x7811 la sala
+C 0x7817 la casilla de la trampa
+C 0x781c la casilla
+C 0x781f la altura
+C 0x7823 otra vuelta
+C 0x7826 la piedra de las trampas
+C 0x782a la casilla
+C 0x782d la altura
+C 0x7830 0xFF: el final o nada
+C 0x7832 otra vuelta
+C 0x7838 que trampa
+C 0x783b que trampa cae
+C 0x7846 otra vuelta
+C 0x784b Orden 3
+C 0x784e las cuatro de los derrumbes
+C 0x7852 la sala
+C 0x7858 la segunda
+C 0x785b la tercera
+C 0x785e la cuarta
+C 0x7861 la casilla de la trampa
+C 0x7866 la casilla
+C 0x786b la casilla de la segunda
+C 0x7870 la casilla de la tercera
+C 0x7875 la casilla de la cuarta
+C 0x7878 la altura
+C 0x787c su altura
+C 0x7880 su altura
+C 0x7884 su altura
+C 0x7888 otra vuelta
+C 0x788b las cuatro de los derrumbes
+C 0x788f la casilla
+C 0x7892 la altura
+C 0x7895 0xFF: el final o nada
+C 0x7897 otra vuelta
+C 0x789a la casilla de la segunda
+C 0x789d su altura
+C 0x78a0 0xFF: el final o nada
+C 0x78a2 otra vuelta
+C 0x78a5 la casilla de la tercera
+C 0x78a8 su altura
+C 0x78ab 0xFF: el final o nada
+C 0x78ad otra vuelta
+C 0x78b0 la casilla de la cuarta
+C 0x78b3 su altura
+C 0x78b6 0xFF: el final o nada
+C 0x78b8 otra vuelta
+C 0x78bb otra vuelta
+C 0x78c0 Orden 3
+C 0x78c3 las cuatro de los derrumbes
+C 0x78c7 la sala
+C 0x78cd la segunda
+C 0x78d0 la tercera
+C 0x78d3 la cuarta
+C 0x78d6 la casilla de la trampa
+C 0x78db la casilla
+C 0x78e0 la casilla de la segunda
+C 0x78e5 la casilla de la tercera
+C 0x78ea la casilla de la cuarta
+C 0x78ed la altura
+C 0x78f1 su altura
+C 0x78f5 su altura
+C 0x78f9 su altura
+C 0x7900 la piedra de las trampas
+C 0x7904 su objeto
+C 0x7914 otra vuelta
+C 0x7916 la casilla
+C 0x7919 la altura
+C 0x791c 0xFF: el final o nada
+C 0x791e otra vuelta
+C 0x7920 su objeto
+C 0x792c por 8
+C 0x792e menos uno: siete bytes por ficha
+C 0x7930 los objetos: siete bytes cada uno
+C 0x7936 su ficha
+C 0x7938 la casilla
+C 0x793b lo que se mueve
+C 0x793e la casilla
+C 0x7941 la casilla o el dueño
+C 0x7944 el dibujo
+C 0x794a el alto de cada dibujo de objeto
+C 0x794f la altura
+C 0x7952 lo que cae
+C 0x7955 la altura
+C 0x795d la altura
+C 0x7960 el dibujo
+C 0x7964 el ultimo dibujo
+C 0x796c el dibujo
+C 0x796f la altura
+C 0x7974 a: y si es de las que dejan cascotes, se quedan
+C 0x7977 lo que cae
+C 0x797d lo alta que es
+C 0x7983 1: es de las que dejan cascotes
+C 0x798d a: y si es de las que dejan cascotes, se quedan
+C 0x798f la camara: la primera casilla que se ve
+C 0x7993 la casilla
+C 0x7997 a: y si es de las que dejan cascotes, se quedan
+C 0x79a0 a: le cae encima
+C 0x79a8 la clase
+C 0x79ac la sala
+C 0x79af la sala
+C 0x79b2 la casilla
+C 0x79b5 la casilla o el dueño
+C 0x79b8 la altura
+C 0x79bc la casilla
+C 0x79c0 la altura
+C 0x79c4 otra vuelta
+C 0x79ca la casilla del heroe
+C 0x79d2 lo ancha que es
+C 0x79da la altura
+C 0x79de su linea
+C 0x79e4 bit 5, hay pelea; bit 6, golpe recibido; bit 7, le ha dado una piedra
+C 0x79eb la piedra ya le dio: si
+C 0x79ed su linea
+C 0x79f4 los objetos: siete bytes cada uno
+C 0x79f7 objeto 0x6B: la altura
+C 0x79fc a cero
+C 0x79fd bit 7: la marca del golpe; el resto, su cuenta
+C 0x7a00 la casilla del heroe
+C 0x7a05 El heroe recibe un golpe
+C 0x7a0a lo que quita como poco
+C 0x7a0d lo que quita
+C 0x7a10 Quita al que va delante 0xD4BB decimas mas una tirada de A, y una decima parte a los de de
+C 0x7a13 a: y si es de las que dejan cascotes, se quedan
+C 0x7a16 la camara: la primera casilla que se ve
+C 0x7a1a la casilla o el dueño
+C 0x7a21 la altura
+C 0x7a25 el dibujo
+C 0x7a2a la lista de dibujos
+C 0x7a2d Mete en la lista el dibujo A de la lista HL, en la columna D y linea E
+C 0x7a30 otra vuelta
+C 0x7a33 los objetos: siete bytes cada uno
+C 0x7a36 objeto 0x5E: la clase
+C 0x7a3c que objeto se mira
+C 0x7a45 que objeto se mira
+C 0x7a49 que objeto se mira
+C 0x7a53 otra vuelta
+C 0x7a5d otra vuelta
+C 0x7a5f que objeto se mira
+C 0x7a64 otra vuelta
+C 0x7a68 otra vuelta
+C 0x7a6a la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7a6d 7 bytes
+C 0x7a72 los once que se mueven: cinco bytes cada uno
+C 0x7a76 sitio 0x3332: la distancia
+C 0x7a7b a cero
+C 0x7a7c su clase
+C 0x7a7f su clase
+C 0x7a83 su clase
+C 0x7a8d Y al heroe
+C 0x7a98 0xFF: el final o nada
+C 0x7a9a otra vuelta
+C 0x7a9d su ficha
+C 0x7a9f el estado
+C 0x7aa4 otra vuelta
+C 0x7aa6 que objeto se mira
+C 0x7aa9 el objeto 0x61, una flecha, contado desde 5?
+C 0x7aab el objeto 0x61, una flecha, contado desde 5: no
+C 0x7aad su clase
+C 0x7ab0 Wraith?
+C 0x7ab2 Wraith: si
+C 0x7ab4 Spectral minion?
+C 0x7ab6 Spectral minion: si
+C 0x7abd la casilla del golpe
+C 0x7ac0 su clase
+C 0x7ac6 el golpe mas alto que le da a cada clase
+C 0x7aca el dato de esa tabla
+C 0x7acb su altura
+C 0x7ace la clase; bit 6, a la izquierda; bit 7, a la vista
+C 0x7ad1 a la izquierda
+C 0x7ad8 su dibujo
+C 0x7ade De cada dibujo de objeto
+C 0x7ae3 el dato de esa tabla
+C 0x7ae5 su casilla o su dueño
+C 0x7ae9 la casilla del golpe
+C 0x7af1 otra vuelta
+C 0x7af4 la casilla del golpe
+C 0x7af7 su altura
+C 0x7afe su altura
+C 0x7b02 otra vuelta
+C 0x7b08 Khisanth?
+C 0x7b0a Khisanth: no
+C 0x7b0c que objeto se mira
+C 0x7b0f el baculo azul, contado desde 5?
+C 0x7b11 el baculo azul, contado desde 5: no
+C 0x7b17 el dato de esa tabla
+C 0x7b19 0xFF: el final o nada
+C 0x7b20 que objeto se mira
+C 0x7b28 otra vuelta
+C 0x7b2c una palabra, a DE
+C 0x7b2d a donde se salta al dar
+C 0x7b31 HL = donde cae el proyectil
+C 0x7b35 0xFF: el final o nada
+C 0x7b37 otra vuelta
+C 0x7b3c a donde se salta al dar
+C 0x7b40 que objeto se mira
+C 0x7b43 el baculo azul, contado desde 5?
+C 0x7b45 el baculo azul, contado desde 5: si
+C 0x7b49 Le quita vida
+C 0x7b4b el objeto 0x61, una flecha, contado desde 5?
+C 0x7b4d Le quita vida
+C 0x7b4f el hacha de Flint?
+C 0x7b51 Le quita vida
+C 0x7b55 Le quita vida
+C 0x7b59 Le quita vida
+C 0x7b5b otra vuelta
+C 0x7b60 1: Khisanth ha muerto
+C 0x7b63 HL = donde cae el proyectil
+C 0x7b67 0xFF: el final o nada
+C 0x7b69 otra vuelta
+C 0x7b6e la vida
+C 0x7b74 bit 7: la marca del golpe; el resto, su cuenta
+C 0x7b77 hay marca?
+C 0x7b79 hay marca: si
+C 0x7b7d bit 7: la marca del golpe; el resto, su cuenta
+C 0x7b83 los objetos: siete bytes cada uno
+C 0x7b87 la sala
+C 0x7b8c la casilla del golpe
+C 0x7b91 su altura
+C 0x7b95 el estado
+C 0x7b9a el estado
+C 0x7b9f columna, en bytes
+C 0x7ba2 Un numero al azar de 0 a A - 1
+C 0x7ba6 la vida
+C 0x7bae la vida
+C 0x7bc6 el estado
+C 0x7bcc el estado
+C 0x7bcf su clase
+C 0x7bd9 el dato de esa tabla
+C 0x7bda la cuenta
+C 0x7be3 que objeto se mira
+C 0x7be8 dos bytes por entrada
+C 0x7bec lo que quita cada proyectil
+C 0x7bf0 el dato de esa tabla
+C 0x7bf1 columna, en bytes
+C 0x7bf4 la casilla donde cae
+C 0x7bf9 la casilla del heroe
+C 0x7bff su casilla o su dueño
+C 0x7c0a lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x7c0d agachado?
+C 0x7c11 agachado: no
+C 0x7c13 el heroe que va delante, y detras los demas
+C 0x7c19 A que altura se le da a cada heroe
+C 0x7c24 el alto de cada dibujo de objeto
+C 0x7c2c su altura
+C 0x7c34 el heroe que va delante, y detras los demas
+C 0x7c39 Sturm: si
+C 0x7c3b la casilla del heroe
+C 0x7c3e A = 1 si la casilla A cae en una sima
+C 0x7c44 cae
+C 0x7c46 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x7c49 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x7c4e las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x7c53 HL = donde cae el proyectil
+C 0x7c58 bit 7: la marca del golpe; el resto, su cuenta
+C 0x7c5b hay marca?
+C 0x7c5d hay marca: si
+C 0x7c62 bit 7: la marca del golpe; el resto, su cuenta
+C 0x7c65 El heroe recibe un golpe
+C 0x7c6a lo que quita como poco
+C 0x7c6f Quita al que va delante 0xD4BB decimas mas una tirada de A, y una decima parte a los de de
+C 0x7caf el aliento del dragon
+C 0x7cb5 los objetos: siete bytes cada uno
+C 0x7cb9 objeto 0x8F: la clase
+C 0x7cbe que dibujo
+C 0x7cc0 a: con el aliento desviado no quita nada
+C 0x7cc4 Orden 3
+C 0x7cc7 los once que se mueven: cinco bytes cada uno
+C 0x7cca sitio 0x0A: su ficha
+C 0x7cd0 una palabra, a DE
+C 0x7cd1 la palabra que habia en la tabla
+C 0x7cd5 la clase
+C 0x7cd9 la sala
+C 0x7cdd la casilla o el dueño
+C 0x7ce0 la altura
+C 0x7ce4 el dibujo
+C 0x7ce8 el aliento del dragon
+C 0x7ceb uno mas
+C 0x7cec el dibujo
+C 0x7cf3 el alto de cada dibujo de objeto
+C 0x7cfa la altura
+C 0x7cff la camara: la primera casilla que se ve
+C 0x7d03 la casilla o el dueño
+C 0x7d09 la lista de dibujos
+C 0x7d0c Mete en la lista el dibujo A de la lista HL, en la columna D y linea E
+C 0x7d12 sin escudo?
+C 0x7d13 sin escudo: no
+C 0x7d15 El heroe recibe un golpe
+C 0x7d1a lo que quita como poco
+C 0x7d1f Quita al que va delante 0xD4BB decimas mas una tirada de A, y una decima parte a los de de
+C 0x7d22 el aliento del dragon
+C 0x7d25 que dibujo
+C 0x7d27 el segundo?
+C 0x7d29 el segundo: no
+C 0x7d2b la altura
+C 0x7d2f el dibujo
+C 0x7d32 otra vuelta
+C 0x7d34 el tercero?
+C 0x7d36 el tercero: no
+C 0x7d38 la casilla o el dueño
+C 0x7d3d la casilla o el dueño
+C 0x7d40 el dibujo
+C 0x7d43 otra vuelta
+C 0x7d49 la casilla o el dueño
+C 0x7d4e la casilla o el dueño
+C 0x7d51 el dibujo
+C 0x7d54 otra vuelta
+C 0x7d56 a cero
+C 0x7d57 el aliento del dragon
+C 0x7d5a la casilla o el dueño
+C 0x7d5e la sala
+C 0x7d63 Redondea la vida a puntos enteros, y el que se queda a cero muere
+C 0x7d66 La lista de dibujos del que va delante, y a que altura van sus pies
+C 0x7d69 el heroe que va delante, y detras los demas
+C 0x7d6d 8 veces
+C 0x7d7b por 16
+C 0x7d7d menos dos: 30 bytes por ficha
+C 0x7d80 las fichas de los heroes: 30 bytes cada una
+C 0x7d86 los puntos de golpe
+C 0x7d89 y su parte alta
+C 0x7d8f HL / DE
+C 0x7d96 por 4
+C 0x7d98 los puntos de golpe
+C 0x7d9b y su parte alta
+C 0x7d9e es cero?
+C 0x7da4 Si la casilla del heroe es una sima, empieza a caer
+C 0x7dac el que acaba de morir
+C 0x7daf como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x7db7 0xFF: el final o nada
+C 0x7dc1 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x7dc6 cae: no
+C 0x7dcc El muerto se queda en la sala, con lo que llevaba
+C 0x7dd4 el orden nuevo
+C 0x7dd7 los que estan como 0x00
+C 0x7dd9 Apunta en el orden nuevo a los que estan como C
+C 0x7ddc los que estan como 0x80
+C 0x7dde Apunta en el orden nuevo a los que estan como C
+C 0x7de1 los que estan como 0xFF
+C 0x7de3 Apunta en el orden nuevo a los que estan como C
+C 0x7de6 el heroe que va delante, y detras los demas
+C 0x7de9 el orden nuevo
+C 0x7dec 8 bytes
+C 0x7df1 Pinta los ocho retratos y sus barras
+C 0x7df4 Z si queda alguien vivo
+C 0x7df7 a: va Goldmoon delante y le quedan menos de 3,8 puntos
+C 0x7dfd Goldmoon?
+C 0x7dfe Goldmoon: no
+C 0x7dff los puntos de golpe del primero, en decimas
+C 0x7e02 es cero?
+C 0x7e0c como esta Riverwind
+C 0x7e0f vivo?
+C 0x7e10 vivo: no
+C 0x7e11 el heroe que va delante, y detras los demas
+C 0x7e1a a: y Riverwind esta bien: se pone en su sitio
+C 0x7e1e Riverwind
+C 0x7e20 el heroe que va delante, y detras los demas
+C 0x7e23 Abre el pergamino en la pagina que se ve
+C 0x7e26 «Riverwind pasa delante / para proteger a Goldmoon»
+C 0x7e29 Escribe el texto cuyo numero hay en
+C 0x7e2c Espera el disparo o ESC
+C 0x7e2f Quita el pergamino y vuelve a pintar la sala
+C 0x7e32 Pinta los ocho retratos y sus barras
+C 0x7e36 el que acaba de morir
+C 0x7e39 Goldmoon?
+C 0x7e3a Goldmoon: no
+C 0x7e3e quita del menu un conjuro, sin Goldmoon
+C 0x7e41 quita otro
+C 0x7e44 quita otro
+C 0x7e47 quita otro
+C 0x7e4a quita otro
+C 0x7e4d los objetos: siete bytes cada uno
+C 0x7e51 objeto 0x53: la clase
+C 0x7e56 el que acaba de morir
+C 0x7e5b que objeto se mira
+C 0x7e63 por 8
+C 0x7e6a la sala
+C 0x7e6d la sala
+C 0x7e70 la casilla del heroe
+C 0x7e73 la casilla o el dueño
+C 0x7e76 los objetos: siete bytes cada uno
+C 0x7e7a el baculo de Magius
+C 0x7e7b que objeto se mira
+C 0x7e7e la clase
+C 0x7e8b que objeto se mira
+C 0x7e8e uno mas
+C 0x7e8f otra vuelta
+C 0x7e91 la sala
+C 0x7e95 otra vuelta
+C 0x7e97 el que acaba de morir
+C 0x7e9a la casilla o el dueño
+C 0x7e9d otra vuelta
+C 0x7e9f que objeto se mira
+C 0x7ea2 el baculo de Magius?
+C 0x7ea3 el baculo de Magius: no
+C 0x7ea5 el que acaba de morir
+C 0x7ea8 Raistlin?
+C 0x7eaa Raistlin: si
+C 0x7eac la sala
+C 0x7eaf la sala
+C 0x7eb2 Si lo que se va era lo que llevaba puesto, se queda sin nada
+C 0x7eb5 la casilla del heroe
+C 0x7eb8 la casilla o el dueño
+C 0x7ebb la altura
+C 0x7ebf que objeto se mira
+C 0x7ec2 el baculo azul?
+C 0x7ec4 el baculo azul: no
+C 0x7ec6 Nadie mas tiene el baculo para lanzarlo
+C 0x7ec9 otra vuelta
+C 0x7ecb como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x7ece 8 veces
+C 0x7ed4 otra vuelta
+C 0x7eda el heroe que va delante, y detras los demas
+C 0x7edd 8 veces
+C 0x7ee1 como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0x7ef1 otra vuelta
+C 0x7efa los objetos: siete bytes cada uno
+C 0x7efd objeto 0x8E: la clase
+C 0x7f13 la sala
+C 0x7f18 la casilla del heroe
+C 0x7f33 negro
+C 0x7f34 el color del texto
+C 0x7f37 la lista del menu
+C 0x7f3b Escribe el texto cuyo numero hay en
+C 0x7f3f otra vuelta
+C 0x7f42 Espera a que el VDP acabe
+C 0x7f45 bufer de 16 bytes: ordenes del VDP y musica
+C 0x7f49 La copia del pergamino, que esta en la pagina 3
+C 0x7f4c 3 bytes
+C 0x7f51 0: cambiar de pagina; 1: la pagina que se pinta
+C 0x7f54 la pagina que se pinta
+C 0x7f57 la pagina 1 o la 2
+C 0x7f5a 6 bytes
+C 0x7f5f bufer de 16 bytes: ordenes del VDP y musica
+C 0x7f62 llamada a otra pagina, sin tocar los registros
+C 0x7f63 guarda los de repuesto
+C 0x7f65 la pagina de 0x4000 y la de 0x8000
+C 0x7f68 b2E:801E: HMMV con los once bytes de HL
+C 0x7f6c Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0x7f6f los de repuesto, como estaban
+C 0x7f73 a cero
+C 0x7f74 la elegida antes
+C 0x7f77 la linea elegida
+C 0x7f85 bufer grande
+C 0x7f8c la lista del menu
+C 0x7f91 Lo copia al bufer en lugar de escribirlo
+C 0x7f95 la lista del menu
+C 0x7f9a la lista del menu
+C 0x7f9f la columna del texto
+C 0x7fa2 Mete A en la lista
+C 0x7fa5 la linea del texto
+C 0x7faa Las listas de los menus se escriben a partir de 0x400 del bufer grande
+C 0x7fad la lista del menu
+C 0x7fb0 cuantas lineas tiene
+C 0x7fb4 negro
+C 0x7fb5 el color del texto
+C 0x7fb8 la lista del menu
+C 0x7fbc Los dos primeros bytes
+C 0x7fc0 otra vuelta
+C 0x7fc3 las teclas: 1, arriba; 2, derecha; 4, abajo; 8, izquierda; 0x10, disparo; 0x20, mira a la izquierda; 0x40, acaba de empezar
+C 0x7fca de pie
+C 0x7fcc el dibujo del heroe
+C 0x7fcf quieto
+C 0x7fd0 lo que hace: 0, quieto; 1, anda; 2, corre; 3, salta; 4, cae; 5, dispara; 6, pega; 7, agachado
+C 0x7fd3 1: conjuro de Raistlin al cerrar el menu
+C 0x7fd6 1: conjuro del baculo al cerrar el menu
+C 0x7fd9 1: revisar los muertos al cerrar el menu
+C 0x7fdc Abre el pergamino en la pagina que se ve
+C 0x7fdf Espera a que se suelte el disparo
+C 0x7fe2 Pinta el pergamino vacio
+C 0x7fe5 verde
+C 0x7fe7 el color del texto
+C 0x7fea «MENÚ PRINCIPAL»
+C 0x7fed Escribe el texto cuyo numero hay en
+C 0x7ff0 blanco
+C 0x7ff2 el color del texto
+C 0x7ff5 «Elegir héroe»
+C 0x7ff8 Escribe el texto cuyo numero hay en

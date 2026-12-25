@@ -1,0 +1,12 @@
+0x4031  # INIT de la cabecera
+0x4010  # tabla de saltos del principio
+0x4013  # tabla de saltos del principio
+0x4016  # tabla de saltos del principio
+0x4019  # tabla de saltos del principio
+0x401c  # tabla de saltos del principio
+0x401f  # tabla de saltos del principio
+0x4022  # tabla de saltos del principio
+0x4025  # tabla de saltos del principio
+0x4028  # tabla de saltos del principio
+0x402b  # tabla de saltos del principio
+0x402e  # tabla de saltos del principio

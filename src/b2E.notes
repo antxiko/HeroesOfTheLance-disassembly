@@ -1,0 +1,587 @@
+B 0x8000 ===== BANCO 0x2E: el sonido: la musica en FM con el FM-PAC o en el PSG, los efectos y sus partituras =====
+L 0x8000 t_sonido  La llama la interrupcion, 60 veces por segundo
+L 0x8003 t_empieza_sonido
+L 0x8006 t_pon_musica
+L 0x8009 t_pon_efecto
+L 0x800C t_calla_musica
+L 0x800F t_pagina_dibujo  La pagina en la que se pinta
+L 0x8012 t_pagina_vista  La pagina que se ve
+L 0x8015 t_borra_todo  Borra las cuatro paginas de VRAM
+L 0x8018 t_borra_pagina  Borra la pagina que se pinta
+L 0x801B t_copia_ventana  La copia rapida del fondo
+L 0x801E t_rellena_o_copia  HMMV con los once bytes de HL
+L 0x8021 t_corre_pantalla  HMMM con los trece bytes de HL
+L 0x8024 t_rectangulo  LMMV con los once bytes de HL
+L 0x8027 t_linea  LINE con los once bytes de HL
+L 0x802A t_paleta_de_golpe  Carga la paleta A y la pone
+L 0x802D t_carga_paleta  Carga la paleta A, sin ponerla
+L 0x8030 t_un_color  Cambia el color A de la paleta cargada
+L 0x8033 t_pon_paleta  Pone la paleta: 0, negra; otro, la cargada
+L 0x8036 t_funde_paleta  Pasa poco a poco: 0, a negro; otro, a la cargada
+L 0x8039 t_fila_teclado  Lee la fila A del teclado
+L 0x803C t_direccion  La direccion de los cursores, el teclado numerico o el mando
+L 0x803F t_disparo  0 si se aprieta el espacio o el boton 1
+L 0x8042 t_agua  Gira la paleta de la cascada
+L 0x8045 t_final  La cuenta de puntos del final
+L 0x8048 t_cifras  Escribe un numero de seis cifras
+L 0x804B t_letra  La letra que se aprieta
+L 0x804E t_records  La tabla de records
+L 0x8051 t_copia_pagina  HMMM opaca, de una pagina a otra
+L 0x8054 t_boton_menu  0 si se aprieta RETURN o el boton 2
+D 0x8057 0x8067 tabla_musicas  Las ocho musicas; la 0 y la 1 son del titulo y las fichas
+F 0x8057 w8
+L 0x8067 empieza_sonido  Busca un FM-PAC y prepara el chip
+L 0x806D pon_musica  Empieza la musica A, B vueltas
+L 0x807D pon_efecto  Pide el efecto A
+D 0x8081 0x8191 envolventes  Diecisiete formas de volumen del PSG, 16 bytes cada una; 0x80, el final. Las piden las ordenes 0x70 a 0x7F de la musica
+F 0x8081 16
+D 0x8191 0x8199 envolvente_ultima  Lo que sigue a la ultima forma
+D 0x8199 0x8271 tonos  El periodo del PSG de cada nota, desde el do mas grave
+F 0x8199 w12
+L 0x8271 sonido  Cada cuadro: el efecto, si suena o se ha pedido, y un paso de la musica
+L 0x828B so_efecto
+L 0x8295 so_musica
+L 0x8299 psg_empieza  Prepara las tres voces del PSG con las tres primeras de la musica en FM
+C 0x829D la musica trae la direccion de cada voz; se salta la del ritmo
+C 0x82D6 volumen 15 y canal
+L 0x82F7 psg_calla
+L 0x8309 psg_paso  Un paso de las tres voces en el PSG
+C 0x8317 la voz
+C 0x831D lo que le queda a la nota
+C 0x8331 el volumen, segun su forma
+C 0x838E la nota siguiente
+C 0x83A0 menos de 0x60: una nota
+C 0x83BD 0: silencio
+C 0x83C2 dos octavas mas abajo que en FM
+C 0x840D lo que dura: suma mientras lea 0xFF
+C 0x843C 0x60 a 0x6F: el volumen
+C 0x845D 0x70 a 0x7F: el instrumento; aqui, la forma del volumen
+C 0x8488 0xFF: se acabo
+C 0x84B9 vuelve a empezar
+L 0x84E3 psg_siguiente
+D 0x84FB 0x84FF que_vueltas  `ld a,(D1F1) / ret`, que solo llama otra rutina que no llama nadie
+L 0x84FF psg_registro  Escribe el PSG, salvo el canal que tenga ocupado un efecto
+L 0x8518 efecto_empieza  Busca la partitura del efecto A
+L 0x8543 efecto_paso  Un paso del efecto: espera, o resbala el tono
+L 0x8561 ef_lee  La orden siguiente: menos de 0x82, una nota y su espera
+C 0x85BF 0x8A: el volumen
+C 0x85D8 0x95: lo que resbala el tono
+C 0x85EB 0x85: tono, ruido o los dos
+C 0x862B 0xFF: se acabo
+L 0x8642 calla_todo  Prepara el chip y lo deja callado
+L 0x866F borra  E bytes a C desde HL
+D 0x8679 0x8685 fm_escribe  WRTOPL, que no llama nadie
+F 0x8679 12
+L 0x8685 fm_prepara  INIOPL del FM-PAC: su RAM, en 0xD900
+L 0x8691 musica_empieza  En FM, MSTART; en el PSG, su propio programa
+L 0x86A8 musica_calla  MSTOP
+D 0x86BE 0x86CB fm_instrumento  SETINS, que no llama nadie
+L 0x86CB musica_paso  OPLDRV, o un paso en el PSG
+D 0x86E1 0x86F7 suena_algo  TSTBGM: si la musica suena todavia. No la llama nadie
+L 0x86F7 busca_fm  Busca un FM-PAC en todas las ranuras
+C 0x86FF las ranuras con subranuras, una a una
+C 0x870B en 0x4019, la A de «PAC2OPLL». El MSX-MUSIC que va dentro del ordenador dice «APRLOPLL», con una P ahi, y no lo encuentra
+D 0x8742 0x875A bios_sueltas  CHGSND y otra llamada a la BIOS, que no usa nadie
+L 0x875A psg_prepara  GICINI de la BIOS
+L 0x8766 psg_pon  WRTPSG de la BIOS: registro A, valor E
+D 0x8772 0x8798 bios_sueltas_2  Tres llamadas mas a RDPSG y WRTPSG que no usa nadie
+C 0x806D dos bytes por musica
+C 0x8079 las vueltas
+C 0x82A5 tres voces
+C 0x82AD dos bytes por voz; la primera es la del ritmo
+C 0x82BC desplazamiento desde el principio de la musica
+C 0x82CE una nota que acaba ya
+C 0x82D7 a todo volumen
+C 0x82F0 0 vueltas vale por 0xFF: sin fin
+C 0x831A tres voces
+C 0x8323 un cuadro menos
+C 0x832D se ha acabado?
+C 0x8338 el paso siguiente de la envolvente
+C 0x833D 0x80: se queda en el ultimo
+C 0x8347 un paso atras
+C 0x8366 lo que sube o baja
+C 0x836B por debajo de cero: se queda en cero
+C 0x8385 R#8, R#9 o R#10 del PSG
+C 0x839D el byte
+C 0x83B2 el volumen, a cero
+C 0x83C7 dos bytes por nota
+C 0x83D9 el tono fino: R#0, 2 o 4
+C 0x83E3 y el grueso
+C 0x83F0 la envolvente, desde el principio
+C 0x83FA su primer paso
+C 0x8405 volumen mas envolvente
+C 0x8412 -1: la suma empieza ahi
+C 0x842A el byte de la duracion
+C 0x8435 0xFF: sigue sumando en el byte siguiente
+C 0x8442 0x60 es el maximo: 15
+C 0x8463 dieciseis bytes por envolvente
+C 0x8491 las tres voces, calladas
+C 0x84B1 0xFF: sin contar vueltas
+C 0x84BD se acabaron
+C 0x84C2 las tres voces
+C 0x84D5 sin nota
+C 0x84ED trece bytes por voz
+C 0x8502 el tono del canal A?
+C 0x8507 o su volumen?
+C 0x8510 lo tiene un efecto: la musica no lo toca
+C 0x851B dos bytes por efecto
+C 0x8549 se acabo la espera
+C 0x8557 el tono resbala
+C 0x856A una nota?
+C 0x857B la 0 es silencio
+C 0x858D el tono fino
+C 0x8595 y el grueso, a cero: solo salen notas agudas
+C 0x859E el volumen
+C 0x85AB el ruido, la mitad de la nota
+C 0x85B6 lo que espera
+C 0x85F9 0x18: nada
+C 0x860C 1: tono y ruido
+C 0x861A 2: solo ruido
+C 0x866F E bytes
+C 0x8689 INIOPL
+C 0x869F MSTART: A, las vueltas
+C 0x86B6 MSTOP
+C 0x86D9 OPLDRV
+C 0x86FC si la ranura tiene subranuras
+C 0x870C la segunda letra de la marca
+C 0x8717 la subranura siguiente
+C 0x871D la ranura, limpia
+C 0x8730 las cuatro ranuras
+C 0x8736 la ranura, para CALSLT
+C 0x873D hay FM-PAC
+C 0x875A GICINI
+C 0x8766 WRTPSG
+# --- DATOS (tools/datos.py) ---
+D 0x8798 0x87CA tabla_efectos  Los 25 efectos; el 1 es el primero
+F 0x8798 w8
+D 0x87CA 0x87DB efecto_01  Efecto 1: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x87CA 16
+D 0x87DB 0x87E0 efecto_02  Efecto 2: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x87DB 16
+D 0x87E0 0x87F5 efecto_03  Efecto 3: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x87E0 16
+D 0x87F5 0x87FE efecto_04  Efecto 4: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x87F5 16
+D 0x87FE 0x8809 efecto_05  Efecto 5: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x87FE 16
+D 0x8809 0x8812 efecto_06  Efecto 6: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x8809 16
+D 0x8812 0x881B efecto_07  Efecto 7: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x8812 16
+D 0x881B 0x882E efecto_08  Efecto 8: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x881B 16
+D 0x882E 0x8841 efecto_09  Efecto 9: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x882E 16
+D 0x8841 0x886C efecto_10  Efecto 10: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x8841 16
+D 0x886C 0x8873 efecto_11  Efecto 11: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x886C 16
+D 0x8873 0x8898 efecto_12  Efecto 12: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x8873 16
+D 0x8898 0x889F efecto_13  Efecto 13: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x8898 16
+D 0x889F 0x88B8 efecto_14  Efecto 14: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x889F 16
+D 0x88B8 0x88DD efecto_15  Efecto 15: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x88B8 16
+D 0x88DD 0x88E6 efecto_16  Efecto 16: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x88DD 16
+D 0x88E6 0x890B efecto_17  Efecto 17: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x88E6 16
+D 0x890B 0x891A efecto_18  Efecto 18: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x890B 16
+D 0x891A 0x892D efecto_19  Efecto 19: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x891A 16
+D 0x892D 0x893C efecto_20  Efecto 20: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x892D 16
+D 0x893C 0x8955 efecto_21  Efecto 21: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x893C 16
+D 0x8955 0x896C efecto_22  Efecto 22: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x8955 16
+D 0x896C 0x897F efecto_23  Efecto 23: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x896C 16
+D 0x897F 0x89A0 efecto_24  Efecto 24: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x897F 16
+D 0x89A0 0x89F3 efecto_25  Efecto 25: notas con su espera, y 0x8A volumen, 0x95 resbala, 0x85 tono o ruido, 0xFF fin
+F 0x89A0 16
+D 0x89F3 0x8A01 musica_0  Musica 0: donde empiezan el ritmo y sus voces, contando desde aqui
+F 0x89F3 w7
+D 0x8A01 0x8A08 musica_0_ritmo  Musica 0, el ritmo, en el formato del FM-PAC
+F 0x8A01 16
+D 0x8A08 0x8A19 musica_0_voz_1  Musica 0, voz 1, en el formato del FM-PAC
+F 0x8A08 16
+D 0x8A19 0x8A2A musica_0_voz_2  Musica 0, voz 2, en el formato del FM-PAC
+F 0x8A19 16
+D 0x8A2A 0x8A3B musica_0_voz_3  Musica 0, voz 3, en el formato del FM-PAC
+F 0x8A2A 16
+D 0x8A3B 0x8A4C musica_0_voz_4  Musica 0, voz 4, en el formato del FM-PAC
+F 0x8A3B 16
+D 0x8A4C 0x8A5A musica_1  Musica 1: donde empiezan el ritmo y sus voces, contando desde aqui
+F 0x8A4C w7
+D 0x8A5A 0x8B5D musica_1_ritmo  Musica 1, el ritmo, en el formato del FM-PAC
+F 0x8A5A 16
+D 0x8B5D 0x8BB8 musica_1_voz_1  Musica 1, voz 1, en el formato del FM-PAC
+F 0x8B5D 16
+D 0x8BB8 0x8C2F musica_1_voz_4  Musica 1, voz 4, en el formato del FM-PAC
+F 0x8BB8 16
+D 0x8C2F 0x8C5A musica_1_voz_5  Musica 1, voz 5, en el formato del FM-PAC
+F 0x8C2F 16
+D 0x8C5A 0x8C85 musica_1_voz_2  Musica 1, voz 2, en el formato del FM-PAC
+F 0x8C5A 16
+D 0x8C85 0x8E08 musica_1_voz_3  Musica 1, voz 3, en el formato del FM-PAC
+F 0x8C85 16
+D 0x8E08 0x8E16 musica_2  Musica 2: donde empiezan el ritmo y sus voces, contando desde aqui
+F 0x8E08 w7
+D 0x8E16 0x8F6D musica_2_ritmo  Musica 2, el ritmo, en el formato del FM-PAC
+F 0x8E16 16
+D 0x8F6D 0x9074 musica_2_voz_1  Musica 2, voz 1, en el formato del FM-PAC
+F 0x8F6D 16
+D 0x9074 0x9177 musica_2_voz_4  Musica 2, voz 4, en el formato del FM-PAC
+F 0x9074 16
+D 0x9177 0x91CE musica_2_voz_2  Musica 2, voz 2, en el formato del FM-PAC
+F 0x9177 16
+D 0x91CE 0x9225 musica_2_voz_5  Musica 2, voz 5, en el formato del FM-PAC
+F 0x91CE 16
+D 0x9225 0x9408 musica_2_voz_3  Musica 2, voz 3, en el formato del FM-PAC
+F 0x9225 16
+D 0x9408 0x9416 musica_3  Musica 3: donde empiezan el ritmo y sus voces, contando desde aqui
+F 0x9408 w7
+D 0x9416 0x94DF musica_3_ritmo  Musica 3, el ritmo, en el formato del FM-PAC
+F 0x9416 16
+D 0x94DF 0x9570 musica_3_voz_4  Musica 3, voz 4, en el formato del FM-PAC
+F 0x94DF 16
+D 0x9570 0x9633 musica_3_voz_2  Musica 3, voz 2, en el formato del FM-PAC
+F 0x9570 16
+D 0x9633 0x96C4 musica_3_voz_3  Musica 3, voz 3, en el formato del FM-PAC
+F 0x9633 16
+D 0x96C4 0x96EF musica_3_voz_1  Musica 3, voz 1, en el formato del FM-PAC
+F 0x96C4 16
+D 0x96EF 0x971B musica_3_voz_5  Musica 3, voz 5, en el formato del FM-PAC
+F 0x96EF 16
+D 0x971B 0x9729 musica_4  Musica 4: donde empiezan el ritmo y sus voces, contando desde aqui
+F 0x971B w7
+D 0x9729 0x973C musica_4_ritmo  Musica 4, el ritmo, en el formato del FM-PAC
+F 0x9729 16
+D 0x973C 0x976F musica_4_voz_1  Musica 4, voz 1, en el formato del FM-PAC
+F 0x973C 16
+D 0x976F 0x97A2 musica_4_voz_4  Musica 4, voz 4, en el formato del FM-PAC
+F 0x976F 16
+D 0x97A2 0x97B5 musica_4_voz_5  Musica 4, voz 5, en el formato del FM-PAC
+F 0x97A2 16
+D 0x97B5 0x97C8 musica_4_voz_3  Musica 4, voz 3, en el formato del FM-PAC
+F 0x97B5 16
+D 0x97C8 0x981B musica_4_voz_2  Musica 4, voz 2, en el formato del FM-PAC
+F 0x97C8 16
+D 0x981B 0x986E musica_4_voz_6  Musica 4, voz 6, en el formato del FM-PAC
+F 0x981B 16
+D 0x986E 0x987C musica_5  Musica 5: donde empiezan el ritmo y sus voces, contando desde aqui
+F 0x986E w7
+D 0x987C 0x98F9 musica_5_ritmo  Musica 5, el ritmo, en el formato del FM-PAC
+F 0x987C 16
+D 0x98F9 0x9952 musica_5_voz_5  Musica 5, voz 5, en el formato del FM-PAC
+F 0x98F9 16
+D 0x9952 0x9975 musica_5_voz_1  Musica 5, voz 1, en el formato del FM-PAC
+F 0x9952 16
+D 0x9975 0x9998 musica_5_voz_4  Musica 5, voz 4, en el formato del FM-PAC
+F 0x9975 16
+D 0x9998 0x9A1B musica_5_voz_2  Musica 5, voz 2, en el formato del FM-PAC
+F 0x9998 16
+D 0x9A1B 0x9A74 musica_5_voz_3  Musica 5, voz 3, en el formato del FM-PAC
+F 0x9A1B 16
+D 0x9A74 0x9ACF musica_5_voz_6  Musica 5, voz 6, en el formato del FM-PAC
+F 0x9A74 16
+D 0x9ACF 0x9ADD musica_6  Musica 6: donde empiezan el ritmo y sus voces, contando desde aqui
+F 0x9ACF w7
+D 0x9ADD 0x9BA8 musica_6_ritmo  Musica 6, el ritmo, en el formato del FM-PAC
+F 0x9ADD 16
+D 0x9BA8 0x9C6B musica_6_voz_2  Musica 6, voz 2, en el formato del FM-PAC
+F 0x9BA8 16
+D 0x9C6B 0x9D2E musica_6_voz_4  Musica 6, voz 4, en el formato del FM-PAC
+F 0x9C6B 16
+D 0x9D2E 0x9D91 musica_6_voz_3  Musica 6, voz 3, en el formato del FM-PAC
+F 0x9D2E 16
+D 0x9D91 0x9E54 musica_6_voz_1  Musica 6, voz 1, en el formato del FM-PAC
+F 0x9D91 16
+D 0x9E54 0x9EB9 musica_6_voz_5  Musica 6, voz 5, en el formato del FM-PAC
+F 0x9E54 16
+D 0x9EB9 0x9F1C musica_6_voz_6  Musica 6, voz 6, en el formato del FM-PAC
+F 0x9EB9 16
+D 0x9F1C 0x9F2A musica_7  Musica 7: donde empiezan el ritmo y sus voces, contando desde aqui
+F 0x9F1C w7
+D 0x9F2A 0xA000 musica_7_ritmo  Musica 7, el ritmo, en el formato del FM-PAC
+F 0x9F2A 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8000 Cada cuadro
+C 0x8003 Busca un FM-PAC y prepara el chip
+C 0x8006 Empieza la musica A, B vueltas
+C 0x8009 Pide el efecto A
+C 0x800c MSTOP
+C 0x8015 Borra las cuatro paginas
+C 0x8018 Borra la pagina que se pinta
+C 0x801b YMMM o HMMM
+C 0x801e HMMV con los once bytes de HL
+C 0x8021 HMMM con los trece bytes de HL
+C 0x8024 LMMV
+C 0x8027 LINE
+C 0x802a Carga la paleta A y la pone
+C 0x802d Copia la paleta A a 0xD212
+C 0x8030 Cambia el color A de la paleta cargada
+C 0x8033 A = 0, negra
+C 0x8036 A = 0, a negro
+C 0x8039 Lee la fila A del teclado
+C 0x803c 0, nada
+C 0x803f 0 si se aprieta el espacio o el boton 1 de un mando
+C 0x8042 Diez colores de la paleta, corridos un puesto cada vez
+C 0x8045 La cuenta de puntos, el letrero que toque, los records y el nombre
+C 0x8048 Escribe un numero de 32 bits con seis cifras, sin ceros delante
+C 0x804b La tecla que se aprieta, ya con mayusculas
+C 0x804e La tabla al empezar la partida
+C 0x8051 LMMM con TIMP
+C 0x8054 0 si se aprieta RETURN o el boton 2 de un mando
+C 0x8067 Busca un FM-PAC en todas las ranuras
+C 0x806a Prepara el chip y lo deja callado
+C 0x8071 Las ocho musicas
+C 0x8077 una palabra, a DE
+C 0x8078 la palabra que habia en la tabla
+C 0x807a En FM, MSTART
+C 0x807d el efecto pedido
+C 0x8271 el efecto pedido
+C 0x8278 el efecto que suena; 0, ninguno
+C 0x827b el efecto pedido
+C 0x8282 el efecto pedido
+C 0x8285 Busca la partitura del efecto A
+C 0x828b el efecto que suena; 0, ninguno
+C 0x828e ninguno?
+C 0x828f ninguno: si
+C 0x8292 Un paso del efecto
+C 0x8295 OPLDRV, o un paso en el PSG
+C 0x8299 donde empieza la musica
+C 0x829e por que voz va
+C 0x82aa por que voz va
+C 0x82af por que voz va
+C 0x82b8 donde empieza la musica
+C 0x82be donde empieza la voz
+C 0x82c4 y guardada la palabra
+C 0x82c9 y guardada la palabra
+C 0x82ca lo que le queda a la nota
+C 0x82d3 el volumen de ahora
+C 0x82d9 el canal
+C 0x82e0 la voz siguiente
+C 0x82e6 a: tres voces
+C 0x82eb a: 0 vueltas vale por 0xFF: sin fin
+C 0x82f3 Un paso de las tres voces en el PSG
+C 0x82f7 a 0
+C 0x82f9 39 bytes
+C 0x82fb las tres voces de la musica en el PSG, 13 bytes cada una
+C 0x82fe E bytes a C desde HL
+C 0x8301 a cero
+C 0x8302 vueltas que le quedan a la musica; 0xFF, sin fin
+C 0x8305 GICINI de la BIOS
+C 0x8309 vueltas que le quedan a la musica; 0xFF, sin fin
+C 0x830e a cero
+C 0x830f voces atendidas en este cuadro
+C 0x832c es cero?
+C 0x832e a: la nota siguiente
+C 0x8337 una palabra, a DE
+C 0x8342 por donde va la envolvente
+C 0x8352 el volumen de ahora
+C 0x8358 por donde va la envolvente
+C 0x835f la voz que se atiende
+C 0x8365 una palabra, a BC
+C 0x8371 la voz que se atiende
+C 0x8375 el volumen de ahora
+C 0x837c la voz que se atiende
+C 0x8380 el canal
+C 0x8388 Escribe el PSG, salvo el canal que tenga ocupado un efecto
+C 0x8397 una palabra, a DE
+C 0x83a2 a: 0x60 a 0x6F: el volumen
+C 0x83a6 la nota
+C 0x83a9 el canal
+C 0x83af el canal
+C 0x83b4 0
+C 0x83b6 Escribe el PSG, salvo el canal que tenga ocupado un efecto
+C 0x83b9 la nota
+C 0x83cb El periodo del PSG de cada nota, desde el do mas grave
+C 0x83d1 una palabra, a DE
+C 0x83d3 el canal
+C 0x83d6 el canal
+C 0x83da Escribe el PSG, salvo el canal que tenga ocupado un efecto
+C 0x83df el canal
+C 0x83e5 Escribe el PSG, salvo el canal que tenga ocupado un efecto
+C 0x83e8 la voz que se atiende
+C 0x83ec donde empieza la envolvente
+C 0x83f2 una palabra, a BC
+C 0x83f3 por donde va la envolvente
+C 0x83fb el volumen de la voz
+C 0x8400 el volumen de ahora
+C 0x840a Escribe el PSG, salvo el canal que tenga ocupado un efecto
+C 0x840e lo que le queda a la nota
+C 0x8417 lo que le queda a la nota
+C 0x841d una palabra, a DE
+C 0x8424 una palabra, a DE
+C 0x8436 otra vuelta
+C 0x843f a: 0x70 a 0x7F: el instrumento; aqui, la forma del volumen
+C 0x8445 el volumen de la voz
+C 0x844a el volumen de ahora
+C 0x8450 el canal
+C 0x8457 Escribe el PSG, salvo el canal que tenga ocupado un efecto
+C 0x845a a: la nota siguiente
+C 0x8460 a: 0xFF: se acabo
+C 0x846c por 16
+C 0x846d Diecisiete formas de volumen del PSG, 16 bytes cada una
+C 0x8472 la voz que se atiende
+C 0x8476 donde empieza la envolvente
+C 0x847c y guardada la palabra
+C 0x847e por donde va la envolvente
+C 0x8484 y guardada la palabra
+C 0x8485 a: la nota siguiente
+C 0x848a a: la nota siguiente
+C 0x848e las tres voces de la musica en el PSG, 13 bytes cada una
+C 0x8497 el canal
+C 0x849f 0
+C 0x84a1 Escribe el PSG, salvo el canal que tenga ocupado un efecto
+C 0x84a7 la voz siguiente
+C 0x84ab a: las tres voces, calladas
+C 0x84ae vueltas que le quedan a la musica; 0xFF, sin fin
+C 0x84b2 a: vuelve a empezar
+C 0x84b5 vueltas que le quedan a la musica; 0xFF, sin fin
+C 0x84b8 uno menos
+C 0x84bf las tres voces de la musica en el PSG, 13 bytes cada una
+C 0x84c5 donde empieza la voz
+C 0x84cb una palabra, a BC
+C 0x84d1 lo que le queda a la nota
+C 0x84db la voz siguiente
+C 0x84e0 a: las tres voces
+C 0x84e3 voces atendidas en este cuadro
+C 0x84e7 voces atendidas en este cuadro
+C 0x84ea la voz que se atiende
+C 0x84f5 la voz que se atiende
+C 0x84f8 a: tres voces
+C 0x84ff el registro del PSG
+C 0x850c el efecto que suena; 0, ninguno
+C 0x850f ninguno?
+C 0x8511 el registro del PSG
+C 0x8514 WRTPSG de la BIOS
+C 0x8518 el efecto que suena; 0, ninguno
+C 0x8520 Los 25 efectos
+C 0x8524 el dato de esa tabla
+C 0x8528 por donde va la partitura del efecto
+C 0x852b a cero
+C 0x852c el efecto pedido
+C 0x852f cuadros que le quedan a la nota
+C 0x8532 lo que resbala el tono en cada cuadro
+C 0x8535 a cero al empezar un efecto
+C 0x8538 184
+C 0x853a el registro 7 del PSG
+C 0x853c WRTPSG de la BIOS
+C 0x853f Un paso del efecto
+C 0x8543 cuadros que le quedan a la nota
+C 0x8546 uno menos
+C 0x854c lo que resbala el tono en cada cuadro
+C 0x8551 lo que resbala el tono en cada cuadro
+C 0x8554 el tono del efecto
+C 0x8558 el tono del efecto
+C 0x855d WRTPSG de la BIOS
+C 0x8561 por donde va la partitura del efecto
+C 0x8565 por donde va la partitura del efecto
+C 0x856c a: 0x8A: el volumen
+C 0x856f 0
+C 0x8572 el registro 8 del PSG
+C 0x8574 WRTPSG de la BIOS
+C 0x8582 El periodo del PSG de cada nota, desde el do mas grave
+C 0x8586 el dato de esa tabla
+C 0x8587 el tono del efecto
+C 0x8593 el registro 1 del PSG
+C 0x8598 el volumen del efecto
+C 0x859c el registro 8 del PSG
+C 0x85a1 1: con ruido
+C 0x85ae el registro 6 del PSG
+C 0x85b0 WRTPSG de la BIOS
+C 0x85b3 por donde va la partitura del efecto
+C 0x85b8 por donde va la partitura del efecto
+C 0x85bb cuadros que le quedan a la nota
+C 0x85c1 a: 0x95: lo que resbala el tono
+C 0x85c4 por donde va la partitura del efecto
+C 0x85c9 por donde va la partitura del efecto
+C 0x85cc el volumen del efecto
+C 0x85d0 el registro 8 del PSG
+C 0x85d2 WRTPSG de la BIOS
+C 0x85d5 La orden siguiente
+C 0x85da a: 0x85: tono, ruido o los dos
+C 0x85dd por donde va la partitura del efecto
+C 0x85e2 por donde va la partitura del efecto
+C 0x85e5 lo que resbala el tono en cada cuadro
+C 0x85e8 La orden siguiente
+C 0x85ed a: 0xFF: se acabo
+C 0x85f0 por donde va la partitura del efecto
+C 0x85f4 por donde va la partitura del efecto
+C 0x8601 1: con ruido
+C 0x8604 15
+C 0x8606 el registro 6 del PSG
+C 0x8608 WRTPSG de la BIOS
+C 0x860d a: 2: solo ruido
+C 0x8610 177
+C 0x8612 el registro 7 del PSG
+C 0x8614 WRTPSG de la BIOS
+C 0x8617 La orden siguiente
+C 0x861c el registro 7 del PSG
+C 0x861e WRTPSG de la BIOS
+C 0x8621 La orden siguiente
+C 0x8624 a cero
+C 0x8625 1: con ruido
+C 0x8628 La orden siguiente
+C 0x862c La orden siguiente
+C 0x862f 184
+C 0x8631 el registro 7 del PSG
+C 0x8633 WRTPSG de la BIOS
+C 0x8636 0
+C 0x8638 el registro 8 del PSG
+C 0x863a WRTPSG de la BIOS
+C 0x863d ninguno
+C 0x863e el efecto que suena; 0, ninguno
+C 0x8642 ninguno
+C 0x8643 el efecto que suena; 0, ninguno
+C 0x8646 el efecto pedido
+C 0x8649 1: hay un FM-PAC
+C 0x864c no hay FM-PAC?
+C 0x864d no hay FM-PAC: si
+C 0x8653 INIOPL del FM-PAC
+C 0x8656 GICINI de la BIOS
+C 0x8659 184
+C 0x865b el registro 7 del PSG
+C 0x865d WRTPSG de la BIOS
+C 0x8660 a 0
+C 0x8662 39 bytes
+C 0x8664 las tres voces de la musica en el PSG, 13 bytes cada una
+C 0x8667 E bytes a C desde HL
+C 0x866a a cero
+C 0x866b vueltas que le quedan a la musica; 0xFF, sin fin
+C 0x8676 E bytes a C desde HL
+C 0x8685 su ranura, para CALSLT
+C 0x868d CALSLT: llama a otra ranura
+C 0x8691 1: hay un FM-PAC
+C 0x8694 no hay FM-PAC?
+C 0x8695 no hay FM-PAC: no
+C 0x8697 Prepara las tres voces del PSG con las tres primeras de la musica en FM
+C 0x869b su ranura, para CALSLT
+C 0x86a4 CALSLT: llama a otra ranura
+C 0x86a8 1: hay un FM-PAC
+C 0x86ab no hay FM-PAC?
+C 0x86ac no hay FM-PAC: no
+C 0x86b2 su ranura, para CALSLT
+C 0x86ba CALSLT: llama a otra ranura
+C 0x86cb 1: hay un FM-PAC
+C 0x86ce no hay FM-PAC?
+C 0x86cf no hay FM-PAC: no
+C 0x86d1 Un paso de las tres voces en el PSG
+C 0x86d5 su ranura, para CALSLT
+C 0x86dd CALSLT: llama a otra ranura
+C 0x86f7 no hay FM-PAC
+C 0x86f8 1: hay un FM-PAC
+C 0x870f RDSLT: lee de otra ranura
+C 0x871b a: en 0x4019, la A de «PAC2OPLL». El MSX-MUSIC que va dentro del ordenado
+C 0x8727 RDSLT: lee de otra ranura
+C 0x8732 otra vuelta
+C 0x873e 1: hay un FM-PAC
+C 0x8762 CALSLT: llama a otra ranura
+C 0x876e CALSLT: llama a otra ranura

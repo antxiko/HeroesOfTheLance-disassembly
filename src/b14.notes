@@ -1,0 +1,37 @@
+B 0x8000 ===== BANCO 0x14: Caramon =====
+D 0x9198 0x9575 dibujo_sin_uso_9198  No lo pide ninguna lista: dos poses de Caramon con el arma por encima
+F 0x9198 16
+# --- DATOS (tools/datos.py) ---
+D 0x8000 0x81DB heroe_2_01  Caramon, dibujo 0x01: 45 filas; de cada una, hueco, bytes y puntos
+F 0x8000 16
+D 0x81DB 0x8360 heroe_2_02  Caramon, dibujo 0x02: 46 filas; de cada una, hueco, bytes y puntos
+F 0x81DB 16
+D 0x8360 0x850C heroe_2_03  Caramon, dibujo 0x03: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8360 16
+D 0x850C 0x86F0 heroe_2_04  Caramon, dibujo 0x04: 46 filas; de cada una, hueco, bytes y puntos
+F 0x850C 16
+D 0x86F0 0x88A9 heroe_2_05  Caramon, dibujo 0x05: 45 filas; de cada una, hueco, bytes y puntos
+F 0x86F0 16
+D 0x88A9 0x8A25 heroe_2_06  Caramon, dibujo 0x06: 46 filas; de cada una, hueco, bytes y puntos
+F 0x88A9 16
+D 0x8A25 0x8BEE heroe_2_07  Caramon, dibujo 0x07: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8A25 16
+D 0x8BEE 0x8DC6 heroe_2_21  Caramon, dibujo 0x21: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8BEE 16
+D 0x8DC6 0x8FB0 heroe_2_22  Caramon, dibujo 0x22: 46 filas; de cada una, hueco, bytes y puntos
+F 0x8DC6 16
+D 0x8FB0 0x9198 heroe_2_23  Caramon, dibujo 0x23: 45 filas; de cada una, hueco, bytes y puntos
+F 0x8FB0 16
+D 0x9575 0x9780 heroe_2_25  Caramon, dibujo 0x25: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9575 16
+D 0x9780 0x99E0 heroe_2_08  Caramon, dibujo 0x08: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9780 16
+D 0x99E0 0x9C05 heroe_2_09  Caramon, dibujo 0x09: 45 filas; de cada una, hueco, bytes y puntos
+F 0x99E0 16
+D 0x9C05 0x9DEE heroe_2_0A  Caramon, dibujo 0x0A: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9C05 16
+D 0x9DEE 0x9FFF heroe_2_0B  Caramon, dibujo 0x0B: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9DEE 16
+D 0x9FFF 0xA000 heroe_2_0C  Caramon, dibujo 0x0C: 46 filas; de cada una, hueco, bytes y puntos
+F 0x9FFF 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

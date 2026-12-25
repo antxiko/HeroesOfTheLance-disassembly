@@ -1,0 +1,272 @@
+B 0xA000 ===== BANCO 0x2F: el final de la musica, el teclado y el mando, las ordenes del VDP, las paletas, la cuenta del final y los records =====
+L 0xA9D4 letra  La tecla que se aprieta, ya con mayusculas; 0, ninguna. Con A = 0 solo mira ocho filas
+A9E2 fila por fila
+A9FA de fila y bit a letra
+AA12 SHIFT
+D 0xAA28 0xAA80 letras_teclado  Las letras de cada fila del teclado: ocho por fila, once filas
+F 0xAA28 8
+L 0xAA80 fila_teclado  Lee la fila A del teclado
+L 0xAA93 direccion  0, nada; 1 a 8, hacia donde, desde arriba y como el reloj
+AA93 los cursores
+AAA7 el teclado numerico: 8 y 2, 4 y 6, y las esquinas
+AAD4 el mando 1, y si no, el 2
+L 0xAADF de_mando
+L 0xAAEC de_bits
+D 0xAAF5 0xAB05 numericas_1  De la fila 9 del teclado (0 a 4 del numerico) a bits
+D 0xAB05 0xAB15 numericas_2  De la fila 10 (5 a 9 del numerico) a bits
+D 0xAB15 0xAB24 mando_a_direccion  De los cuatro bits del mando a direccion
+D 0xAB24 0xAB34 bits_a_direccion  De los cuatro bits de las teclas a direccion
+L 0xAB34 disparo  0 si se aprieta el espacio o el boton 1 de un mando
+L 0xAB50 boton_menu  0 si se aprieta RETURN o el boton 2 de un mando
+L 0xAB6C mando_1
+L 0xAB81 mando_2
+L 0xAB96 agua  Diez colores de la paleta, corridos un puesto cada vez: el agua de la cascada
+L 0xABD2 pagina_dibujo
+L 0xABD6 pagina_vista
+L 0xABF2 un_color_ya  Pone un color de la paleta en el VDP
+L 0xAC16 borra_pagina  Borra la pagina que se pinta: HMMV
+L 0xAC45 borra_todo  Borra las cuatro paginas: HMMV de 1.023 lineas
+L 0xAC48 rellena  HMMV con los once bytes de HL
+D 0xAC6B 0xAC75 orden_borra_todo  Desde (0, 0), 256 x 1.023
+D 0xAC75 0xAC7E orden_borra_pagina  256 x 212
+L 0xAC7E copia_ventana  YMMM o HMMM: el fondo limpio de la pagina 2
+L 0xACC4 corre_pantalla  HMMM con los trece bytes de HL
+L 0xACF4 rectangulo  LMMV
+L 0xAD15 copia_pagina  LMMM con TIMP: lo de color 0 no se copia
+L 0xAD46 linea  LINE
+D 0xAD67 0xAD97 espera_barrido  Espera al bit 7 del estado; no la llama nadie
+D 0xAD97 0xADB7 paleta_negra  Dieciseis negros
+L 0xADB7 paleta_de_golpe  Carga la paleta A y la pone
+L 0xADC0 un_color  Cambia el color A de la paleta cargada
+L 0xADCC carga_paleta  Copia la paleta A a 0xD212
+L 0xADE6 pon_paleta  A = 0, negra; otro, la cargada
+L 0xADF7 funde_paleta  A = 0, a negro; otro, desde el negro a la cargada. Primero un color, luego el otro
+AE16 ocho pasos de rojo, azul y verde
+AE22 el azul
+AE56 el rojo
+AE82 el verde
+L 0xAEB0 fp_paso  Espera un cuadro y la manda al VDP
+L 0xAEBE manda_paleta  C colores al VDP desde HL
+L 0xAED0 espera_cuadro  Espera a la interrupcion
+D 0xAEDB 0xAEF4 enciende_pantalla  R#1 con el bit 6; no la llama nadie
+D 0xAEF4 0xAF0D apaga_pantalla  R#1 sin el bit 6; no la llama nadie
+D 0xAF0D 0xAF29 tabla_paletas  Donde estan las catorce paletas
+F 0xAF0D w7
+D 0xAF29 0xB109 paletas  Quince paletas de 16 colores: rojo y azul en un byte, verde en el otro
+F 0xAF29 w16
+L 0xB109 final  La cuenta de puntos, el letrero que toque, los records y el nombre
+B109 a negro
+B118 la puerta de las ruinas, de fondo
+B12D ocho filas
+B13C cada heroe: experiencia y objetos
+B172 vivo: 2.000 mas
+B1C4 las tres sumas
+B202 los Discos de Mishakal los lleva alguien?
+B20B si: la musica del final bueno
+B255 no: si Khisanth ha muerto, el letrero de los discos olvidados; si no, el de perder
+B279 entra en la tabla?
+B2B1 se acabo: hay que apagar el ordenador
+L 0xB2C4 fi_entra  Entra en la tabla, en el sitio del ultimo
+B330 el nombre, de 18 letras como mucho
+B340 y a la RAM de pila
+L 0xB2B3 baja_linea  Nueve lineas mas abajo
+L 0xB2BB cuatro_bytes  Copia el total a 0xD6BC
+L 0xB366 puntos_de  Lo que vale el heroe A: sus objetos, en 0xD6D2, y su experiencia, en 0xD6D0
+B377 los objetos, uno a uno
+B38C los Discos valen 10.000
+B398 el objeto 0x13 vale 5.000
+B3A1 y los demas, segun la tabla de B8CF
+B3C6 cada monstruo que mato el, segun su clase
+B3F8 mas la experiencia de los de paso
+L 0xB40B cifras  Escribe un numero de 32 bits con seis cifras, sin ceros delante
+B42B las dos primeras, con restas de 32 bits
+L 0xB4FB fi_espera
+L 0xB503 fi_aparece
+L 0xB511 fi_llama0  Llama a la rutina IX del banco 0
+L 0xB51C fi_un_numero  Escribe HL
+D 0xB4E9 0xB4FB potencias  100.000 y 10.000 en 32 bits, y 1.000, 100, 10 y 1 en 16
+F 0xB4E9 w9
+L 0xB528 records  Ordena la tabla y la pinta
+B532 cuatro parejas de vecinos: cambia las que esten al reves
+B5D0 los cinco: nombre y puntos
+L 0xB630 records_principio  La tabla al empezar la partida: espera una tecla
+D 0xB641 0xB720 pregunta_manual  La pregunta del manual, saltada por el `jp B720` de B63E: «What is the ... of ...?». Ese salto ocupa los tres primeros bytes de lo que seria un `ld ix,4025`; aqui sigue el cuarto
+F 0xB641 16
+L 0xB720 rp_sigue  Quita el letrero y ya no vuelve a salir
+L 0xB72D pide_nombre  Lee letras del teclado, C como mucho, con marcha atras
+D 0xB782 0xB8A2 respuesta_manual  La respuesta y el menu de los autores: «9» o «ex» valen siempre; «ex» abre el selector de sala: a los lados cambia, SHIFT mas deprisa, el espacio va, M hace inmortal y S quita el sonido. No lo llama nadie, por el mismo salto
+F 0xB782 16
+D 0xB8A2 0xB8AB texto_cor  «(Cor# 1»: columna 5, linea 0x28
+D 0xB8AB 0xB8BA texto_inmortal  «Immortalized»
+D 0xB8BA 0xB8C6 texto_callado  «Sound off»
+D 0xB8C6 0xB8CF textos_final  Los nueve textos del final, por su numero
+D 0xB8CF 0xB922 valor_objetos  Los puntos que vale cada objeto, por orden de ficha
+F 0xB8CF 16
+D 0xB922 0xB93A experiencia  La que da cada clase de monstruo, de la 0 a la 11
+F 0xB922 w12
+D 0xB93A 0xB94A tabla_nombres  Donde esta el numero de texto de cada heroe
+F 0xB93A w8
+D 0xB94A 0xB952 nombres_cortos  Los ocho nombres cortos
+D 0xB952 0xB953 texto_records  «HIGH SCORES»
+D 0xB953 0xB9D3 respuestas  Las 64 respuestas del manual, de dos cifras; «X», una sola cifra. Ocho heroes por ocho preguntas
+F 0xB953 16
+D 0xB9D3 0xBA3A textos_pregunta  Los numeros de texto de la pregunta: las siete caracteristicas, los conjuros y los heroes
+F 0xB9D3 14,w16
+D 0xBA3A 0xC000 libre  Hueco: 1.478 bytes a cero
+F 0xBA3A 16
+A9D7 el bit 0, fila 0
+A9DA B, 11 filas; C, 8 bits
+A9DE con A = 0, sin el teclado numerico
+A9E8 un cero es una tecla apretada
+A9EC el bit siguiente
+A9F2 la fila siguiente
+A9F7 ninguna
+A9FC fila x 8
+AA04 mas el bit
+AA10 no es una letra
+AA17 la fila de SHIFT
+AA20 suelta: en minuscula
+AA22 a mayuscula
+AA82 solo hay once filas
+AA84 el puerto 0xAA elige la fila
+AA88 sin tocar los otros cuatro bits
+AA8F y el 0xA9 la lee
+AA9E los apretados, a uno
+AAA4 hay cursores
+AAB0 los apretados, a uno
+AAC3 lo mismo con la otra fila
+AACE las dos filas, juntas
+AAD3 hay teclado numerico
+AADB hay mando 1
+AAE1 el mando tambien va al reves
+AB3D el espacio
+AB45 boton 1 del mando 1
+AB4D boton 1 del mando 2
+AB59 RETURN
+AB61 boton 2 del mando 1
+AB69 boton 2 del mando 2
+AB6C el registro 15 del PSG elige el mando
+AB73 bit 6 a cero: el mando 1
+AB79 y el 14 lo lee
+AB88 bits 4 y 6: el mando 2
+AB99 de 0 a 9
+ABA1 el primer color que gira, el 6
+ABA3 la paleta de la cascada, desde su color 6
+ABAF rojo y azul
+ABB9 el rojo
+ABBD el verde
+ABC8 del 6 al 15, y vuelta
+ABD7 que acabe la orden que haya
+ABDB dos bits: cuatro paginas
+ABE3 R#2 = pagina x 32 + 31
+ABF3 el color
+AC08 y el puerto de la paleta
+AC0F rojo por arriba y azul por abajo
+AC12 y el verde
+AC22 desde R#36, de uno en uno
+AC34 el sitio, menos la pagina
+AC3D el tamaño, el color y la direccion
+AC3F HMMV: rellena a toda velocidad
+AC51 desde R#36, de uno en uno
+AC63 los diez registros
+AC65 HMMV
+AC82 desde R#34
+AC94 seis registros: linea de origen, destino y pagina
+ACB9 YMMM: copia hacia arriba o abajo hasta el borde
+ACC8 desde R#32
+ACDA doce registros
+ACE9 HMMM: copia a bytes
+ACF8 desde R#36
+AD0D la operacion logica viene en los datos
+AD0F LMMV: rellena punto a punto
+AD19 desde R#32
+AD2B doce registros
+AD3B LMMM con TIMP
+AD4A desde R#36
+AD61 LINE
+ADC0 dos bytes por color
+ADC8 rojo y azul
+ADCA y el verde
+ADEA la cargada
+ADF1 los 16 colores
+ADF8 a negro?
+AE03 empieza en negro
+AE12 empieza en la de ahora
+AE14 y baja desde 7
+AE2A el azul que se quiere
+AE2C pero no mas del tope de este paso
+AE35 y el rojo, como estaba
+AE4E el tope, en los bits altos
+AE5E el rojo que se quiere
+AE69 y el azul, como estaba
+AE8A el verde que se quiere
+AE9D aclarando u oscureciendo?
+AEA1 un paso menos
+AEA8 un paso mas
+AEB8 los 16 colores
+AEC2 desde el color 0
+AEC4 R#16
+AECA dos bytes por color
+B115 en la columna 4, linea 0
+B11B los totales, resaltados
+B14C su nombre, sin mover la linea
+B156 el puesto en la lista es el numero de heroe
+B16D experiencia y objetos
+B186 32 bits
+B1A9 32 bits
+B1D8 `Total Points`
+B1F4 `Game Points`
+B217 la musica siguiente a la de la guarida
+B24D «CONGRATULATIONS!», en grande
+B274 un segundo
+B28F menos que los puntos del quinto?
+B29B con 32 bits
+B2B7 nueve lineas
+B2C1 cuatro bytes
+B2D4 cambia de pagina
+B2F2 su hueco en los nombres
+B2F8 dieciocho espacios
+B337 hasta el RETURN
+B341 A = 0: guardar
+B393 10.000
+B39C 5.000
+B3A2 menos de 256
+B3B1 siete bytes por objeto
+B3C7 los de paso van aparte
+B3CE el estado
+B3D0 muerto?
+B3D8 lo mato este heroe?
+B3DE dos bytes por clase
+B3F1 cuatro bytes por monstruo
+B406 suma lo que haya alli
+B421 los 32 bits, en DE y HL
+B423 las potencias de diez
+B433 resta la potencia, de 32 bits
+B441 se ha pasado?
+B44B le devuelve la ultima
+B45C la cifra, ya en letra
+B478 y las otras cuatro, de 16 bits
+B488 la cifra
+B48F la ultima es 0
+B4B3 la ultima cifra sale siempre
+B4B8 un cero delante?
+B4C3 un espacio en su sitio
+B4CD y la letra
+B50D medio segundo
+B515 paginas 0 y 0x1F
+B522 sin parte alta
+B546 menos que el siguiente?
+B54F con 32 bits
+B556 los cambia de sitio: puntos...
+B580 ...y nombre
+B59A seis bytes por record
+B5A5 si ha cambiado algo, otra pasada
+B5E0 dieciocho letras por nombre
+B5E5 le pone un cero para poder escribirlo
+B5EB nombre en blanco: es el que se va a escribir
+B5F7 un espacio
+B60B y le devuelve su letra
+B61D nueve lineas mas abajo
+B628 seis bytes por record
+B731 espera a que se suelte
+B739 y a que se apriete otra

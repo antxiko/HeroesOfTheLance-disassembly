@@ -1,0 +1,46 @@
+B 0xA000 ===== BANCO 0x11: Goldmoon, Sturm =====
+D 0xBEFA 0xC000 libre  Hueco: 0xFF
+F 0xBEFA 16
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA06C heroe_0_1A_2  Goldmoon, dibujo 0x1A: 39 filas; de cada una, hueco, bytes y puntos (sigue)
+D 0xA06C 0xA234 heroe_0_1B  Goldmoon, dibujo 0x1B: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA06C 16
+D 0xA234 0xA391 heroe_0_1C  Goldmoon, dibujo 0x1C: 41 filas; de cada una, hueco, bytes y puntos
+F 0xA234 16
+D 0xA391 0xA512 heroe_0_1D  Goldmoon, dibujo 0x1D: 34 filas; de cada una, hueco, bytes y puntos
+F 0xA391 16
+D 0xA512 0xA6BC heroe_0_1E  Goldmoon, dibujo 0x1E: 44 filas; de cada una, hueco, bytes y puntos
+F 0xA512 16
+D 0xA6BC 0xA8A8 heroe_0_1F  Goldmoon, dibujo 0x1F: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA6BC 16
+D 0xA8A8 0xAA84 heroe_0_20  Goldmoon, dibujo 0x20: 45 filas; de cada una, hueco, bytes y puntos
+F 0xA8A8 16
+D 0xAA84 0xABFD heroe_0_24  Goldmoon, dibujo 0x24: 43 filas; de cada una, hueco, bytes y puntos
+F 0xAA84 16
+D 0xABFD 0xAD86 heroe_0_21  Goldmoon, dibujo 0x21: 44 filas; de cada una, hueco, bytes y puntos
+F 0xABFD 16
+D 0xAD86 0xAF05 heroe_0_22  Goldmoon, dibujo 0x22: 44 filas; de cada una, hueco, bytes y puntos
+F 0xAD86 16
+D 0xAF05 0xB06E heroe_0_23  Goldmoon, dibujo 0x23: 42 filas; de cada una, hueco, bytes y puntos
+F 0xAF05 16
+D 0xB06E 0xB210 heroe_0_10  Goldmoon, dibujo 0x10: 42 filas; de cada una, hueco, bytes y puntos
+F 0xB06E 16
+D 0xB210 0xB398 heroe_0_11  Goldmoon, dibujo 0x11: 45 filas; de cada una, hueco, bytes y puntos
+F 0xB210 16
+D 0xB398 0xB4E5 heroe_0_12  Goldmoon, dibujo 0x12: 44 filas; de cada una, hueco, bytes y puntos
+F 0xB398 16
+D 0xB4E5 0xB695 heroe_0_13  Goldmoon, dibujo 0x13: 44 filas; de cada una, hueco, bytes y puntos
+F 0xB4E5 16
+D 0xB695 0xB7A9 heroe_0_14  Goldmoon, dibujo 0x14: 43 filas; de cada una, hueco, bytes y puntos
+F 0xB695 16
+D 0xB7A9 0xB8CB heroe_0_15  Goldmoon, dibujo 0x15: 32 filas; de cada una, hueco, bytes y puntos
+F 0xB7A9 16
+D 0xB8CB 0xBA75 heroe_0_16  Goldmoon, dibujo 0x16: 44 filas; de cada una, hueco, bytes y puntos
+F 0xB8CB 16
+D 0xBA75 0xBBFE heroe_1_26  Sturm, dibujo 0x26: 46 filas; de cada una, hueco, bytes y puntos
+F 0xBA75 16
+D 0xBBFE 0xBD6E heroe_1_18  Sturm, dibujo 0x18: 46 filas; de cada una, hueco, bytes y puntos
+F 0xBBFE 16
+D 0xBD6E 0xBEFA heroe_1_19  Sturm, dibujo 0x19: 46 filas; de cada una, hueco, bytes y puntos
+F 0xBD6E 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,11 @@
+B 0x8000 ===== BANCO 4: sigue el decorado de las salas, y la tabla de piezas de decorado =====
+D 0x8704 0x8706 relleno_8704  Dos ceros
+D 0x9AA7 0x9AA9 relleno_9AA7  Dos ceros
+D 0x9B36 0x9B37 final_9B36  El cero del final de una lista
+D 0x9B3B 0x9B3C final_9B3B  El cero del final de una lista
+D 0x9BD0 0x9BD3 piezas_sin_uso_1  Una lista de una pieza que no usa ninguna sala
+D 0x9BD6 0x9BD9 piezas_sin_uso_2  Otra
+D 0x9C7B 0x9C7F resto_9C7B  Un resto, sin direccion en ninguna sala
+D 0x9C93 0x9C96 piezas_sin_uso_3  Otra lista de una pieza, sin sala
+D 0x9CDA 0x9CDF resto_9CDA  Un hueco que borrar y un cero, sin direccion en ninguna sala
+D 0x9C66 0x9C6A resto_9C66  Una pieza para poner encima, sin direccion en ninguna sala

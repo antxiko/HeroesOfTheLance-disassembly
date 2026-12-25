@@ -1,0 +1,754 @@
+B 0xA000 ===== BANCO 0x2F: el final de la musica, el teclado y el mando, las ordenes del VDP, las paletas, la cuenta del final y los records =====
+L 0xA9D4 letra  La tecla que se aprieta, ya con mayusculas; 0, ninguna. Con A = 0 solo mira ocho filas
+C 0xA9E2 fila por fila
+C 0xA9FA de fila y bit a letra
+C 0xAA12 SHIFT
+D 0xAA28 0xAA80 letras_teclado  Las letras de cada fila del teclado: ocho por fila, once filas
+F 0xAA28 8
+L 0xAA80 fila_teclado  Lee la fila A del teclado
+L 0xAA93 direccion  0, nada; 1 a 8, hacia donde, desde arriba y como el reloj
+C 0xAA93 los cursores
+C 0xAAA7 el teclado numerico: 8 y 2, 4 y 6, y las esquinas
+C 0xAAD4 el mando 1, y si no, el 2
+L 0xAADF de_mando
+L 0xAAEC de_bits
+D 0xAAF5 0xAB05 numericas_1  De la fila 9 del teclado (0 a 4 del numerico) a bits
+D 0xAB05 0xAB15 numericas_2  De la fila 10 (5 a 9 del numerico) a bits
+D 0xAB15 0xAB24 mando_a_direccion  De los cuatro bits del mando a direccion
+D 0xAB24 0xAB34 bits_a_direccion  De los cuatro bits de las teclas a direccion
+L 0xAB34 disparo  0 si se aprieta el espacio o el boton 1 de un mando
+L 0xAB50 boton_menu  0 si se aprieta RETURN o el boton 2 de un mando
+L 0xAB6C mando_1
+L 0xAB81 mando_2
+L 0xAB96 agua  Diez colores de la paleta, corridos un puesto cada vez: el agua de la cascada
+L 0xABD2 pagina_dibujo
+L 0xABD6 pagina_vista
+L 0xABF2 un_color_ya  Pone un color de la paleta en el VDP
+L 0xAC16 borra_pagina  Borra la pagina que se pinta: HMMV
+L 0xAC45 borra_todo  Borra las cuatro paginas: HMMV de 1.023 lineas
+L 0xAC48 rellena  HMMV con los once bytes de HL
+D 0xAC6B 0xAC75 orden_borra_todo  Desde (0, 0), 256 x 1.023
+D 0xAC75 0xAC7E orden_borra_pagina  256 x 212
+L 0xAC7E copia_ventana  YMMM o HMMM: el fondo limpio de la pagina 2
+L 0xACC4 corre_pantalla  HMMM con los trece bytes de HL
+L 0xACF4 rectangulo  LMMV
+L 0xAD15 copia_pagina  LMMM con TIMP: lo de color 0 no se copia
+L 0xAD46 linea  LINE
+D 0xAD67 0xAD97 espera_barrido  Espera al bit 7 del estado; no la llama nadie
+D 0xAD97 0xADB7 paleta_negra  Dieciseis negros
+L 0xADB7 paleta_de_golpe  Carga la paleta A y la pone
+L 0xADC0 un_color  Cambia el color A de la paleta cargada
+L 0xADCC carga_paleta  Copia la paleta A a 0xD212
+L 0xADE6 pon_paleta  A = 0, negra; otro, la cargada
+L 0xADF7 funde_paleta  A = 0, a negro; otro, desde el negro a la cargada. Primero un color, luego el otro
+C 0xAE16 ocho pasos de rojo, azul y verde
+C 0xAE22 el azul
+C 0xAE56 el rojo
+C 0xAE82 el verde
+L 0xAEB0 fp_paso  Espera un cuadro y la manda al VDP
+L 0xAEBE manda_paleta  C colores al VDP desde HL
+L 0xAED0 espera_cuadro  Espera a la interrupcion
+D 0xAEDB 0xAEF4 enciende_pantalla  R#1 con el bit 6; no la llama nadie
+D 0xAEF4 0xAF0D apaga_pantalla  R#1 sin el bit 6; no la llama nadie
+D 0xAF0D 0xAF29 tabla_paletas  Donde estan las catorce paletas
+F 0xAF0D w7
+D 0xAF29 0xB109 paletas  Quince paletas de 16 colores: rojo y azul en un byte, verde en el otro
+F 0xAF29 w16
+L 0xB109 final  La cuenta de puntos, el letrero que toque, los records y el nombre
+C 0xB109 a negro
+C 0xB118 la puerta de las ruinas, de fondo
+C 0xB12D ocho filas
+C 0xB13C cada heroe: experiencia y objetos
+C 0xB172 vivo: 2.000 mas
+C 0xB1C4 las tres sumas
+C 0xB202 los Discos de Mishakal los lleva alguien?
+C 0xB20B si: la musica del final bueno
+C 0xB255 no: si Khisanth ha muerto, el letrero de los discos olvidados; si no, el de perder
+C 0xB279 entra en la tabla?
+C 0xB2B1 se acabo: hay que apagar el ordenador
+L 0xB2C4 fi_entra  Entra en la tabla, en el sitio del ultimo
+C 0xB330 el nombre, de 18 letras como mucho
+C 0xB340 y a la RAM de pila
+L 0xB2B3 baja_linea  Nueve lineas mas abajo
+L 0xB2BB cuatro_bytes  Copia el total a 0xD6BC
+L 0xB366 puntos_de  Lo que vale el heroe A: sus objetos, en 0xD6D2, y su experiencia, en 0xD6D0
+C 0xB377 los objetos, uno a uno
+C 0xB38C los Discos valen 10.000
+C 0xB398 el objeto 0x13 vale 5.000
+C 0xB3A1 y los demas, segun la tabla de B8CF
+C 0xB3C6 cada monstruo que mato el, segun su clase
+C 0xB3F8 mas la experiencia de los de paso
+L 0xB40B cifras  Escribe un numero de 32 bits con seis cifras, sin ceros delante
+C 0xB42B las dos primeras, con restas de 32 bits
+L 0xB4FB fi_espera
+L 0xB503 fi_aparece
+L 0xB511 fi_llama0  Llama a la rutina IX del banco 0
+L 0xB51C fi_un_numero  Escribe HL
+D 0xB4E9 0xB4FB potencias  100.000 y 10.000 en 32 bits, y 1.000, 100, 10 y 1 en 16
+F 0xB4E9 w9
+L 0xB528 records  Ordena la tabla y la pinta
+C 0xB532 cuatro parejas de vecinos: cambia las que esten al reves
+C 0xB5D0 los cinco: nombre y puntos
+L 0xB630 records_principio  La tabla al empezar la partida: espera una tecla
+D 0xB641 0xB720 pregunta_manual  La pregunta del manual, saltada por el `jp B720` de B63E: «What is the ... of ...?». Ese salto ocupa los tres primeros bytes de lo que seria un `ld ix,4025`; aqui sigue el cuarto
+F 0xB641 16
+L 0xB720 rp_sigue  Quita el letrero y ya no vuelve a salir
+L 0xB72D pide_nombre  Lee letras del teclado, C como mucho, con marcha atras
+D 0xB782 0xB8A2 respuesta_manual  La respuesta y el menu de los autores: «9» o «ex» valen siempre; «ex» abre el selector de sala: a los lados cambia, SHIFT mas deprisa, el espacio va, M hace inmortal y S quita el sonido. No lo llama nadie, por el mismo salto
+F 0xB782 16
+D 0xB8A2 0xB8AB texto_cor  «(Cor# 1»: columna 5, linea 0x28
+D 0xB8AB 0xB8BA texto_inmortal  «Immortalized»
+D 0xB8BA 0xB8C6 texto_callado  «Sound off»
+D 0xB8C6 0xB8CF textos_final  Los nueve textos del final, por su numero
+D 0xB8CF 0xB922 valor_objetos  Los puntos que vale cada objeto, por orden de ficha
+F 0xB8CF 16
+D 0xB922 0xB93A experiencia  La que da cada clase de monstruo, de la 0 a la 11
+F 0xB922 w12
+D 0xB93A 0xB94A tabla_nombres  Donde esta el numero de texto de cada heroe
+F 0xB93A w8
+D 0xB94A 0xB952 nombres_cortos  Los ocho nombres cortos
+D 0xB952 0xB953 texto_records  «HIGH SCORES»
+D 0xB953 0xB9D3 respuestas  Las 64 respuestas del manual, de dos cifras; «X», una sola cifra. Ocho heroes por ocho preguntas
+F 0xB953 16
+D 0xB9D3 0xBA3A textos_pregunta  Los numeros de texto de la pregunta: las siete caracteristicas, los conjuros y los heroes
+F 0xB9D3 14,w16
+D 0xBA3A 0xC000 libre  Hueco: 1.478 bytes a cero
+F 0xBA3A 16
+C 0xA9D7 el bit 0, fila 0
+C 0xA9DA B, 11 filas; C, 8 bits
+C 0xA9DE con A = 0, sin el teclado numerico
+C 0xA9E8 un cero es una tecla apretada
+C 0xA9EC el bit siguiente
+C 0xA9F2 la fila siguiente
+C 0xA9F7 ninguna
+C 0xA9FC fila x 8
+C 0xAA04 mas el bit
+C 0xAA10 no es una letra
+C 0xAA17 la fila de SHIFT
+C 0xAA20 suelta: en minuscula
+C 0xAA22 a mayuscula
+C 0xAA82 solo hay once filas
+C 0xAA84 el puerto 0xAA elige la fila
+C 0xAA88 sin tocar los otros cuatro bits
+C 0xAA8F y el 0xA9 la lee
+C 0xAA9E los apretados, a uno
+C 0xAAA4 hay cursores
+C 0xAAB0 los apretados, a uno
+C 0xAAC3 lo mismo con la otra fila
+C 0xAACE las dos filas, juntas
+C 0xAAD3 hay teclado numerico
+C 0xAADB hay mando 1
+C 0xAAE1 el mando tambien va al reves
+C 0xAB3D el espacio
+C 0xAB45 boton 1 del mando 1
+C 0xAB4D boton 1 del mando 2
+C 0xAB59 RETURN
+C 0xAB61 boton 2 del mando 1
+C 0xAB69 boton 2 del mando 2
+C 0xAB6C el registro 15 del PSG elige el mando
+C 0xAB73 bit 6 a cero: el mando 1
+C 0xAB79 y el 14 lo lee
+C 0xAB88 bits 4 y 6: el mando 2
+C 0xAB99 de 0 a 9
+C 0xABA1 el primer color que gira, el 6
+C 0xABA3 la paleta de la cascada, desde su color 6
+C 0xABAF rojo y azul
+C 0xABB9 el rojo
+C 0xABBD el verde
+C 0xABC8 del 6 al 15, y vuelta
+C 0xABD7 que acabe la orden que haya
+C 0xABDB dos bits: cuatro paginas
+C 0xABE3 R#2 = pagina x 32 + 31
+C 0xABF3 el color
+C 0xAC08 y el puerto de la paleta
+C 0xAC0F rojo por arriba y azul por abajo
+C 0xAC12 y el verde
+C 0xAC22 desde R#36, de uno en uno
+C 0xAC34 el sitio, menos la pagina
+C 0xAC3D el tamaño, el color y la direccion
+C 0xAC3F HMMV: rellena a toda velocidad
+C 0xAC51 desde R#36, de uno en uno
+C 0xAC63 los diez registros
+C 0xAC65 HMMV
+C 0xAC82 desde R#34
+C 0xAC94 seis registros: linea de origen, destino y pagina
+C 0xACB9 YMMM: copia hacia arriba o abajo hasta el borde
+C 0xACC8 desde R#32
+C 0xACDA doce registros
+C 0xACE9 HMMM: copia a bytes
+C 0xACF8 desde R#36
+C 0xAD0D la operacion logica viene en los datos
+C 0xAD0F LMMV: rellena punto a punto
+C 0xAD19 desde R#32
+C 0xAD2B doce registros
+C 0xAD3B LMMM con TIMP
+C 0xAD4A desde R#36
+C 0xAD61 LINE
+C 0xADC0 dos bytes por color
+C 0xADC8 rojo y azul
+C 0xADCA y el verde
+C 0xADEA la cargada
+C 0xADF1 los 16 colores
+C 0xADF8 a negro?
+C 0xAE03 empieza en negro
+C 0xAE12 empieza en la de ahora
+C 0xAE14 y baja desde 7
+C 0xAE2A el azul que se quiere
+C 0xAE2C pero no mas del tope de este paso
+C 0xAE35 y el rojo, como estaba
+C 0xAE4E el tope, en los bits altos
+C 0xAE5E el rojo que se quiere
+C 0xAE69 y el azul, como estaba
+C 0xAE8A el verde que se quiere
+C 0xAE9D aclarando u oscureciendo?
+C 0xAEA1 un paso menos
+C 0xAEA8 un paso mas
+C 0xAEB8 los 16 colores
+C 0xAEC2 desde el color 0
+C 0xAEC4 R#16
+C 0xAECA dos bytes por color
+C 0xB115 en la columna 4, linea 0
+C 0xB11B los totales, resaltados
+C 0xB14C su nombre, sin mover la linea
+C 0xB156 el puesto en la lista es el numero de heroe
+C 0xB16D experiencia y objetos
+C 0xB186 32 bits
+C 0xB1A9 32 bits
+C 0xB1D8 `Total Points`
+C 0xB1F4 `Game Points`
+C 0xB217 la musica siguiente a la de la guarida
+C 0xB24D «CONGRATULATIONS!», en grande
+C 0xB274 un segundo
+C 0xB28F menos que los puntos del quinto?
+C 0xB29B con 32 bits
+C 0xB2B7 nueve lineas
+C 0xB2C1 cuatro bytes
+C 0xB2D4 cambia de pagina
+C 0xB2F2 su hueco en los nombres
+C 0xB2F8 dieciocho espacios
+C 0xB337 hasta el RETURN
+C 0xB341 A = 0: guardar
+C 0xB393 10.000
+C 0xB39C 5.000
+C 0xB3A2 menos de 256
+C 0xB3B1 siete bytes por objeto
+C 0xB3C7 los de paso van aparte
+C 0xB3CE el estado
+C 0xB3D0 muerto?
+C 0xB3D8 lo mato este heroe?
+C 0xB3DE dos bytes por clase
+C 0xB3F1 cuatro bytes por monstruo
+C 0xB406 suma lo que haya alli
+C 0xB421 los 32 bits, en DE y HL
+C 0xB423 las potencias de diez
+C 0xB433 resta la potencia, de 32 bits
+C 0xB441 se ha pasado?
+C 0xB44B le devuelve la ultima
+C 0xB45C la cifra, ya en letra
+C 0xB478 y las otras cuatro, de 16 bits
+C 0xB488 la cifra
+C 0xB48F la ultima es 0
+C 0xB4B3 la ultima cifra sale siempre
+C 0xB4B8 un cero delante?
+C 0xB4C3 un espacio en su sitio
+C 0xB4CD y la letra
+C 0xB50D medio segundo
+C 0xB515 paginas 0 y 0x1F
+C 0xB522 sin parte alta
+C 0xB546 menos que el siguiente?
+C 0xB54F con 32 bits
+C 0xB556 los cambia de sitio: puntos...
+C 0xB580 ...y nombre
+C 0xB59A seis bytes por record
+C 0xB5A5 si ha cambiado algo, otra pasada
+C 0xB5E0 dieciocho letras por nombre
+C 0xB5E5 le pone un cero para poder escribirlo
+C 0xB5EB nombre en blanco: es el que se va a escribir
+C 0xB5F7 un espacio
+C 0xB60B y le devuelve su letra
+C 0xB61D nueve lineas mas abajo
+C 0xB628 seis bytes por record
+C 0xB731 espera a que se suelte
+C 0xB739 y a que se apriete otra
+# --- DATOS (tools/datos.py) ---
+D 0xA000 0xA115 musica_7_ritmo_2  Musica 7, el ritmo, en el formato del FM-PAC (sigue)
+D 0xA115 0xA3FC musica_7_voz_3  Musica 7, voz 3, en el formato del FM-PAC
+F 0xA115 16
+D 0xA3FC 0xA6E3 musica_7_voz_4  Musica 7, voz 4, en el formato del FM-PAC
+F 0xA3FC 16
+D 0xA6E3 0xA926 musica_7_voz_1  Musica 7, voz 1, en el formato del FM-PAC
+F 0xA6E3 16
+D 0xA926 0xA989 musica_7_voz_5  Musica 7, voz 5, en el formato del FM-PAC
+F 0xA926 16
+D 0xA989 0xA9D4 musica_7_voz_2  Musica 7, voz 2, en el formato del FM-PAC
+F 0xA989 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa9d4 guarda los registros que va a usar
+C 0xa9e0 9 veces
+C 0xa9e5 Lee la fila A del teclado
+C 0xa9e9 a: de fila y bit a letra
+C 0xa9f0 a: fila por fila
+C 0xa9f5 a: fila por fila
+C 0xaa09 Las letras de cada fila del teclado
+C 0xaa0d el dato de esa tabla
+C 0xaa19 Lee la fila A del teclado
+C 0xaa24 y los deja como estaban
+C 0xaa95 Lee la fila A del teclado
+C 0xaa9b 4 bits a la derecha
+C 0xaaa5 la fila 9
+C 0xaaad 4 bits a la derecha
+C 0xaab2 De la fila 9 del teclado
+C 0xaab9 el dato de esa tabla
+C 0xaabb la fila 10
+C 0xaabd Lee la fila A del teclado
+C 0xaac5 De la fila 10
+C 0xaae3 De los cuatro bits del mando a direccion
+C 0xaaea el dato de esa tabla
+C 0xaaef De los cuatro bits de las teclas a direccion
+C 0xaaf3 el dato de esa tabla
+C 0xab34 la fila 8
+C 0xab36 Lee la fila A del teclado
+C 0xab50 la fila 7
+C 0xab52 Lee la fila A del teclado
+C 0xab96 por que paso va el agua de la cascada
+C 0xabaa 10 veces
+C 0xabb8 4 bits a la derecha
+C 0xabc2 Pone un color de la paleta en el VDP
+C 0xabcf otra vuelta
+C 0xabd2 la pagina en la que se pinta
+C 0xabdd la pagina que se ve
+C 0xabe2 3 bits a la derecha
+C 0xabe6 R#2
+C 0xabe8 que la interrupcion no se cuele entre las dos escrituras
+C 0xabeb el bit 7 dice que es un registro
+C 0xabed D es el numero
+C 0xabee escrito el registro del VDP
+C 0xabf5 Espera a que el VDP acabe
+C 0xabf8 el puerto del VDP, el de leer
+C 0xabfb el puerto de los registros
+C 0xabfe R#16
+C 0xac00 que la interrupcion no se cuele entre las dos escrituras
+C 0xac03 el bit 7 dice que es un registro
+C 0xac05 D es el numero
+C 0xac06 escrito el registro del VDP
+C 0xac0e 4 bits a la derecha
+C 0xac16 256 x 212
+C 0xac19 Espera a que el VDP acabe
+C 0xac1c el puerto del VDP, el de leer
+C 0xac1f el puerto de los registros
+C 0xac27 R#17
+C 0xac2b el bit 7 dice que es un registro
+C 0xac2d D es el numero
+C 0xac2e escrito el registro del VDP
+C 0xac32 3 bytes
+C 0xac36 la pagina en la que se pinta
+C 0xac3b 6 bytes
+C 0xac45 Desde
+C 0xac48 Espera a que el VDP acabe
+C 0xac4b el puerto del VDP, el de leer
+C 0xac4e el puerto de los registros
+C 0xac56 R#17
+C 0xac5a el bit 7 dice que es un registro
+C 0xac5c D es el numero
+C 0xac5d escrito el registro del VDP
+C 0xac61 10 bytes
+C 0xac7e Espera a que el VDP acabe
+C 0xac87 R#17
+C 0xac8b el bit 7 dice que es un registro
+C 0xac8d D es el numero
+C 0xac8e escrito el registro del VDP
+C 0xac92 6 bytes
+C 0xac98 R#42
+C 0xac9d el bit 7 dice que es un registro
+C 0xac9f D es el numero
+C 0xaca0 escrito el registro del VDP
+C 0xaca3 el registro siguiente
+C 0xaca7 el bit 7 dice que es un registro
+C 0xaca9 D es el numero
+C 0xacaa escrito el registro del VDP
+C 0xacad el registro siguiente
+C 0xacae el registro siguiente
+C 0xacb2 el bit 7 dice que es un registro
+C 0xacb4 D es el numero
+C 0xacb5 escrito el registro del VDP
+C 0xacb8 el registro siguiente
+C 0xacbd el bit 7 dice que es un registro
+C 0xacbf D es el numero
+C 0xacc0 escrito el registro del VDP
+C 0xacc4 Espera a que el VDP acabe
+C 0xaccd R#17
+C 0xacd1 el bit 7 dice que es un registro
+C 0xacd3 D es el numero
+C 0xacd4 escrito el registro del VDP
+C 0xacd8 12 bytes
+C 0xacde R#45
+C 0xace3 el bit 7 dice que es un registro
+C 0xace5 D es el numero
+C 0xace6 escrito el registro del VDP
+C 0xace8 el registro siguiente
+C 0xaced el bit 7 dice que es un registro
+C 0xacef D es el numero
+C 0xacf0 escrito el registro del VDP
+C 0xacf4 Espera a que el VDP acabe
+C 0xacfd R#17
+C 0xad01 el bit 7 dice que es un registro
+C 0xad03 D es el numero
+C 0xad04 escrito el registro del VDP
+C 0xad08 10 bytes
+C 0xad15 Espera a que el VDP acabe
+C 0xad1e R#17
+C 0xad22 el bit 7 dice que es un registro
+C 0xad24 D es el numero
+C 0xad25 escrito el registro del VDP
+C 0xad29 12 bytes
+C 0xad2f R#45
+C 0xad31 el valor: 0x00
+C 0xad35 el bit 7 dice que es un registro
+C 0xad37 D es el numero
+C 0xad38 escrito el registro del VDP
+C 0xad3a el registro siguiente
+C 0xad3f el bit 7 dice que es un registro
+C 0xad41 D es el numero
+C 0xad42 escrito el registro del VDP
+C 0xad46 Espera a que el VDP acabe
+C 0xad4f R#17
+C 0xad53 el bit 7 dice que es un registro
+C 0xad55 D es el numero
+C 0xad56 escrito el registro del VDP
+C 0xad5a 10 bytes
+C 0xadb7 Copia la paleta A a 0xD212
+C 0xadbc A = 0, negra
+C 0xadc1 la paleta a la que se va
+C 0xadd0 Donde estan las catorce paletas
+C 0xadd5 su ficha
+C 0xadd7 donde esta la paleta
+C 0xaddd la paleta a la que se va
+C 0xade0 32 bytes
+C 0xade6 la paleta a la que se va
+C 0xadec Dieciseis negros
+C 0xadf3 C colores al VDP desde HL
+C 0xadfa Dieciseis negros
+C 0xadfd la paleta de ahora
+C 0xae00 32 bytes
+C 0xae07 a: ocho pasos de rojo, azul y verde
+C 0xae09 la paleta a la que se va
+C 0xae0c la paleta de ahora
+C 0xae0f 32 bytes
+C 0xae18 16 veces
+C 0xae1a la paleta a la que se va
+C 0xae1e la paleta de ahora
+C 0xae23 la que se quiere
+C 0xae30 la de ahora
+C 0xae36 la de ahora
+C 0xae3d a: el azul
+C 0xae3f Espera un cuadro y la manda al VDP
+C 0xae44 16 veces
+C 0xae46 la paleta a la que se va
+C 0xae4a la paleta de ahora
+C 0xae57 la que se quiere
+C 0xae64 la de ahora
+C 0xae6a la de ahora
+C 0xae71 a: el rojo
+C 0xae73 Espera un cuadro y la manda al VDP
+C 0xae78 16 veces
+C 0xae7a su segundo byte
+C 0xae7e su segundo byte
+C 0xae83 la que se quiere
+C 0xae90 la de ahora
+C 0xae97 a: el verde
+C 0xae99 Espera un cuadro y la manda al VDP
+C 0xae9f a: un paso mas
+C 0xaea4 otra vuelta
+C 0xaeac otra vuelta
+C 0xaeb0 Espera a la interrupcion
+C 0xaeb3 la paleta de ahora
+C 0xaeba C colores al VDP desde HL
+C 0xaebe que la interrupcion no se cuele entre las dos escrituras
+C 0xaed0 a cero
+C 0xaed1 1: ha pasado un cuadro
+C 0xaed4 1: ha pasado un cuadro
+C 0xaed8 otra vuelta
+C 0xb10a A = 0, a negro
+C 0xb10d Orden 4
+C 0xb110 Borra la pagina que se pinta
+C 0xb11d 1: total resaltado
+C 0xb120 blanco
+C 0xb122 el color del texto
+C 0xb125 «Puntos de experiencia»
+C 0xb128 Escribe el texto cuyo numero hay en
+C 0xb130 los puntos, de 32 bits
+C 0xb133 su parte alta
+C 0xb136 los del grupo vivo
+C 0xb139 su parte alta
+C 0xb140 dos bytes por entrada
+C 0xb144 Donde esta el numero de texto de cada heroe
+C 0xb14a una palabra, a DE
+C 0xb14b la palabra que habia en la tabla
+C 0xb151 la columna del texto
+C 0xb15a Lo que vale el heroe A
+C 0xb15e como esta cada heroe: 0, bien; 0x80, muerto; 0xFF, perdido
+C 0xb166 la experiencia del heroe
+C 0xb169 lo que valen sus objetos
+C 0xb179 los puntos, de 32 bits
+C 0xb17d los puntos, de 32 bits
+C 0xb180 su parte alta
+C 0xb188 su parte alta
+C 0xb18f la experiencia del heroe
+C 0xb192 lo que valen sus objetos
+C 0xb19c los del grupo vivo
+C 0xb1a0 los del grupo vivo
+C 0xb1a3 su parte alta
+C 0xb1ab su parte alta
+C 0xb1b1 la columna del texto
+C 0xb1b4 Escribe HL
+C 0xb1b7 Nueve lineas mas abajo
+C 0xb1bc la columna del texto
+C 0xb1c1 a: cada heroe: experiencia y objetos
+C 0xb1c7 «Total»
+C 0xb1ca Escribe el texto cuyo numero hay en
+C 0xb1cf la columna del texto
+C 0xb1d2 los del grupo vivo
+C 0xb1d5 Copia el total a 0xD6BC
+C 0xb1db Nueve lineas mas abajo
+C 0xb1e0 la columna del texto
+C 0xb1e3 «Puntos del juego»
+C 0xb1e6 Escribe el texto cuyo numero hay en
+C 0xb1eb la columna del texto
+C 0xb1ee los puntos, de 32 bits
+C 0xb1f1 Copia el total a 0xD6BC
+C 0xb1f7 Nueve lineas mas abajo
+C 0xb1fa Nueve lineas mas abajo
+C 0xb1ff la columna del texto
+C 0xb205 objeto 0x52: la sala
+C 0xb20d «¡Enhorabuena! / Has recuperado los / Discos de Mishakal»
+C 0xb210 Escribe el texto cuyo numero hay en
+C 0xb213 la musica que toca
+C 0xb216 uno mas
+C 0xb218 La musica de la fase A
+C 0xb21b 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb21e que la interrupcion cambie de pagina
+C 0xb220 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb223 la paleta 13
+C 0xb225 Copia la paleta A a 0xD212
+C 0xb22b b00:4010: Espera el disparo o ESC
+C 0xb22f Llama a la rutina IX del banco 0
+C 0xb232 negro
+C 0xb233 el color del texto
+C 0xb236 A = 0, a negro
+C 0xb23e 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb241 que la interrupcion cambie de pagina
+C 0xb243 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb246 b00:4016: Abre el pergamino en la pagina que se ve
+C 0xb24a Llama a la rutina IX del banco 0
+C 0xb250 Escribe el texto cuyo numero hay en
+C 0xb253 a: entra en la tabla
+C 0xb258 1: Khisanth ha muerto
+C 0xb25b Khisanth vive?
+C 0xb25c Khisanth vive: si
+C 0xb25e «Khisanth ha muerto. Pero / te has dejado su tesoro, / los Discos de Mi»
+C 0xb261 Escribe el texto cuyo numero hay en
+C 0xb264 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb267 que la interrupcion cambie de pagina
+C 0xb269 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb26c la paleta 13
+C 0xb26e Copia la paleta A a 0xD212
+C 0xb27d Llama a la rutina IX del banco 0
+C 0xb280 la tabla de records
+C 0xb284 los puntos del ultimo de la tabla
+C 0xb28a los puntos, de 32 bits
+C 0xb291 su parte alta
+C 0xb297 su parte alta
+C 0xb29d Entra en la tabla, en el sitio del ultimo
+C 0xb29f 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb2a2 la otra pagina
+C 0xb2a4 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb2a7 «FIN.»
+C 0xb2aa Escribe el texto cuyo numero hay en
+C 0xb2ad a cero
+C 0xb2ae 1: total resaltado
+C 0xb2b3 la linea del texto
+C 0xb2bb el numero a pintar, de 32 bits
+C 0xb2be 4 bytes
+C 0xb2c7 A = 0, a negro
+C 0xb2d1 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb2d6 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb2d9 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb2dc la otra pagina
+C 0xb2de 0: cambiar de pagina; 1: la pagina que se pinta
+C 0xb2e1 la pagina en la que se pinta
+C 0xb2e4 1 por 2, y al reves
+C 0xb2e6 la pagina en la que se pinta
+C 0xb2e9 que nombre es el suyo
+C 0xb2ef sus nombres
+C 0xb2f6 17 veces
+C 0xb2fc otra vuelta
+C 0xb2fe los puntos, de 32 bits
+C 0xb301 los puntos del ultimo de la tabla
+C 0xb307 su parte alta
+C 0xb30a su parte alta
+C 0xb310 Borra la pagina que se pinta
+C 0xb313 Ordena la tabla y la pinta
+C 0xb316 «ESCRIBE TU NOMBRE ARRIBA»
+C 0xb319 Escribe el texto cuyo numero hay en
+C 0xb31e la columna del texto
+C 0xb321 la linea del nombre nuevo
+C 0xb324 la linea del texto
+C 0xb327 018 letras como mucho
+C 0xb32a Lee letras del teclado, C como mucho, con marcha atras
+C 0xb32d donde va el nombre nuevo
+C 0xb339 a: y a la RAM de pila
+C 0xb33e otra vuelta
+C 0xb344 el del fondo del pergamino
+C 0xb346 el color del texto
+C 0xb349 «ESCRIBE TU NOMBRE ARRIBA»
+C 0xb34c Escribe el texto cuyo numero hay en
+C 0xb34f negro
+C 0xb350 el color del texto
+C 0xb355 la columna del texto
+C 0xb35a la linea del texto
+C 0xb35d «FIN.»
+C 0xb360 Escribe el texto cuyo numero hay en
+C 0xb363 a: se acabo: hay que apagar el ordenador
+C 0xb367 el baculo de Magius
+C 0xb368 que objeto se mira
+C 0xb36d lo que valen sus objetos
+C 0xb370 los objetos: siete bytes cada uno
+C 0xb374 Los puntos que vale cada objeto, por orden de ficha
+C 0xb37b los objetos se acaban aqui?
+C 0xb37d los objetos se acaban aqui: si
+C 0xb37f la sala
+C 0xb389 la casilla o el dueño
+C 0xb391 a: el objeto 0x13 vale 5.000
+C 0xb39a a: y los demas, segun la tabla de B8CF
+C 0xb3a5 lo que valen sus objetos
+C 0xb3aa lo que valen sus objetos
+C 0xb3ad que objeto se mira
+C 0xb3b0 uno mas
+C 0xb3b7 a: los objetos, uno a uno
+C 0xb3bd la experiencia del heroe
+C 0xb3c0 los 102 monstruos: vida, casilla, estado y cuenta
+C 0xb3c9 a: mas la experiencia de los de paso
+C 0xb3cb el estado
+C 0xb3d5 la casilla
+C 0xb3db De que clase es el monstruo A de los 102
+C 0xb3e2 La que da cada clase de monstruo, de la 0 a la 11
+C 0xb3e8 una palabra, a BC
+C 0xb3e9 la experiencia del heroe
+C 0xb3ed la experiencia del heroe
+C 0xb3f6 a: cada monstruo que mato el, segun su clase
+C 0xb3fc la experiencia de cada heroe
+C 0xb402 una palabra, a DE
+C 0xb403 la experiencia del heroe
+C 0xb407 la experiencia del heroe
+C 0xb40b guarda los registros que va a usar
+C 0xb413 sus seis cifras
+C 0xb417 el numero a pintar, de 32 bits
+C 0xb41c una palabra, a BC
+C 0xb420 una palabra, a DE
+C 0xb437 la potencia de diez
+C 0xb443 a: las dos primeras, con restas de 32 bits
+C 0xb44d la potencia de diez
+C 0xb45e la cifra
+C 0xb464 otra vuelta
+C 0xb471 la potencia de diez
+C 0xb47d otra vuelta
+C 0xb480 la potencia de diez
+C 0xb48a la cifra
+C 0xb495 otra vuelta
+C 0xb497 el color del texto
+C 0xb49b 1: total resaltado
+C 0xb4a1 blanco
+C 0xb4a3 el color del texto
+C 0xb4a6 a cero
+C 0xb4a7 1: ya ha salido una cifra
+C 0xb4aa sus seis cifras
+C 0xb4ad 6 veces
+C 0xb4bc 1: ya ha salido una cifra
+C 0xb4c9 1: ya ha salido una cifra
+C 0xb4d0 la columna del texto
+C 0xb4d4 la columna del texto
+C 0xb4da otra vuelta
+C 0xb4dd el color del texto
+C 0xb4e0 y los deja como estaban
+C 0xb4fb b00:4013: Espera A cuadros
+C 0xb4ff Llama a la rutina IX del banco 0
+C 0xb505 A = 0, a negro
+C 0xb508 Borra la pagina que se pinta
+C 0xb519 Llama a HL con la pagina D en 0x4000 y la E en 0x8000, y deja las de antes
+C 0xb51c el numero a pintar, de 32 bits
+C 0xb525 Escribe un numero de 32 bits con seis cifras, sin ceros delante
+C 0xb528 la tabla de records
+C 0xb52c a cero
+C 0xb52d 1: ha cambiado algo de sitio
+C 0xb533 los puntos
+C 0xb539 su parte alta
+C 0xb53f los del siguiente
+C 0xb549 su parte alta
+C 0xb551 a: seis bytes por record
+C 0xb553 los puntos
+C 0xb559 los puntos
+C 0xb55f los del siguiente
+C 0xb565 su parte alta
+C 0xb56b su parte alta
+C 0xb571 su parte alta
+C 0xb577 su parte alta
+C 0xb57d su nombre
+C 0xb583 que nombre
+C 0xb589 que nombre
+C 0xb58f su nombre
+C 0xb597 1: ha cambiado algo de sitio
+C 0xb5a0 a: cuatro parejas de vecinos: cambia las que esten al reves
+C 0xb5a2 1: ha cambiado algo de sitio
+C 0xb5a7 Ordena la tabla y la pinta
+C 0xb5aa b00:4016: Abre el pergamino en la pagina que se ve
+C 0xb5ae Llama a la rutina IX del banco 0
+C 0xb5b1 verde
+C 0xb5b3 el color del texto
+C 0xb5b6 «RÉCORDS»
+C 0xb5b9 Escribe el texto cuyo numero hay en
+C 0xb5bc negro
+C 0xb5bd el color del texto
+C 0xb5c2 la columna del texto
+C 0xb5c7 la linea del texto
+C 0xb5ca la tabla de records
+C 0xb5ce 5 veces
+C 0xb5d1 que nombre
+C 0xb5d9 sus nombres
+C 0xb5ee donde va el nombre nuevo
+C 0xb5f1 la linea del texto
+C 0xb5f4 la linea del nombre nuevo
+C 0xb5fa Escribe la letra A
+C 0xb5fe la columna del texto
+C 0xb602 la columna del texto
+C 0xb606 Letra a letra
+C 0xb60e el numero a pintar, de 32 bits
+C 0xb611 4 bytes
+C 0xb616 Escribe un numero de 32 bits con seis cifras, sin ceros delante
+C 0xb619 la linea del texto
+C 0xb622 la columna del texto
+C 0xb62d a: los cinco: nombre y puntos
+C 0xb631 Carga la paleta A y la pone
+C 0xb634 Ordena la tabla y la pinta
+C 0xb637 b00:4010: Espera el disparo o ESC
+C 0xb63b Llama a la rutina IX del banco 0
+C 0xb63e Quita el letrero y ya no vuelve a salir
+C 0xb720 b00:4019: Quita el pergamino y vuelve a pintar
+C 0xb724 Llama a la rutina IX del banco 0
+C 0xb729 1: ya se ha pasado la tabla del principio
+C 0xb72d bufer de 16 bytes: ordenes del VDP y musica
+C 0xb733 La tecla que se aprieta, ya con mayusculas
+C 0xb737 a: espera a que se suelte
+C 0xb73b La tecla que se aprieta, ya con mayusculas
+C 0xb73f a: y a que se apriete otra
+C 0xb74c a: espera a que se suelte
+C 0xb751 a: espera a que se suelte
+C 0xb755 a: espera a que se suelte
+C 0xb75b Escribe la letra A
+C 0xb761 la columna del texto
+C 0xb764 uno mas
+C 0xb765 a: espera a que se suelte
+C 0xb769 a: espera a que se suelte
+C 0xb76b la columna del texto
+C 0xb76e uno menos
+C 0xb771 Borra el hueco de una letra
+C 0xb77b a: espera a que se suelte

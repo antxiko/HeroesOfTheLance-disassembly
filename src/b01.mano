@@ -1,0 +1,388 @@
+B 0x6000 ===== BANCO 1: el heroe, sus golpes y disparos, los monstruos, los objetos y proyectiles, las trampas, la muerte y el menu =====
+D 0x6000 0x6002 corte  El resto del `ld a,(D37C)` que empieza en b00:5FFF
+6002 Raistlin no corre
+6018 disparo, andando
+6026 con pelea se para, para poder pegar
+6032 Raistlin, en vez de disparar, salta
+6050 el dibujo siguiente, y cada dos una casilla
+60A9 corriendo, el disparo es saltar
+60DA corriendo, una casilla en cada paso
+L 0x60FA mh_salta  3: salta; una casilla por paso, lo que dure la lista de dibujos
+6123 los dibujos de su salto
+6134 0xFF: ya esta en el suelo
+L 0x614F mh_cae  4: cae por la sima
+615B el efecto de caer
+616D ocho lineas mas abajo
+617C ha caido: perdido, con todo lo que llevaba
+61A5 los demas avanzan un puesto
+61B3 el siguiente aparece en el borde: cuatro casillas atras hasta que no pise sima
+L 0x61EF mh_dispara  5: dispara, lanza o tira
+6210 tiene con que?
+622D se agacha con el
+6270 el primer dibujo
+62B3 no hay ya uno en el aire?
+62C3 y mirando hacia donde apunta
+62FB suelta el proyectil
+L 0x637E mh_pega  6: pega
+63AD al soltar el disparo, deja de pegar
+63C7 que golpe: arriba y al lado, alto; al lado, medio; abajo y al lado, bajo
+6411 ya esta elegido
+6440 1: hacia delante
+6454 2: al reves, retrocede sin darse la vuelta
+6477 el dibujo siguiente del golpe
+6494 y cuando acaban, el golpe
+L 0x649C mh_agachado  7: agachado mientras apriete abajo
+L 0x64C0 mh_fin  D = 0xFF: ya ha dado el paso; si no, vuelve a mirarlo con el estado nuevo
+L 0x64D1 busca_lanza  Se coloca en el dibujo de lanzar
+L 0x64E6 busca_recoge  Se coloca en el de recoger
+L 0x64FB dibujo_disparo  El dibujo que toca del disparo, en A
+L 0x6516 da_el_golpe  El golpe llega: mira a cual de los once monstruos en marcha le da
+652C por golpe y por lado: casillas por delante y altura
+6552 los once sitios
+6574 vivo
+6593 el golpe cae entre su casilla y su casilla mas el ancho
+65B0 y a una altura a la que llega: por encima de su cabeza no da
+65B3 la espada de Caramon no hace nada a un Wraith ni a un Spectral minion
+65CE el efecto del golpe al aire
+65DC el numero que hay que sacar: el del monstruo...
+65E1 y el del heroe
+65EA un dado de 20; de 30 si esta parado por un conjuro
+65F4 la marca de sangre
+6631 el efecto del golpe
+663E el daño: los numeros del heroe
+6644 una tirada...
+664A mas lo fijo, mas lo que añadan los objetos
+6652 se queda sin vida?
+666F parado por la pocion roja y con Charm como ultimo conjuro: el golpe lo despierta
+668B el siguiente golpe, desde el principio
+L 0x66BF dibujo_golpe  El dibujo que toca del golpe, en A
+L 0x66E3 deja_golpe  Se acabo el golpe
+L 0x66EB suelta_proyectil  Pone en marcha el objeto libre A: sale de la mano del heroe
+674E donde cae: cinco casillas por cada numero de su alcance
+L 0x6789 puede_disparar  A = 0 si el que va delante no tiene que lanzar
+L 0x67B1 pd_baculo  El baculo azul en la guarida; si no, un conjuro, si quedan cargas
+L 0x67E8 pd_sturm  Solo el baculo azul, si lo lleva para lanzarlo
+L 0x67FA pd_caramon  El baculo o su lanza, si la tiene
+L 0x6823 pd_raistlin  Un conjuro, un pergamino o la varita
+L 0x6851 pd_tanis  Una flecha, si tiene puesto un carcaj
+L 0x686A pd_tasslehoff  Su honda, si lleva la bolsa
+L 0x687E pd_riverwind  El baculo o una flecha
+L 0x68A8 pd_flint  Su hacha, si la tiene
+L 0x68BB pd_si
+L 0x68BE pd_no
+L 0x68C0 sitio_para_disparar  Queda un proyectil libre de los suyos? A = 0, no
+L 0x68CE sp_tabla
+L 0x68E6 sp_goldmoon
+L 0x68E9 sp_sturm
+L 0x68EC sp_caramon
+L 0x68EF sp_raistlin
+L 0x68F2 sp_tanis
+L 0x6900 sp_tasslehoff
+L 0x6908 sp_riverwind
+L 0x6916 sp_flint
+L 0x691E dispara  Suelta el proyectil del que va delante, hacia arriba o hacia abajo si aprieta
+L 0x6941 di_conjuro_baculo  Goldmoon: el ultimo conjuro del baculo
+L 0x694A di_lanza  Caramon lanza su lanza
+L 0x6952 di_baculo  Lanza el baculo azul: es lo unico que mata a Khisanth
+L 0x697E di_raistlin  Raistlin: el conjuro elegido, o los pergaminos y la varita
+L 0x6990 di_tanis  Una flecha; al acabarse el carcaj, desaparece
+L 0x69DF di_tasslehoff  Una piedra de la honda
+L 0x6A27 di_riverwind  Una flecha
+L 0x6A76 di_flint  El hacha, que hay que recoger luego
+L 0x6AA9 apunta_heroe  Mete al heroe en la lista de lo que hay que pintar
+L 0x6AE2 pinta_paso  Pinta el heroe solo y espera al cuadro siguiente
+L 0x6B08 lee_teclas  Teclas y mando, a 0xD475
+L 0x6B45 se_ve  A = 0xFF si algo del monstruo cae en pantalla
+L 0x6B5F reparte_monstruos  Pone los 102 monstruos en su sitio, con la vida al azar
+6B78 entre la mitad y vez y media de la de su clase
+6B8B la lista se acaba con 0xFF
+L 0x6B9F mueve_monstruos  Da un paso a los monstruos de la sala
+6BB1 el 101 es el de paso
+6BF6 el conjuro se va gastando
+6C07 los de esta sala
+6C1C empieza a moverse en cuanto se ve
+L 0x6C44 mueve_monstruo  Un paso de un monstruo en marcha
+6C5D su ficha
+6C72 muerto, o fuera de la pantalla: deja su sitio
+6CAD con el heroe encima le hiere si la tirada llega a la de su clase
+6CBC a que distancia esta, y a que lado
+6CD6 parado por un conjuro
+6CED golpeado
+6D24 se muere: los dibujos de la muerte
+6D47 bit 7: explota y quita vida al que este cerca
+6D4F bit 6: con efecto
+6D6D ya esta muerto
+6D88 en pleno ataque?
+6DAC se acerca hasta la distancia de su clase
+6DDE anda una casilla cada dos dibujos
+6DEB el Hatchling, en todos
+6DFD ya esta cerca
+6E05 Khisanth no deja pasar: empuja dos casillas hacia atras
+6E11 y gasta de golpe el conjuro que desvia el aliento
+6E27 y ya a tiro, tambien en un tanto por ciento de los pasos
+6E69 no pisa las simas
+6E8C ni se sale de la pantalla
+6EC0 empieza un ataque, de tres al azar
+6ED3 los dibujos del ataque
+6F11 el Bozak, el dragon y el Hatchling atacan de otra manera
+6F2A a que casilla y altura llega el ataque
+6F63 agachado, el golpe pasa por encima si es alto
+6F85 con el aliento desviado, el Hatchling no hace nada
+6F8B el efecto del golpe
+6F9B lo que se defiende el heroe mas lo que pega la clase
+6FA8 un dado de 20
+6FD7 le ha dado
+6FE6 lo que quita: como poco, y la tirada
+6FFE Khisanth echa el aliento
+7005 un conjuro del Bozak: uno de los cinco proyectiles
+7042 a la altura 0x1A
+7074 uno de cada cinco va hacia abajo
+7090 a la lista de lo que hay que pintar
+L 0x70DE gana_cargas  Cada golpe de un ser magico recarga: al baculo azul si va Goldmoon delante, al de Magius si va Raistlin
+L 0x7107 apunta_muerto  Un muerto mas de su clase, y su experiencia al que va delante
+711B solo cuentan los de paso
+L 0x7142 roza  Hiere al heroe con solo estar cerca, si hay pelea: 10 decimas mas una tirada de 50
+L 0x7155 nube  Empieza una nube de humo donde esta el monstruo
+L 0x715E nube_en  Empieza una de las tres nubes en la casilla E
+L 0x718D entra_monstruo  El monstruo de una clase entra en marcha, en el sitio de su clase
+719A Khisanth, solo si no ha muerto
+L 0x71C9 reparte_objetos  Copia las fichas de los objetos: siete bytes de cada nueve
+L 0x71E7 mueve_objetos  Mueve los proyectiles y mete en la lista los objetos que se ven
+727D bit 7: ya se ha visto
+7291 su dibujo, y a que altura
+72E2 proyectil: corre
+7309 a la izquierda
+730B y sube o baja
+7329 el dibujo siguiente
+7341 llega a donde caia?
+735B se queda en el suelo
+7376 un objeto recien cogido: sala 0, y su dueño
+7398 el que se va de la pantalla se pierde
+73CE el baculo azul que sale por la derecha acaba con Khisanth, este donde este
+73EB y las rocas del final, alrededor del heroe
+D 0x7423 0x742F tabla_trampas  De cada clase de trampa, la rutina que la suelta y la que la sigue
+F 0x7423 w2
+L 0x742F pinta_nubes  Las tres nubes, un dibujo mas cada paso
+L 0x748B pinta_nube  Una nube; en el final, bailando al azar
+L 0x74CA pinta_parados  Las estrellas de los que estan parados por un conjuro
+L 0x7515 pinta_marca  La marca del ultimo golpe: tres pasos
+L 0x754E apaga_destellos  Los destellos de `Detect magic`, cuando se acaban
+L 0x7581 mira_pelea  Enciende COMBAT si hay un monstruo a menos de diez casillas, y lo apaga si no
+L 0x75B2 trampas_fijas  Los pinchos de la sala 0x35 y las rocas de las salas 0x18 y 9
+75D1 los cuatro dibujos de los pinchos, por turno
+75EB el heroe esta encima?
+75F8 saltando se libra de casi todos
+760F 10 decimas de cada, segun lo que asomen
+761F las rocas que ruedan, por la izquierda de la sala
+764C en seis de cada 64 pasos
+L 0x7671 suelta_roca  Una de las tres rocas, si queda libre
+76BB gotas de fuego
+76CA en la sala 0x35, en tres casillas
+76D5 en la sala 0x0C, en la 0x7C
+L 0x76DB suelta_gota  Una de las tres gotas, seis de cada diez veces
+L 0x7737 trampas  Las trampas de la sala: saltan al pisar su casilla
+L 0x7741 tr_siguiente
+777B saltando no salta
+7792 va Tasslehoff delante?
+77A2 dos de cada tres veces la encuentra y la quita
+77C3 salta la trampa
+L 0x7808 tr_piedra  Suelta la piedra
+L 0x7826 tr_piedra_sigue
+L 0x7849 tr_derrumbe  Suelta las cuatro, cada una a su altura
+L 0x788B tr_derrumbe_sigue
+L 0x78BE tr_derrumbe_2  Lo mismo, mas atras
+D 0x7751 0x7752 ret_suelto  Un `ret` al que no llega nadie
+L 0x7900 caen_piedras  Las piedras de las trampas caen un poco mas
+7969 choca con el suelo o se sale
+79A2 y si es de las que dejan cascotes, se quedan
+79C7 le cae encima?
+79E7 el golpe, contado una vez
+L 0x7A33 choca_proyectiles  Lo que da cada proyectil: a los monstruos los del heroe, y al heroe los demas
+7A79 los once monstruos en marcha
+7AB8 la primera de las dos flechas no hace nada a un Wraith ni a un Spectral minion; la segunda, si
+7B05 Khisanth solo hace caso del baculo azul
+7B14 segun el proyectil
+7B5E Khisanth ha muerto
+L 0x7B63 cp_quita  Le quita vida
+L 0x7B6E cp_hiere  El proyectil le quita vida al azar, hasta lo de su clase
+L 0x7BBC cp_duerme  Sleep: 2
+L 0x7BC0 cp_ata  Web: 1
+L 0x7BC4 cp_hechiza  Charm y Hold person: 6
+7BD5 lo que dura, segun la clase del monstruo; 0 es 256 pasos
+L 0x7BE3 ficha_proyectil  HL = donde cae el proyectil; 0xD6AC = lo que quita
+L 0x7BF9 cp_al_heroe  Y al heroe
+7C1E agachado se libra de los altos
+7C37 un golpe en el aire, encima de una sima, y cae
+7C68 20 decimas mas una tirada de 100
+D 0x7C75 0x7CAF tabla_impactos  De cada proyectil (mas 11), la rutina de cuando da; 0xFF, el final
+F 0x7C75 3
+L 0x7CAF aliento  El aliento de Khisanth: cuatro dibujos, y quita 255 decimas mas otras tantas
+7D0F con el aliento desviado no quita nada
+L 0x7D63 muertos_y_dibujos  Revisa los muertos y busca los dibujos del que va delante
+L 0x7D69 revisa_muertos  Redondea la vida a puntos enteros, y el que se queda a cero muere
+7D8C fuera las decimas
+7DA2 sobre una sima?
+7DB5 muerto, y se le puede resucitar
+7DC4 cayendo, perdido
+7DD2 los vivos delante, luego los muertos y al final los perdidos
+7DFA va Goldmoon delante y le quedan menos de 3,8 puntos?
+7E14 y Riverwind esta bien: se pone en su sitio
+L 0x7E36 deja_sus_cosas  El muerto se queda en la sala, con lo que llevaba
+7E3C sin Goldmoon no hay `Raise dead` ni otros cuatro conjuros
+L 0x7ECB queda_alguien  Z si queda alguien vivo
+L 0x7EDA junta_los  Apunta en el orden nuevo a los que estan como C
+L 0x7EF4 pinta_desvio  El escudo de `Deflect dragon breath`, que parpadea delante del heroe
+D 0x7F1D 0x7F33 tabla_menu  Las once rutinas del menu, por el orden de sus letras: H M C U T G D S R P E
+F 0x7F1D w11
+L 0x7F33 escribe_lineas  Escribe B textos seguidos desde HL
+L 0x7F42 ventana  Pinta el pergamino vacio
+D 0x7F7B 0x7F84 orden_ventana  La copia del pergamino, que esta en la pagina 3
+F 0x7F7B 9
+L 0x7F84 empieza_lista  Las listas de los menus se escriben a partir de 0x400 del bufer grande
+L 0x7F91 mete_texto  Mete el texto en la lista
+L 0x7F94 mete_byte  Mete A en la lista
+L 0x7F9F mete_sitio  Mete la columna y la linea
+L 0x7FAA escribe_lista  Escribe la lista entera
+L 0x7FC3 menu  Abre el menu principal
+L 0x7FDF menu_otra_vez  Vuelve al menu
+7FFB diez lineas mas; sigue en el banco 0x3E
+6186 no hay cuerpo que recoger
+6196 su vida
+6524 doce bytes por heroe
+652D cuatro por golpe
+6536 mirando a la izquierda, los otros dos
+6563 su sitio
+656E y sus datos
+657E sin ficha: libre
+6587 ya no tiene vida
+6592 el golpe cae antes que el
+65A3 o despues
+65AF por encima de su cabeza
+65F3 no llega
+65FF el objeto de la marca
+6614 la altura se cuenta desde abajo
+6622 tres dibujos de golpeado
+662A golpeado
+663A seis bytes por heroe
+6655 le queda vida?
+665C a morir: los dibujos, desde el principio
+66C5 seis bytes por heroe
+66D2 dos por golpe
+66E1 el dibujo
+671B por delante de el
+672D menos lo que mide el dibujo
+6732 el primer proyectil es el 0x5F
+6740 si sube o baja
+674C 0x0F: vuela hasta salirse
+6769 no pasa del principio de la sala
+6778 ni del final
+69B2 el objeto que estaba libre
+69CB le quedan
+69D0 el carcaj, vacio
+69D4 fuera del mapa
+69D9 y nada puesto
+69FA la piedra que estaba libre
+6A13 le quedan
+6A18 la bolsa, vacia
+6A34 la flecha que estaba libre
+6A62 le quedan
+6A67 el carcaj, vacio
+6A82 su hacha
+6A87 deja de tenerla: esta volando
+6AB3 su lista de dibujos
+6AC6 el bit 5 de las teclas, al 7: del reves
+6ACC del reves se corre cuatro casillas
+6B26 a donde mira, y las teclas de ahora
+6B3E el disparo
+6B75 la mitad
+6B85 estado y cuenta, a cero
+6BC9 sus cuatro bytes, a mano
+6BCD la sala
+6BDC dos bytes por clase
+6BDF donde acaba
+6C50 cinco bytes por sitio
+6C95 el heroe esta a menos de tres casillas?
+6CA4 y vivo
+6CB8 llega a la tirada de su clase?
+6D31 el dibujo siguiente de la muerte
+6D5F el efecto de esa clase
+6DBB ha llegado a su distancia?
+6DCD ocho dibujos de andar
+6DD8 el Wraith solo tiene seis
+6E87 se saldria por la izquierda de la sala
+6E91 o de la pantalla
+6E9C o por la derecha
+6ED9 seis bytes por clase
+6EEA dos por ataque
+6EFD el dibujo del ataque
+6F24 doce bytes por clase
+6F37 cuatro por ataque
+6F43 el heroe, a su izquierda: los otros dos
+6FA6 lo del heroe mas lo de la clase
+6FAE la tirada no llega
+6FCE la altura, desde abajo
+7012 uno libre: lo suelta
+7115 uno mas
+711D dos bytes por clase
+7138 se suma a la del que va delante
+71AA sin ataque
+71AC la distancia, por poner algo
+71C0 en marcha y despierto
+723D donde acaba
+7266 el baculo que se cae fuera...
+7274 ...vuelve a ser el objeto 0x5F
+72A2 la altura, desde abajo
+72B1 los dibujos de 0 a 0x7F
+72B8 y de 0x80 en adelante
+72E5 el primer proyectil es el 0x5F
+72F2 el medio byte alto: lo que corre
+7305 a la derecha
+7319 ha llegado al suelo, o arriba del todo
+733C tras el ultimo dibujo, el primero
+73A8 0x0F: era de los que se salen
+73E7 la vida de Khisanth, a cero
+73F5 cinco rocas, una cada dos casillas
+74EB sitio libre
+74FC solo los de Web
+7509 a la altura 0x41
+750B la telaraña
+7527 tres pasos
+7531 la marca, fuera
+75BE cambia en cada vuelta
+75CC los cuatro objetos de pinchos
+75F1 en su casilla o en la de al lado
+76B2 se sale por la izquierda
+76B5 y baja diez
+76FA cuatro de cada diez, no
+770A dos a cinco casillas por delante
+7719 y a una altura entre 0x18 y 0x2B
+775B 1: ya ha saltado
+776E y no hay otra igual cayendo
+7778 esta sala?
+778C esta casilla?
+77C0 0xFF: ya no salta mas
+77D7 cayendo
+7864 seis casillas antes
+78D9 nueve casillas antes
+7923 siete bytes por objeto
+795B la altura, desde abajo
+79CE esta mas a la izquierda
+79D6 o mas a la derecha
+79E2 o ya paso por el
+79F1 la marca del golpe, en la cabeza
+7A8B los once
+7A97 sitio libre
+7AA2 en marcha?
+7B80 la marca del golpe
+7C2B lo que mide
+7C30 pasa por encima
+7C42 no hay sima debajo
+7CB4 no
+7CCE donde esta Khisanth
+7CD4 una casilla por delante
+7D7F 30 bytes por heroe
+7D92 por diez
+7D9F sigue vivo?
+7DBB ya lo estaba
+7DBF 0x80: muerto en esta sala
+7E54 los cuerpos: del 0x53 al 0x5A

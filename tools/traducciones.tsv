@@ -1,0 +1,355 @@
+# direccion (idioma:numero:direccion en los bancos 0x3C y 0x3D, puestos en 0x4000)	original	español	inglés; | es salto de línea
+en:00:52CC	GOLDMOON||Daughter of the|Chieftain of the|Que-Shu tribe.|A human Cleric and|betrothed of|Riverwind.|She carries a blue|Crystal Staff, the|power of which is|as yet|undiscovered.	GOLDMOON||Hija del|jefe de la|tribu Que-Shu.|Clérigo humana y|prometida de|Riverwind.|Lleva un bastón de|cristal azul cuyo|poder aún está|por|descubrir.	GOLDMOON||Daughter of the|Chieftain of the|Que-Shu tribe.|A human Cleric and|betrothed of|Riverwind.|She carries a blue|Crystal Staff, the|power of which is|as yet|undiscovered.
+ja:00:695C	GOLDMOON|(ゴールドムーン)||ケ・シュぞく ぞくちょうの|むすめ。|にんげんの そうりょで、|リヴァーウィンドと こんやく|している。|あおずいしょうのつえを|もっているが、 その とくしゅな|ちからは、 まだ はっけんされて|いない。	GOLDMOON|(Goldmoon)||Hija del jefe|de la tribu Que-Shu.|Clérigo humana,|prometida de|Riverwind.|Tiene el bastón de|cristal azul, pero|sus poderes especiales|aún no se han|descubierto.	GOLDMOON|(Goldmoon)||Daughter of the chieftain|of the Que-Shu tribe.|A human cleric,|betrothed to|Riverwind.|She has the blue|crystal staff, but|its special powers|have not yet been|discovered.
+en:01:5380	STURM BRIGHTBLADE|| A human Fighter| the son of a| Knight of| Solamnia.| He learned his| survival skills| from Flint-| Fireforge.| He considers the| use of range| weapons to be| cowardly and| prefers to use| his two-handed| Broadsword in| close combat.	STURM BRIGHTBLADE|| Guerrero humano,| hijo de un| caballero de| Solamnia.| Aprendió a| sobrevivir| con Flint| Fireforge.| Cree que usar| armas a| distancia es de| cobardes y| prefiere su| espada ancha| a dos manos| en el cuerpo| a cuerpo.	STURM BRIGHTBLADE|| A human Fighter| the son of a| Knight of| Solamnia.| He learned his| survival skills| from Flint-| Fireforge.| He considers the| use of range| weapons to be| cowardly and| prefers to use| his two-handed| Broadsword in| close combat.
+ja:01:69E5	STURM BRIGHTBLADE|(スターム・ブライトブレイド)||にんげんの せんし。|ソラムニアのきしの まつえい。|フリント・ファイアフォージから|せいぞんじゅつを まなんだ。|とびどうぐの しようは|おくびょうだとかんがえ、|せっきんせんを このみ、|りょうてもちの|ブロードソードを つかう。	STURM BRIGHTBLADE|(Sturm Brightblade)||Guerrero humano.|Descendiente de los caballeros de Solamnia.|De Flint Fireforge|aprendió a sobrevivir.|Cree que usar armas|arrojadizas es de cobardes,|prefiere luchar de cerca|y usa una espada ancha|a dos manos.	STURM BRIGHTBLADE|(Sturm Brightblade)||A human fighter.|Descendant of the Knights of Solamnia.|From Flint Fireforge|he learned how to survive.|He thinks using missile weapons|is cowardly,|likes fighting up close|and uses a two-handed|broadsword.
+en:02:547F	CARAMON MAJERE||A well trained|fighter. Armed|with his Spear|and Longsword|he makes a|valuable member|of the|companions.	CARAMON MAJERE||Un guerrero|bien entrenado.|Armado con lanza|y espada larga|es un miembro|valioso del|grupo de|compañeros.	CARAMON MAJERE||A well trained|fighter. Armed|with his Spear|and Longsword|he makes a|valuable member|of the|companions.
+ja:02:6A91	CARAMON MAJERE|(キャラモン・マジェーレ)||くんれんを つんだ せんし。|やりと ロングソードを|そうびすれば、かれは|パーティーの きょうりょくな|メンバーとなる。	CARAMON MAJERE|(Caramon Majere)||Guerrero bien entrenado.|Si lleva la lanza y|la espada larga, es|un miembro poderoso|del grupo.	CARAMON MAJERE|(Caramon Majere)||A well trained fighter.|Equipped with his spear|and longsword, he is|a powerful member|of the party.
+en:03:54FA	RAISTLIN MAJERE||A Magic user who|was the youngest|Mage to take and|pass "The Test"|which earned him|the Staff of|Magius.	RAISTLIN MAJERE||Un mago que|fue el más joven|en presentarse|y aprobar «La Prueba»,|con la que ganó|el bastón de|Magius.	RAISTLIN MAJERE||A Magic user who|was the youngest|Mage to take and|pass "The Test"|which earned him|the Staff of|Magius.
+ja:03:6AF7	RAISTLIN MAJERE|(レイストリン・マジェーレ)||もっともわかくして|"だいしんもん"に ごうかく|した まほうつかい。|そのとき かれは、|マギウスのつえを てにいれた。	RAISTLIN MAJERE|(Raistlin Majere)||El mago más joven|en aprobar la|«Gran Prueba».|Entonces consiguió|el bastón de Magius.	RAISTLIN MAJERE|(Raistlin Majere)||The youngest mage|to pass the|"Great Test".|That is when he got|the Staff of Magius.
+en:04:5576	TANTHALAS||Better known as|Tanis.|A half-human|half-elven|Fighter.|A master swordsman|and archer.|There are few|fighters skilled|enough to match|him in combat.	TANTHALAS||Más conocido como|Tanis.|Guerrero mitad|humano mitad|elfo.|Maestro de la|espada y del arco.|Pocos guerreros|son tan hábiles|como para igualarlo|en combate.	TANTHALAS||Better known as|Tanis.|A half-human|half-elven|Fighter.|A master swordsman|and archer.|There are few|fighters skilled|enough to match|him in combat.
+ja:04:6B5B	TANTHALAS|(タンサラス)||ごぞんじ タニス。|にんげんと エルフの こんけつ、|"ハーフ・エルフ"の せんし。|ゆみの たつじん。|せんとうで かれに ひってきする|けんしは かずすくない。	TANTHALAS|(Tanthalas)||El famoso Tanis.|Guerrero «semielfo»,|mezcla de humano y elfo.|Maestro del arco.|Pocos espadachines|se le igualan|en combate.	TANTHALAS|(Tanthalas)||The well-known Tanis.|A "half-elf" fighter,|of mixed human and elven blood.|A master of the bow.|Few swordsmen|can match him|in combat.
+en:05:5618	TASSLEHOFF BURRFOOT||Belongs to the|Kender race; a much|maligned people due|mainly to their|insatiable|curiosity regarding|the possessions of|other people.|Uses a Hoopak as a|range weapon.	TASSLEHOFF BURRFOOT||Es de la raza|kender, un pueblo|muy calumniado,|sobre todo por su|insaciable|curiosidad por|las cosas|de los demás.|Usa una jupak como|arma a distancia.	TASSLEHOFF BURRFOOT||Belongs to the|Kender race; a much|maligned people due|mainly to their|insatiable|curiosity regarding|the possessions of|other people.|Uses a Hoopak as a|range weapon.
+ja:05:6BCA	TASSLEHOFF BURRFOOT|(タッスルホッフ・バーフット)||ケンダーぞく。|おおくの ひとびとは、|たにんの しょゆうぶつに たいする|かれらの あくことなき こうきしんを|わるくいう。|フーパックを とびどうぐとして|つかう。	TASSLEHOFF BURRFOOT|(Tasslehoff Burrfoot)||De la raza kender.|Mucha gente habla mal de ellos|por su curiosidad insaciable|por lo que tienen|los demás.|Usa una jupak|como arma arrojadiza.	TASSLEHOFF BURRFOOT|(Tasslehoff Burrfoot)||Of the kender race.|Many people speak ill of them|for their insatiable curiosity|about other people's|belongings.|He uses a hoopak|as a missile weapon.
+en:06:56D7	RIVERWIND||A tribal|outcast from|the Que-Shu|tribe.|He is a human|Ranger whose|weaponry|consists of a|Bow and|Longsword.|Together with|Goldmoon he|seeks the|secrets of the|blue Crystal|Staff.	RIVERWIND||Un desterrado|de la tribu|Que-Shu.|Es un explorador|humano cuyas|armas son|un arco|y una espada|larga.|Junto con|Goldmoon|busca los|secretos del|bastón de|cristal azul.	RIVERWIND||A tribal|outcast from|the Que-Shu|tribe.|He is a human|Ranger whose|weaponry|consists of a|Bow and|Longsword.|Together with|Goldmoon he|seeks the|secrets of the|blue Crystal|Staff.
+ja:06:6C4F	RIVERWIND|(リヴァーウインド)||ケ・シュぞくから ついほう|された、にんげんの|レンジャー。|ゆみと ロングソードを|つかう。|ゴールドムーンと ともに|あおずいしょうのつえの|ひみつを さがしている。	RIVERWIND|(Riverwind)||Explorador humano|desterrado de la|tribu Que-Shu.|Usa un arco y|una espada larga.|Con Goldmoon busca|el secreto del bastón|de cristal azul.	RIVERWIND|(Riverwind)||A human ranger|banished from the|Que-Shu tribe.|He uses a bow and|a longsword.|With Goldmoon he seeks|the secret of the blue|crystal staff.
+en:07:5799	FLINT FIREFORGE||Born and bred a|Hill Dwarf, a|skilled|Metalsmith and|fearless|Fighter.|During combat|he uses a|combination|of battleaxe|and throwing|axes.	FLINT FIREFORGE||Enano de las|colinas de pura|cepa, hábil|forjador y|guerrero|sin miedo.|En combate|combina|el hacha|de batalla|y las hachas|arrojadizas.	FLINT FIREFORGE||Born and bred a|Hill Dwarf, a|skilled|Metalsmith and|fearless|Fighter.|During combat|he uses a|combination|of battleaxe|and throwing|axes.
+ja:07:6CC8	FLINT FIREFORGE|(フリント・ファイアフォージ)||おかドワーフ。|じゅくれんした|きんぞくざいくしであり、|おそれを しらない せんし。|せんとうちゅうは、|バトル・アックスと|スローイング・アックスを|くみあわせて つかう。	FLINT FIREFORGE|(Flint Fireforge)||Enano de las colinas.|Hábil trabajador del|metal y guerrero|que no conoce el miedo.|En combate combina|el hacha de batalla|y las hachas arrojadizas.	FLINT FIREFORGE|(Flint Fireforge)||A hill dwarf.|A skilled metalworker|and a fighter|who knows no fear.|In combat he combines|a battleaxe|and throwing axes.
+en:08:5837	      HEROES OF THE LANCE|          Version 1.0||     Japanese MSX2 Version||  Programmer Satoru Miki|             Hiroyuki Fujiwara|             Hirofumi Ino|  Supervisor Hitoshi Yasuda|       Music Seiji Toda|Co-ordinator Kazuhiko Arimoto|             Masuko Mori|| Presented by PONYCANYON INC.	      HEROES OF THE LANCE|          Versión 1.0||     Versión japonesa para MSX2||  Programación: Satoru Miki|             Hiroyuki Fujiwara|             Hirofumi Ino|  Supervisión: Hitoshi Yasuda|       Música: Seiji Toda|Coordinación: Kazuhiko Arimoto|             Masuko Mori|| Presentado por PONYCANYON INC.	      HEROES OF THE LANCE|          Version 1.0||     Japanese MSX2 Version||  Programmer Satoru Miki|             Hiroyuki Fujiwara|             Hirofumi Ino|  Supervisor Hitoshi Yasuda|       Music Seiji Toda|Co-ordinator Kazuhiko Arimoto|             Masuko Mori|| Presented by PONYCANYON INC.
+en:09:5962	      Game developed by|      U.S. Gold Ltd and| Strategic Simulations, Inc.||(c)1988,1989,1990,1991 TSR,Inc.|     All Rights Reserved||    (c)1988,1989,1990,1991| Strategic Simulations, Inc.|     All Rights Reserved|||   Press SPACE to continue	      Juego desarrollado por|      U.S. Gold Ltd y| Strategic Simulations, Inc.||(c)1988,1989,1990,1991 TSR,Inc.|     Todos los derechos reservados||    (c)1988,1989,1990,1991| Strategic Simulations, Inc.|     Todos los derechos reservados|||   Pulsa ESPACIO para seguir	      Game developed by|      U.S. Gold Ltd and| Strategic Simulations, Inc.||(c)1988,1989,1990,1991 TSR,Inc.|     All Rights Reserved||    (c)1988,1989,1990,1991| Strategic Simulations, Inc.|     All Rights Reserved|||   Press SPACE to continue
+en:0A:5B9A	Bow	Arco	Bow
+ja:0A:694C	ゆみ	Arco	Bow
+en:0B:5B9E	No range Weapon	Sin arma a distancia	No range Weapon
+ja:0B:694F	とびどうぐは ない	Sin arma a distancia	No range Weapon
+en:0C:5BAE	Goldmoon	Goldmoon	Goldmoon
+ja:0C:6D4C	ゴ-ルドム-ン	Goldmoon	Goldmoon
+en:0D:5BB0	Goldmoon	Goldmoon	Goldmoon
+ja:0D:6D4E	ゴ-ルドム-ン	Goldmoon	Goldmoon
+en:0E:5BB9	Sturm Brightblade	Sturm Brightblade	Sturm Brightblade
+ja:0E:6D58	スタ-ム・ブライトブレイド	Sturm Brightblade	Sturm Brightblade
+en:0F:5BBB	Sturm Brightblade	Sturm Brightblade	Sturm Brightblade
+ja:0F:6D5A	スタ-ム・ブライトブレイド	Sturm Brightblade	Sturm Brightblade
+en:10:5BCD	Caramon Majere	Caramon Majere	Caramon Majere
+ja:10:6D6B	キャラモン・マジェ-レ	Caramon Majere	Caramon Majere
+en:11:5BCF	Caramon Majere	Caramon Majere	Caramon Majere
+ja:11:6D6D	キャラモン・マジェ-レ	Caramon Majere	Caramon Majere
+en:12:5BDE	Raistlin Majere	Raistlin Majere	Raistlin Majere
+ja:12:6D7A	レイストリン・マジェ-レ	Raistlin Majere	Raistlin Majere
+en:13:5BE0	Raistlin Majere	Raistlin Majere	Raistlin Majere
+ja:13:6D7C	レイストリン・マジェ-レ	Raistlin Majere	Raistlin Majere
+en:14:5BF0	Tanis	Tanis	Tanis
+ja:14:6D8A	タニス	Tanis	Tanis
+en:15:5BF2	Tanis	Tanis	Tanis
+ja:15:6D8C	タニス	Tanis	Tanis
+en:16:5BF8	Tasslehoff Burrfoot	Tasslehoff Burrfoot	Tasslehoff Burrfoot
+ja:16:6D90	タッスルホッフ・バ-フット	Tasslehoff Burrfoot	Tasslehoff Burrfoot
+en:17:5BFA	Tasslehoff Burrfoot	Tasslehoff Burrfoot	Tasslehoff Burrfoot
+ja:17:6D92	タッスルホッフ・バ-フット	Tasslehoff Burrfoot	Tasslehoff Burrfoot
+en:18:5C0E	Riverwind	Riverwind	Riverwind
+ja:18:6DA1	リヴァ-ウインド	Riverwind	Riverwind
+en:19:5C10	Riverwind	Riverwind	Riverwind
+ja:19:6DA3	リヴァ-ウインド	Riverwind	Riverwind
+en:1A:5C1A	Flint Fireforge	Flint Fireforge	Flint Fireforge
+ja:1A:6DAE	フリント・ファイアホ-ジ	Flint Fireforge	Flint Fireforge
+en:1B:5C1C	Flint Fireforge	Flint Fireforge	Flint Fireforge
+ja:1B:6DB0	フリント・ファイアホ-ジ	Flint Fireforge	Flint Fireforge
+en:1C:5C2C	Character is Dead	El personaje está muerto	Character is Dead
+ja:1C:681C	キャラクターは しんでいる	El personaje está muerto	Character is Dead
+en:1D:5C40	Only death will force||Goldmoon to give up the||Staff	Solo la muerte obligará||a Goldmoon a entregar||el bastón	Only death will force||Goldmoon to give up the||Staff
+ja:1D:6F8F	ゴールドムーンから あおずいしょうのつえを||とりあげる ことが できるのは、||かのじょが しんだ ときだけだ。	Solo la muerte obligará||a Goldmoon a entregar||el bastón	Only death will force||Goldmoon to give up the||Staff
+en:1E:5C78	Goldmoon keeps her||weapon	Goldmoon conserva||su arma	Goldmoon keeps her||weapon
+ja:1E:6FD6	ゴールドムーンは||ぶきを もった ままだ。	Goldmoon conserva||su arma	Goldmoon keeps her||weapon
+en:1F:5C95	Raistlin will not||part with the Staff	Raistlin no se separa||de su bastón	Raistlin will not||part with the Staff
+ja:1F:6FF3	レイストリンは||つえを てばなさない。	Raistlin no se separa||de su bastón	Raistlin will not||part with the Staff
+en:20:5CBE	Sturm will not give||up his Sword	Sturm no entregará||su espada	Sturm will not give||up his Sword
+ja:20:700B	スタームは||けんを わたさない。	Sturm no entregará||su espada	Sturm will not give||up his Sword
+en:21:5CE2	Tasslehof keeps his||Jo-stick	Tasslehoff conserva su||jo-stick (vara)	Tasslehof keeps his||Jo-stick
+ja:21:701F	タッスルホッフは||ジョー・スティックを もった ままだ。	Tasslehoff conserva su||jo-stick (vara)	Tasslehof keeps his||Jo-stick
+en:22:5D02	Tasslehof keeps his||Sling	Tasslehoff conserva su||honda	Tasslehof keeps his||Sling
+ja:22:7041	タッスルホッフは||スリングを もった ままだ。	Tasslehoff conserva su||honda	Tasslehof keeps his||Sling
+en:23:5D1F	The Staff flares as you||attempt to give it to||this character	El bastón llamea cuando||intentas dárselo a||este personaje	The Staff flares as you||attempt to give it to||this character
+ja:23:705E	わたそうと すると||つえから ほのうが もえたつ。	Al intentar darlo,||el bastón se pone a arder.	When you try to hand it over||flames leap from the staff.
+en:24:5D60	There are no items to||be dropped.	No hay nada que||se pueda soltar.	There are no items to||be dropped.
+ja:24:707C	すてる アイテムは ない。	No hay nada que||se pueda soltar.	There are no items to||be dropped.
+en:25:5D85	There are no items||available.	No hay objetos||disponibles.	There are no items||available.
+ja:25:708C	つかえる アイテムは ない。	No hay objetos que usar.	There are no items to use.
+en:26:5DA6	There is nothing to||give to anyone.	No hay nada que||dar a nadie.	There is nothing to||give to anyone.
+ja:26:70AD	ほかの ひとに わたす アイテムは ない。	No hay nada que||dar a nadie.	There is nothing to||give to anyone.
+en:27:5D85	There are no items||available.	No hay objetos||disponibles.	There are no items||available.
+ja:27:709D	とれる アイテムは ない。	No hay objetos que coger.	There are no items to take.
+en:29:5DCD	Press SPACE to proceed||ESC to abort	Pulsa ESPACIO para seguir||ESC para dejarlo	Press SPACE to proceed||ESC to abort
+ja:29:70C5	ほんとうに つかうなら スペ-スキ-||やめるなら ESCキ-を おしてください。	Si de verdad lo vas a usar, ESPACIO||Si no, pulsa ESC.	If you really want to use it, press SPACE||To stop, press ESC.
+en:2A:5DF4	The Staff of Magius||burns your hands as||you touch it	El bastón de Magius||te quema las manos||al tocarlo	The Staff of Magius||burns your hands as||you touch it
+ja:2A:70F3	マギウスのつえに さわると||てに やけどをした。	El bastón de Magius||te quema las manos||al tocarlo	The Staff of Magius||burns your hands as||you touch it
+en:2B:5E2D	A brief blue flare||from the Staff burns||your arm	Una breve llamarada azul||del bastón te quema||el brazo	A brief blue flare||from the Staff burns||your arm
+ja:2B:7111	つえから たちのぼる あおい ほのうで||うでに やけどをした。	La llama azul que sale del bastón||te ha quemado el brazo.	The blue flame rising from the staff||burned your arm.
+en:2C:5E62	The dead person will||not accept the item	La persona muerta no||aceptará el objeto	The dead person will||not accept the item
+ja:2C:7138	キャラクターは しんでいるので||アイテムを うけとらない。	La persona muerta no||aceptará el objeto	The dead person will||not accept the item
+en:2D:5E8E	Cannot carry, overloaded	No puede llevarlo: va cargado de más	Cannot carry, overloaded
+ja:2D:715B	もてない、もちすぎだ。	No puede llevarlo: va cargado de más	Cannot carry, overloaded
+en:2F:5EA9	Raistlin is not one of||the first four heroes	Raistlin no está entre||los cuatro primeros héroes	Raistlin is not one of||the first four heroes
+ja:2F:716B	レイストリンは パーティーの まえ4にんの||なかに いない。	Raistlin no está entre||los cuatro primeros héroes	Raistlin is not one of||the first four heroes
+en:30:5ED9	None of heroes 1-4 have||the Blue Crystal Staff	Ninguno de los héroes 1 a 4||tiene el bastón de cristal azul	None of heroes 1-4 have||the Blue Crystal Staff
+ja:30:718E	パーティーの まえ4にんは||だれも あおずいしょうのつえを||もっていない。	Ninguno de los héroes 1 a 4||tiene el bastón de cristal azul	None of heroes 1-4 have||the Blue Crystal Staff
+en:31:5F0B	Raistlin must be party||leader for this Spell	Raistlin tiene que ir el||primero para este conjuro	Raistlin must be party||leader for this Spell
+ja:31:71BB	パーティーの せんとうに でなければ、||レイストリンは このじゅもんを つかえない。	Raistlin tiene que ir el||primero para este conjuro	Raistlin must be party||leader for this Spell
+en:32:5F3B	The Staff of Magius has||no power at the present||time	El bastón de Magius no||tiene ningún poder||por ahora	The Staff of Magius has||no power at the present||time
+ja:32:71ED	マギウスのつえは、いまは なにも ちからがない。	El bastón de Magius no||tiene ningún poder||por ahora	The Staff of Magius has||no power at the present||time
+en:33:5F74	The Blue Crystal Staff||has no power at the||present time	El bastón de cristal azul||no tiene ningún poder||por ahora	The Blue Crystal Staff||has no power at the||present time
+ja:33:720A	あおずいしょうのつえは、いまは||なにも ちからがない。	El bastón de cristal azul||no tiene ningún poder||por ahora	The Blue Crystal Staff||has no power at the||present time
+en:34:5FB0	Tasslehoff locates||and removes a trap	Tasslehoff encuentra||y quita una trampa	Tasslehoff locates||and removes a trap
+ja:34:722B	タッスルホッフは わなを みつけて はずした。	Tasslehoff encuentra||y quita una trampa	Tasslehoff locates||and removes a trap
+en:35:5FD9	Riverwind moves to the||front to protect Goldmoon	Riverwind pasa delante||para proteger a Goldmoon	Riverwind moves to the||front to protect Goldmoon
+ja:35:7279	リヴァーウィンドは  ゴールドムーンを||まもるために まえにでた。	Riverwind pasa delante||para proteger a Goldmoon	Riverwind moves to the||front to protect Goldmoon
+en:36:600D	The Potion cures some||of your wounds	La poción cura algunas||de tus heridas	The Potion cures some||of your wounds
+ja:36:72A3	ポーションで いくらか きずがなおった。	La poción cura algunas||de tus heridas	The Potion cures some||of your wounds
+en:37:6035	You feel stronger now	Ahora te sientes más fuerte	You feel stronger now
+ja:37:72BE	すこし つよくなったような きがする。	Ahora te sientes más fuerte	You feel stronger now
+en:38:604D	The Monsters appear to||slow down	Los monstruos parecen||ir más despacio	The Monsters appear to||slow down
+ja:38:72D5	モンスターは おそくなった。	Los monstruos parecen||ir más despacio	The Monsters appear to||slow down
+en:39:6071	You feel more confident	Te sientes con más confianza	You feel more confident
+ja:39:72E6	じしんが わいてきた きがする。	Te sientes con más confianza	You feel more confident
+en:3A:608B	You feel more confident||wearing the Ring	Te sientes con más confianza||llevando el anillo	You feel more confident||wearing the Ring
+ja:3A:72FC	リングを すると、まえより||じしんが わいてきた きがする。	Te sientes con más confianza||llevando el anillo	You feel more confident||wearing the Ring
+en:3B:60B7	||cannot use this item	|no puede usar este objeto	||cannot use this item
+ja:3B:7322	は||このアイテムを つかうことは できない。	|no puede usar este objeto	||cannot use this item
+en:3C:60CE	Lair of the Dragon...||Save game not allowed	Guarida del dragón...||No se puede guardar la partida	Lair of the Dragon...||Save game not allowed
+ja:3C:733B	ドラゴンの すみか・・・||ここで ゲームの セーブ、ロードは||できません。	Guarida del dragón...||Aquí no se puede guardar||ni recuperar la partida.	Dragon's lair...||You cannot save or load||the game here.
+en:3D:60FD	Raistlin prepares to||use this spell	Raistlin se prepara para||usar este conjuro	Raistlin prepares to||use this spell
+ja:3D:736C	レイストリンは||このじゅもんを つかう よういをする。	Raistlin se prepara para||usar este conjuro	Raistlin prepares to||use this spell
+en:3E:6124	MAIN MENU	MENÚ PRINCIPAL	MAIN MENU
+ja:3E:738C	メニュー	MENÚ PRINCIPAL	MAIN MENU
+en:3F:6130	Hero select	Elegir héroe	Hero select
+ja:3F:7393	ヒーローを えらぶ	Elegir héroe	Hero select
+en:40:613E	Magic user spells	Conjuros del mago	Magic user spells
+ja:40:73A0	まほうつかいの まほうを かける	Conjuros del mago	Magic user spells
+en:41:6152	Clerical staff spells	Conjuros del bastón de clérigo	Clerical staff spells
+ja:41:73B3	そうりょの まほうを かける	Conjuros del bastón de clérigo	Clerical staff spells
+en:42:616A	Use	Usar	Use
+ja:42:73C4	つかう	Usar	Use
+en:43:6170	Take	Coger	Take
+ja:43:73CA	とる	Coger	Take
+en:44:6177	Give	Dar	Give
+ja:44:73CF	わたす	Dar	Give
+en:45:617E	Drop	Soltar	Drop
+ja:45:73D5	すてる	Soltar	Drop
+en:46:6185	Save game	Guardar partida	Save game
+ja:46:73DB	セーブする	Guardar partida	Save game
+en:47:6191	Restore game	Recuperar partida	Restore game
+ja:47:73E4	セーブした ゲームを はじめる	Recuperar partida	Restore game
+en:48:61A0	Points scored	Puntos conseguidos	Points scored
+ja:48:73F9	スコア	Puntos conseguidos	Points scored
+en:49:61B0	Exit menu	Salir del menú	Exit menu
+ja:49:73FF	メニューから でる	Salir del menú	Exit menu
+en:4A:61B2	Exit menu	Salir del menú	Exit menu
+ja:4A:7401	メニューから でる	Salir del menú	Exit menu
+en:4B:61BC	MAGIC USER SPELLS|	CONJUROS DEL MAGO|	MAGIC USER SPELLS|
+ja:4B:740C	まほうつかいの じゅもん|	CONJUROS DEL MAGO|	MAGIC USER SPELLS|
+en:4C:61D1	Charm	Hechizar	Charm
+ja:4C:741D	チャーム	Hechizar	Charm
+en:4D:61D7	Sleep	Dormir	Sleep
+ja:4D:7422	スリープ	Dormir	Sleep
+en:4E:61DD	Magic missile	Proyectil mágico	Magic missile
+ja:4E:7428	マジック・ミサイル	Proyectil mágico	Magic missile
+en:4F:61EB	Web	Telaraña	Web
+ja:4F:7433	ウエッブ	Telaraña	Web
+en:50:61EF	Detect magic	Detectar magia	Detect magic
+ja:50:7439	ディティクト・マジック	Detectar magia	Detect magic
+en:51:61FC	Detect invisible	Detectar lo invisible	Detect invisible
+ja:51:7447	ディティクト・インヴィジブル	Detectar lo invisible	Detect invisible
+en:52:620D	Final strike	Golpe final	Final strike
+ja:52:745A	ファイナル・ストライク	Golpe final	Final strike
+en:53:621A	Burning hands	Manos ardientes	Burning hands
+ja:53:7466	バーニング・ハンズ	Manos ardientes	Burning hands
+en:54:6228	CLERICAL STAFF SPELLS|	CONJUROS DEL BASTÓN DE CLÉRIGO|	CLERICAL STAFF SPELLS|
+ja:54:7473	そうりょの じゅもん|	CONJUROS DEL BASTÓN DE CLÉRIGO|	CLERICAL STAFF SPELLS|
+en:55:6241	Cure light wounds	Curar heridas leves	Cure light wounds
+ja:55:7482	キュア・ライト・ウーンズ	Curar heridas leves	Cure light wounds
+en:56:6253	Protection from evil	Protección contra el mal	Protection from evil
+ja:56:7490	プロテクション・フロム・イーヴィル	Protección contra el mal	Protection from evil
+en:57:6268	Find  traps	Encontrar trampas	Find  traps
+ja:57:74A4	ファインド・トラップス	Encontrar trampas	Find  traps
+en:58:6274	Hold person	Inmovilizar persona	Hold person
+ja:58:74B2	ホールド・パーソン	Inmovilizar persona	Hold person
+en:59:6280	Spiritual hammer	Martillo espiritual	Spiritual hammer
+ja:59:74BE	スピリチュリアル・ハンマー	Martillo espiritual	Spiritual hammer
+en:5A:6291	Prayer	Plegaria	Prayer
+ja:5A:74CD	プレイヤー	Plegaria	Prayer
+en:5B:6298	Cure critical wounds	Curar heridas críticas	Cure critical wounds
+ja:5B:74D4	キュア・クリティカル・ウーンズ	Curar heridas críticas	Cure critical wounds
+en:5C:62AD	Raise dead	Resucitar a los muertos	Raise dead
+ja:5C:74E5	レイズ・デッド	Resucitar a los muertos	Raise dead
+en:5D:62B8	Deflect dragon breath	Desviar el aliento del dragón	Deflect dragon breath
+ja:5D:74F0	デフレクト・ドラゴン・ブレス	Desviar el aliento del dragón	Deflect dragon breath
+en:5E:62CE	USE|	USAR|	USE|
+ja:5E:7512	つかう|	USAR|	USE|
+en:5F:62D5	DROP|	SOLTAR|	DROP|
+ja:5F:7519	すてる|	SOLTAR|	DROP|
+en:60:62DD	TAKE|	COGER|	TAKE|
+ja:60:7520	とる|	COGER|	TAKE|
+en:61:62E5	GIVE|	DAR|	GIVE|
+ja:61:7526	わたす|	DAR|	GIVE|
+en:62:62ED	        SCORE|	        PUNTOS|	        SCORE|
+ja:62:752D	        ス コ ア|	        PUNTOS|	        SCORE|
+en:63:62FE	    Monsters killed:|Baaz        Bozak|Troll       Wraith|Spectral    Aghar Lrg|Aghar       Men|Spider      Hatchling||Party Experience|Points for Combat:	     Monstruos muertos:|Baaz        Bozak|Trol        Espectro|Espíritu    Aghar gr.|Aghar       Hombres|Araña       Cría de dragón||Experiencia del grupo|por combatir:	    Monsters killed:|Baaz        Bozak|Troll       Wraith|Spectral    Aghar Lrg|Aghar       Men|Spider      Hatchling||Party Experience|Points for Combat:
+ja:63:753E	      やっつけたモンスター|バアズ       ボザク|トロール        レイス|ゆうれい        ラ-ジアガー|アガー        にんげん|スパイダ-     ミニドラゴン||せんとうでの|パーティーけいけんてん	      Monstruos vencidos|Baaz        Bozak|Trol        Espectro|Fantasma    Aghar grande|Aghar       Humano|Araña       Minidragón||Experiencia del grupo|en combate	      Monsters beaten|Baaz        Bozak|Troll       Wraith|Ghost       Large Aghar|Aghar       Human|Spider      Mini dragon||Party experience|in combat
+en:64:6399	             Min    Max|Strength     {||||||||}|Intelligence {||||||||}|Wisdom       {||||||||}|Dexterity    {||||||||}|Constitution {||||||||}|Charisma     {||||||||}||Hit points   {||||||||}||Using:	             Mín.   Máx.|Fuerza       {||||||||}|Inteligencia {||||||||}|Sabiduría    {||||||||}|Destreza     {||||||||}|Constitución {||||||||}|Carisma      {||||||||}||Puntos golpe {||||||||}||Usa:	             Min    Max|Strength     {||||||||}|Intelligence {||||||||}|Wisdom       {||||||||}|Dexterity    {||||||||}|Constitution {||||||||}|Charisma     {||||||||}||Hit points   {||||||||}||Using:
+ja:64:75C3	             Min    Max|たいりょくど      {||||||||}|ちしきど        {||||||||}|けんめいど       {||||||||}|びんしょうど     {||||||||}|たいきゅうど      {||||||||}|みりょくど       {||||||||}||ヒットポイント     {||||||||}||そうび:	             Mín.   Máx.|Fuerza       {||||||||}|Inteligencia {||||||||}|Sabiduría    {||||||||}|Destreza     {||||||||}|Constitución {||||||||}|Carisma      {||||||||}||Puntos golpe {||||||||}||Usa:	             Min    Max|Strength     {||||||||}|Intelligence {||||||||}|Wisdom       {||||||||}|Dexterity    {||||||||}|Constitution {||||||||}|Charisma     {||||||||}||Hit points   {||||||||}||Using:
+en:65:6469	Experience Points||	Puntos de experiencia||	Experience Points||
+ja:65:6E09	けいけんてん||	Puntos de experiencia||	Experience Points||
+en:66:647F	Total Points	Total	Total Points
+ja:66:6E14	トータルポイント	Total	Total Points
+en:67:648C	Game Points	Puntos del juego	Game Points
+ja:67:6E1E	ゲームポイント	Puntos del juego	Game Points
+en:68:6498	You failed in your||quest for the||Disks of Mishakal||	Has fracasado en tu||búsqueda de los||Discos de Mishakal||	You failed in your||quest for the||Disks of Mishakal||
+ja:68:6E28	ミシャカルのえんばんを||てにいれることが できなかった。||	Has fracasado en tu||búsqueda de los||Discos de Mishakal||	You failed in your||quest for the||Disks of Mishakal||
+en:69:64CF	Congratulations! You||have recovered the||Disks of Mishakal||	¡Enhorabuena!||Has recuperado los||Discos de Mishakal||	Congratulations! You||have recovered the||Disks of Mishakal||
+ja:69:6E4B	おめでとう!||ミシャカルのえんばんを とりもどした。||	¡Enhorabuena!||Has recuperado los||Discos de Mishakal||	Congratulations! You||have recovered the||Disks of Mishakal||
+en:6A:650D	Khisanth is dead. But||you left her treasure||the Disks of Mishakal||	Khisanth ha muerto. Pero||te has dejado su tesoro,||los Discos de Mishakal||	Khisanth is dead. But||you left her treasure||the Disks of Mishakal||
+ja:6A:6E6C	キサンスを やっつけた。||しかし、ミシャカルのえんばんを||のこして もどってきてしまった。||	Khisanth ha muerto. Pero||te has dejado su tesoro,||los Discos de Mishakal||	Khisanth is dead. But||you left her treasure||the Disks of Mishakal||
+en:6B:6553	THE END.	FIN.	THE END.
+en:6C:655C	ENTER YOUR NAME ABOVE	ESCRIBE TU NOMBRE ARRIBA	ENTER YOUR NAME ABOVE
+ja:6C:6F7E	なまえを いれてください。	ESCRIBE TU NOMBRE ARRIBA	ENTER YOUR NAME ABOVE
+en:6D:6574	   CONGRATULATIONS!||  YOU HAVE RECOVERED| THE DISKS OF MISHAKAL|AND THE GODS RESCUE YOU|   FROM XAK TSAROTH.	   ¡ENHORABUENA!||  HAS RECUPERADO| LOS DISCOS DE MISHAKAL|Y LOS DIOSES TE RESCATAN|   DE XAK TSAROTH.	   CONGRATULATIONS!||  YOU HAVE RECOVERED| THE DISKS OF MISHAKAL|AND THE GODS RESCUE YOU|   FROM XAK TSAROTH.
+ja:6D:7741	        おめでとう!||きみは ミシャカルのえんばんを とりもどし、||     かみがみは きみたちを||  ザク・ツァロスから すくいだした。	   ¡ENHORABUENA!||  HAS RECUPERADO| LOS DISCOS DE MISHAKAL|Y LOS DIOSES TE RESCATAN|   DE XAK TSAROTH.	   CONGRATULATIONS!||  YOU HAVE RECOVERED| THE DISKS OF MISHAKAL|AND THE GODS RESCUE YOU|   FROM XAK TSAROTH.
+en:6E:65E4	What is the ||	¿Cuál es ||	What is the ||
+ja:6E:6EA0	いくつですか ?	¿Cuánto es?	How much is it?
+en:6F:65F5	 ?	 ?	 ?
+en:70:65F8	Answer :      	Respuesta:      	Answer :      
+ja:70:6EAC	こたえ  :        	Respuesta:      	Answer :      
+en:71:6609	Incorrect, try again	Incorrecto, prueba otra vez	Incorrect, try again
+ja:71:6ED1	ちがいます。|もういちど こたえてください。	Incorrecto, prueba otra vez	Incorrect, try again
+en:72:6620	Incorrect answer||Game Halted...reboot	Respuesta incorrecta||Juego detenido... reinicia	Incorrect answer||Game Halted...reboot
+ja:72:6EED	ちがいます。||リセットしてください。	No es así.||Reinicia el ordenador.	That is wrong.||Please reset.
+en:73:6649	Strength ||	la fuerza ||	Strength ||
+ja:73:6F05	の||たいりょくどは、||	la fuerza ||	Strength ||
+en:74:6655	Intelligence ||	la inteligencia ||	Intelligence ||
+ja:74:6F14	の||ちしきどは、||	la inteligencia ||	Intelligence ||
+en:75:6665	Wisdom ||	la sabiduría ||	Wisdom ||
+ja:75:6F21	の||けんめいどは、||	la sabiduría ||	Wisdom ||
+en:76:666F	Dexterity ||	la destreza ||	Dexterity ||
+ja:76:6F2F	の||びんしょうどは、||	la destreza ||	Dexterity ||
+en:77:667C	Constitution ||	la constitución ||	Constitution ||
+ja:77:6F3F	の||たいきゅうどは、||	la constitución ||	Constitution ||
+en:78:668C	Charisma ||	el carisma ||	Charisma ||
+ja:78:6F4E	の||みりょくどは、||	el carisma ||	Charisma ||
+en:79:6698	Cost in charges||	el coste en cargas||	Cost in charges||
+ja:79:6F5C	の||チャージすうは、||	el coste en cargas||	Cost in charges||
+en:7A:66AA	for the character||	del personaje||	for the character||
+ja:7A:6F6B	キャラクターの||	del personaje||	for the character||
+en:7B:66BE	for the Spell: ||	del conjuro: ||	for the Spell: ||
+ja:7B:6F75	じゅもんの||	del conjuro: ||	for the Spell: ||
+en:7C:66D0	Goldmoon	Goldmoon	Goldmoon
+ja:7C:6DBE	ゴ-ルドム-ン	Goldmoon	Goldmoon
+en:7D:66D9	Sturm	Sturm	Sturm
+ja:7D:6DC8	スタ-ム	Sturm	Sturm
+en:7E:66DF	Caramon	Caramon	Caramon
+ja:7E:6DCD	キャラモン	Caramon	Caramon
+en:7F:66E7	Raistlin	Raistlin	Raistlin
+ja:7F:6DD3	レイストリン	Raistlin	Raistlin
+en:80:66F0	Tanis	Tanis	Tanis
+ja:80:6DDA	タニス	Tanis	Tanis
+en:81:66F6	Tasslehoff	Tasslehoff	Tasslehoff
+ja:81:6DDE	タッスルホッフ	Tasslehoff	Tasslehoff
+en:82:6701	Riverwind	Riverwind	Riverwind
+ja:82:6DE6	リヴァ-ウインド	Riverwind	Riverwind
+en:83:670B	Flint	Flint	Flint
+ja:83:6DF1	フリント	Flint	Flint
+en:84:6711	Prepare to enter|Xak Tsaroth	Prepárate para entrar|en Xak Tsaroth	Prepare to enter|Xak Tsaroth
+ja:84:6DF6	ザク・ツァロスへ はいります。	Prepárate para entrar|en Xak Tsaroth	Prepare to enter|Xak Tsaroth
+en:85:6730	You are at the waterfall	Estás ante la cascada	You are at the waterfall
+ja:85:772B	  パーティーは たきを みつけた。	Estás ante la cascada	You are at the waterfall
+en:86:674B	The Waterfall has cured||some of your wounds	La cascada ha curado||algunas de tus heridas	The Waterfall has cured||some of your wounds
+ja:86:7246	たきで きずがかいふくした。	La cascada ha curado||algunas de tus heridas	The Waterfall has cured||some of your wounds
+en:87:677A	You hear the sound of||distant alarm bells	Oyes a lo lejos el sonido||de campanas de alarma	You hear the sound of||distant alarm bells
+ja:87:725A	とおくで けいほうベルが||なるのが きこえる。	Oyes a lo lejos el sonido||de campanas de alarma	You hear the sound of||distant alarm bells
+en:88:67A7	|charges      {||||||||}	cargas       {||||||||}	|charges      {||||||||}
+ja:88:7712	|チャージすう      {||||||||}	cargas       {||||||||}	|charges      {||||||||}
+en:89:6464	/ 	/ 	/ 
+en:8A:5A5A	Staff of Magius	Bastón de Magius	Staff of Magius
+ja:8A:682D	マギウスのつえ	Bastón de Magius	Staff of Magius
+en:8B:5A6A	Sword	Espada	Sword
+ja:8B:6836	ソード	Espada	Sword
+en:8C:5A70	Dagger	Daga	Dagger
+ja:8C:683B	ダガー	Daga	Dagger
+en:8D:5A77	Sling	Honda	Sling
+ja:8D:6841	スリング	Honda	Sling
+en:8E:5A7D	Jo-stick	Jo-stick (vara)	Jo-stick
+ja:8E:6847	ジョー・スティック	Jo-stick (vara)	Jo-stick
+en:8F:5A86	Two-handed Sword	Espada a dos manos	Two-handed Sword
+ja:8F:6852	ツーハンデッド・ソード	Espada a dos manos	Two-handed Sword
+en:90:5A97	Hand axe	Hacha de mano	Hand axe
+ja:90:6861	ハンド・アックス	Hacha de mano	Hand axe
+en:91:5AA0	Red Quiver	Carcaj rojo	Red Quiver
+ja:91:686B	レッド・キバー	Carcaj rojo	Red Quiver
+en:92:5AAB	Green Quiver	Carcaj verde	Green Quiver
+ja:92:6875	グリーン・キバー	Carcaj verde	Green Quiver
+en:93:5AB8	Pouch	Bolsa	Pouch
+ja:93:6880	たまがはいったポーチ	Bolsa con balas	Pouch with bullets
+en:94:5ABE	Bracelet	Brazalete	Bracelet
+ja:94:688D	ブレスレット	Brazalete	Bracelet
+en:95:5AC7	Shield	Escudo	Shield
+ja:95:6895	シールド	Escudo	Shield
+en:96:5ACE	Gem	Gema	Gem
+ja:96:689B	ジェム	Gema	Gem
+en:97:5AD2	Gold Bar	Lingote de oro	Gold Bar
+ja:97:68A0	ゴールド・バー	Lingote de oro	Gold Bar
+en:98:5ADB	Silver Bar	Lingote de plata	Silver Bar
+ja:98:68AB	シルバー・バー	Lingote de plata	Silver Bar
+en:99:5AE6	Gold Chalice	Cáliz de oro	Gold Chalice
+ja:99:68B5	おうごんのたいはい	Cáliz de oro	Gold Chalice
+en:9A:5AF3	Silver Chalice	Cáliz de plata	Silver Chalice
+ja:9A:68C0	ぎんのたいはい	Cáliz de plata	Silver Chalice
+en:9B:5B02	Coins	Monedas	Coins
+ja:9B:68C9	コイン	Monedas	Coins
+en:9C:5B08	Hunting Knife	Cuchillo de caza	Hunting Knife
+ja:9C:68CD	ハンティング・ナイフ	Cuchillo de caza	Hunting Knife
+en:9D:5B16	Scroll	Pergamino	Scroll
+ja:9D:68D9	スクロール	Pergamino	Scroll
+en:9E:5B1D	Green Potion	Poción verde	Green Potion
+ja:9E:68DF	グリーン・ポーション	Poción verde	Green Potion
+en:9F:5B2A	Brown Potion	Poción marrón	Brown Potion
+ja:9F:68EC	ブラウン・ポーション	Poción marrón	Brown Potion
+en:A0:5B37	Red Potion	Poción roja	Red Potion
+ja:A0:68F9	レッド・ポーション	Poción roja	Red Potion
+en:A1:5B42	Blue Potion	Poción azul	Blue Potion
+ja:A1:6905	ブルー・ポーション	Poción azul	Blue Potion
+en:A2:5B4E	Yellow Potion	Poción amarilla	Yellow Potion
+ja:A2:6911	イエロー・ポーション	Poción amarilla	Yellow Potion
+en:A3:5B5C	Ring	Anillo	Ring
+ja:A3:691D	リング	Anillo	Ring
+en:A4:5B61	Gem Ring	Anillo con gema	Gem Ring
+ja:A4:6922	ジェム・リング	Anillo con gema	Gem Ring
+en:A5:5B6A	Wand	Varita	Wand
+ja:A5:692C	ワンド	Varita	Wand
+en:A6:5B6F	Disks of Mishakal	Discos de Mishakal	Disks of Mishakal
+ja:A6:6931	ミシャカルのえんばん	Discos de Mishakal	Disks of Mishakal
+en:A7:5B81	Blue Crystal Staff	Bastón de cristal azul	Blue Crystal Staff
+ja:A7:693D	あおずいしょうのつえ	Bastón de cristal azul	Blue Crystal Staff
+en:A8:5B94	Spear	Lanza	Spear
+ja:A8:6949	やり	Lanza	Spear
+en:A9:67C0	HIGH SCORES	RÉCORDS||	HIGH SCORES
+ja:A9:7503	ハイ スコア||	RÉCORDS||	HIGH SCORES
+en:AA:768D	   にほんご|(JAPANESE)	Japonés|(JAPANESE)	Japanese|(JAPANESE)
+en:AB:76A3	   えいご|(ENGLISH)	Inglés|(ENGLISH)	English|(ENGLISH)
+en:AC:76B7	SOUND ON	CON SONIDO	SOUND ON
+en:AD:76C2	SOUND OFF	SIN SONIDO	SOUND OFF
+en:AE:76CE	タイトルがめんをみる	Ver la pantalla del título	Watch the title screen
+en:AF:76DC	タイトルがめんをみない	No ver la pantalla del título	Skip the title screen
+en:B0:76EB	スぺースキーを おしてください	Pulsa la tecla de espacio	Please press the space key
+en:B1:67D1	Press SPACE to save||ESC to abort	Pulsa ESPACIO para guardar||ESC para dejarlo	Press SPACE to save||ESC to abort
+ja:B1:7797	セーブするなら スペースキ-||やめるなら ESCキーを おしてください。	Pulsa ESPACIO para guardar||ESC para dejarlo	Press SPACE to save||ESC to abort
+en:B2:67F5	Press SPACE to restore||ESC to abort	Pulsa ESPACIO para recuperar||ESC para dejarlo	Press SPACE to restore||ESC to abort
+ja:B2:77C2	ロ-ドするなら スペースキー||やめるなら ESCキ-を おしてください。	Pulsa ESPACIO para recuperar||ESC para dejarlo	Press SPACE to restore||ESC to abort
+b2F:B8A4:6	Cor# 1	Pasillo n.º 1	Corridor no. 1
+b2F:B8AD:12	Immortalized	Inmortalizados	Immortalized
+b2F:B8BC:9	Sound off	Sin sonido	Sound off
+b3D:76FF:18	Hit Space To Start	Pulsa espacio para empezar	Hit Space To Start
+b3F:AA05:6	Graeme	Graeme	Graeme
+b3F:AA17:5	Brian	Brian	Brian
+b3F:AA29:4	Dick	Dick	Dick
+b3F:AA3B:5	Cyrus	Cyrus	Cyrus
+b3F:AA4D:6	Robert	Robert	Robert
+img:00	HEROES of the LANCE	Héroes de la Lanza (rótulo de la portada)	Heroes of the Lance (lettering on the title picture)
+img:marco	N S E W	Norte, sur, este y oeste (la brújula)	North, south, east and west (the compass)
+img:cuadro_1A	COMBAT	COMBATE	COMBAT

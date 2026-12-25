@@ -1,0 +1,322 @@
+B 0x4000 ===== BANCO 0: el arranque, el desplazamiento de la sala, los encuentros al azar, el azar, los letreros, los retratos, las puertas y las simas =====
+D 0x4000 0x4010 cabecera  "AB", INIT en 4031 y todo lo demas a cero
+F 0x4000 2,w7
+L 0x4010 t_espera_tecla  Espera el disparo o ESC
+L 0x4013 t_espera_cuadros  Espera A cuadros
+L 0x4016 t_abre_letrero  Abre el pergamino en la pagina que se ve
+L 0x4019 t_quita_letrero  Quita el pergamino y vuelve a pintar
+L 0x401C t_pinta_paso  Pinta el heroe solo y espera al cuadro siguiente
+L 0x401F t_retratos  Pinta los ocho retratos y sus barras
+L 0x4022 t_azar  Un numero al azar de 0 a A - 1
+L 0x4025 t_ventana  Pinta el pergamino vacio
+L 0x4028 t_numero  Escribe HL en decimal
+L 0x402B t_lee_teclas  Teclas y mando, a 0xD475
+L 0x402E t_suelta_todo  Espera a que se suelten las teclas
+L 0x4031 arranque  INIT: aqui entra la BIOS al ver el cartucho
+4036 la pila, justo debajo de donde la BIOS guarda la suya
+4039 la RAM del juego, a cero: 0x596 bytes desde 0xD1C0
+4050 sobra: es el numero de pagina de 16 KB en un registro de 8 KB; c000:C06F pondra los bancos buenos enseguida
+4058 0xFFFF: todavia no hay ningun conjuro elegido
+4061 un hueco de un byte
+4062 desde aqui reparte memoria, de 0xEE00 para abajo
+406D 16 bytes para ordenes del VDP
+4084 1 KB para las listas de la sala
+409B 2 KB, el bufer grande
+40B2 128 bytes: una linea de pantalla
+40C9 160 bytes: la lista de lo que hay que pintar
+40E0 55 bytes: los once monstruos en marcha
+40F7 512 bytes: los 102 monstruos
+410E 1.015 bytes: los objetos, los heridos y los proyectiles
+4120 lo de los monstruos y lo que sigue, a cero
+412D busca la RAM de cada pagina y copia a 0xC000 lo que corre alli
+4133 el cartucho en 0x4000-0xBFFF
+4137 los puertos del VDP, de la BIOS
+4143 SCREEN 5
+414E R#7: borde de color 0
+415C busca un FM-PAC y calla el sonido
+4192 R#9: 212 lineas... y las dos paginas quietas
+41AA sin chasquido de teclas
+41B2 R#8: sin raton y con el color 0 de verdad
+41C4 R#1: sprites de 16 x 16
+41D3 R#6: los dibujos de sprite, en 0x7000
+41E2 R#11 y R#5: los atributos, en 0x7600
+41FF un sprite de 16 x 16 con la mitad izquierda llena
+4212 a 0x7000, donde los dibujos de sprite
+4246 y a 0x7400, el color de 32 sprites: 256 bytes a 0x20
+426E dos columnas de ocho sprites, una a cada lado: x 0 y x 248
+4284 0xD8: aqui se acaba la lista
+42C1 la RAM de 0000 entra en juego
+42D1 un `jp C547` en 0x0038: la interrupcion pasa a ser del juego
+42DC el marco de la pantalla
+42DF y al programa, en la pagina 0x1F
+D 0x42E2 0x42E5 salto_del_gancho  jp C547, que se copia a 0x0038
+L 0x42E5 busca_ram  Apunta la ranura de la RAM de cada pagina, la del cartucho, y copia el programa de RAM
+42F1 0x1035 bytes: lo que corre en 0xC000
+L 0x42FD ranuras_de_ram  La ranura de RAM de las paginas 0, 1 y 2, en 0xD208
+L 0x4316 ranura_con_ram  Prueba las cuatro ranuras, de la 3 a la 0
+L 0x4334 subranura_con_ram  Prueba las cuatro subranuras
+L 0x4343 es_ram  Escribe y lee dos valores: Z si es RAM
+L 0x434F prueba_byte  Escribe E en el ultimo byte de la pagina y mira si se queda
+435A 0x3FFF, 0x7FFF o 0xBFFF
+L 0x4389 ranura_cartucho  La ranura en la que esta el cartucho, con su subranura
+L 0x43A6 prepara_cuadro  Espera el cambio de pagina, mueve la camara y copia el fondo a la pagina que se va a pintar
+43CC la copia de 240 x 124 desde la pagina 2 (el fondo limpio)
+L 0x43C2 copia_fondo  Copia el fondo limpio a la pagina que se pinta
+D 0x43FD 0x4406 orden_fondo  Los nueve bytes que lee b2F:AC7E: la copia del fondo limpio
+F 0x43FD 9
+L 0x4406 mueve_camara  Si el heroe se acerca a un borde, corre la camara una columna
+L 0x440B camara_izquierda  A menos de 17 casillas del borde izquierdo
+442C la columna nueva, a la VRAM
+D 0x4448 0x4455 orden_corre_derecha  La copia que corre la pantalla 6 puntos a la derecha
+F 0x4448 13
+L 0x4455 camara_derecha  A mas de 22 casillas (18 en la guarida) del borde
+4458 en la guarida del dragon se ve mas por delante
+D 0x44A4 0x44B1 orden_corre_izquierda  La copia que corre la pantalla 6 puntos a la izquierda
+F 0x44A4 13
+L 0x44B1 pon_columna  Escribe en la VRAM una columna de 6 x 124 puntos, en la columna HL
+44E7 tres bytes: 6 puntos
+D 0x44F9 0x552E codigo_de_ram  El programa que corre en 0xC000. Su listado es lance_c000.asm
+F 0x44F9 16
+D 0x552E 0x5548 divide_de_8  Una division de HL entre E, de 8 bits, que nadie llama: el programa usa la de 5548
+F 0x552E 16
+L 0x5548 divide  HL / DE: cociente en HL y resto en DE
+L 0x555A encuentro  Al entrar en una sala, puede que aparezca un monstruo de paso
+5560 ni en la guarida ni en la 0x35
+5568 de 0 a 99: hay encuentro si llega a 0xD26E (70, 50, 30... segun lo hondo)
+556F una clase de 1 a 9: nunca un Hatchling ni Khisanth
+5578 el sitio 101 de la tabla
+559C si la sala ya tiene uno de esa clase, no hay encuentro
+55C8 con su vida entera
+55E4 en cualquier sitio de la sala...
+55F0 que no sea una sima
+L 0x55F6 numero  Escribe HL en decimal, sin ceros delante
+L 0x564E azar  Un numero al azar de 0 a A - 1
+5656 256 entre A
+565E la semilla, partida por dos y con todos los bits cambiados
+566A la semilla entre ese cociente
+5670 y que no se pase
+L 0x5679 hay_sima  A = 1 si la casilla A cae en una sima
+L 0x569C pinta_marco  Pinta el marco y el fondo de los retratos en las dos paginas
+L 0x56C4 abre_letrero  Abre el pergamino en la pagina que se ve
+56C6 parchea los limites de c000:CB45: por abajo, 0x82
+56E4 y el pergamino, con la paleta puesta
+D 0x573A 0x5745 orden_letrero  Copia de una pagina a la otra
+F 0x573A 7,4
+L 0x5745 quita_letrero  Quita el pergamino y vuelve a pintar la sala
+L 0x5782 entra_en_sala  Al cambiar de sala: los proyectiles caen, los monstruos dejan de estar en marcha y el que recula se queda parado
+5796 once sitios
+57AF 0, quieto; 5 si estaba muerto
+L 0x57BE recoge_proyectiles  Lo que iba volando se queda en el suelo, donde iba a caer
+L 0x5827 recoge_caidos  El que ha muerto en esta sala se queda atras: perdido, y sus cosas con el
+5837 0x80: muerto y con el cuerpo aqui
+583B 0xFF: ya no se le puede resucitar
+5859 Raistlin: su baculo se queda en la sala
+L 0x587B golpe_recibido  El heroe recibe un golpe: queda aturdido, un paso Sturm y cinco los demas
+58A0 Sturm aguanta: solo un paso
+58B3 uno de cada diez golpes tampoco aturde a los demas
+L 0x58D6 quita_vida  Quita al que va delante 0xD4BB decimas mas una tirada de A, y una decima parte a los de detras
+58DE inmortal?
+58E2 solo si el golpe no estaba contado ya
+58F1 la tirada
+5903 su barra
+590E al segundo, uno de cada dos golpes le quita un punto
+5924 y al tercero
+593A y al cuarto
+L 0x594E resta_vida  Quita E decimas al heroe A, sin bajar de cero
+L 0x5979 partida_nueva  Deja como al principio los conjuros, los heroes, los objetos, las trampas y los records
+5979 los conjuros
+5984 lo que hace cada uno al disparar
+598F las 44 clases de objeto
+599A las fichas de los heroes: catorce numeros por diez y una palabra
+59B4 el orden: Goldmoon, Sturm, Caramon, Raistlin, Tanis, Tasslehoff, Riverwind, Flint
+59BF todos bien
+59C9 200 cargas para el baculo azul
+59D1 y 100 para el de Magius
+5A09 la tabla de records de fabrica
+5A05 100 pasos desde que muere Khisanth
+5A0F 70: tres encuentros de cada diez salas
+L 0x5A15 por_diez  Lee un byte y guarda diez veces su valor, en 16 bits
+L 0x5A2F busca_libre  Z si el objeto A esta en uso; HL, su ficha
+L 0x5A4A espera_tecla  Espera el disparo o ESC
+L 0x5A4D ee_bucle  Mientras espera, gasta azar: la semilla baja en cada vuelta
+L 0x5A75 suelta_disparo  Espera a que se suelte el disparo
+L 0x5A94 suelta_todo  Espera a que se suelten las teclas y el mando
+L 0x5AB8 espera_cuadros  Espera A cuadros
+L 0x5AC3 suelta_puesto  Si lo que se va era lo que llevaba puesto, se queda sin nada
+L 0x5AF1 aviso_pelea  Hay un monstruo cerca: enciende COMBAT
+L 0x5B08 quita_pelea  Ya no lo hay: apaga COMBAT
+L 0x5B1F retratos  Pinta los ocho retratos y sus barras
+L 0x5B2E retrato  Pinta el retrato del puesto A: vivo, muerto (en gris) o la lapida
+5B51 en gris: ocho dibujos mas alla
+5B57 la lapida
+L 0x5B61 barras  Pinta las ocho barras de vida
+L 0x5B6F barra  Pinta la barra de vida del puesto A
+5BAF 31 lineas: la vida entre la que puede tener
+5BB6 el trozo vacio, y si le queda poca cambia de color
+L 0x5BE8 raya_doble  E lineas de la barra, en las dos paginas
+L 0x5C0A raya  Una linea de la barra: tres bytes
+D 0x5C3A 0x5C40 colores_barra  Tres bytes para lo vacio y tres para lo lleno
+F 0x5C3A 3
+L 0x5C40 quita_recuadro  Borra el recuadro del retrato
+L 0x5C44 pon_recuadro  Pinta el recuadro del retrato
+L 0x5C86 linea_recuadro  Una de las cuatro lineas del recuadro, con la orden LINE del VDP
+L 0x5CC5 busca_puertas  Que puertas tiene a tiro el heroe: una para arriba y otra para abajo
+5CDC la puerta empieza antes de su casilla?
+5CE8 y no ha acabado?
+5CF9 bit 7 de las banderas: es de las de abajo
+5D18 bit 6: pasadizo magico, se cruza con solo pisarlo
+5D28 enciende o apaga la flecha de la brujula
+L 0x5DB3 brujula  Pinta la brujula girada como la sala
+L 0x5DE6 pinta_flecha  Un trozo de la brujula
+L 0x5DEF cruza_puerta  Si aprieta arriba o abajo delante de una puerta, cambia de sala. A = 0xFF si la cruza
+5DF9 solo arriba, sin nada mas
+5E37 solo abajo
+L 0x5E7A mira_al_entrar  Hacia donde mira al salir de una puerta, segun gira la brujula
+L 0x5E9D mira_simas  Si anda, mira si pisa una sima; al saltar, no
+L 0x5EA9 cae_en_sima  Si la casilla del heroe es una sima, empieza a caer
+5EAC el inmortal tampoco cae
+5ECA 4: cae
+L 0x5EDC mueve_heroe  Un paso del heroe: lo que hace, segun las teclas
+D 0x5F0D 0x5F10 salto_muerto  Un `jp 5F1B` al que no llega nadie
+L 0x5F4C mh_estado  Segun lo que este haciendo
+5F5B se da la vuelta
+5F7E ese lado, sin mas: anda
+5F95 con arriba: corre
+5FA9 disparo: dispara, o pega si hay pelea
+D 0x5FFF 0x6000 corte  El primer byte de un `ld a,(D37C)` que sigue en el banco 1; llega de 5FEF
+4207 16 lineas llenas y 16 vacias
+420E un sprite de 16 x 16
+4241 el color de los 32 sprites
+4274 la primera, en la linea 5
+4280 cada 16 lineas
+4287 x 248: la otra columna
+4289 otros ocho
+42BD 65 bytes: 16 sprites y el final
+4304 las cuatro ranuras posibles, por paginas
+4309 ranura y subranura en un byte
+4311 las tres paginas
+431C tiene subranuras?
+433D las cuatro
+4345 un valor...
+4349 ...y el contrario
+4356 la ranura, en A
+4361 lo que habia
+436A recupera la direccion que se quedo por debajo de la pila
+4387 se ha escrito?
+4390 la ranura de la pagina 1
+4397 tiene subranuras?
+43A0 los bits 2 y 3 de la subranura
+43DB la pagina a la que se copia
+4414 a 17 casillas o mas, nada
+4417 la columna del heroe en pantalla se corrige poco a poco
+4423 ya esta al principio
+4426 una columna menos
+4462 en la guarida, desde 18
+4464 fuera de ella, desde 22
+446E el ancho menos tres casillas
+447E la camara llega hasta el ancho menos 40
+4482 la columna nueva, por la derecha
+4488 la de la derecha
+44F1 una linea mas abajo
+5554 el resto
+556C sale menos: nada
+5582 si el de paso esta dormido o atado, se queda
+55AC de la misma clase y en la misma sala
+55C0 0x64: el que no hay
+55E2 el ancho en columnas, menos dos
+55EE cae en una sima?
+5605 las decenas de millar
+560F los millares
+5619 las centenas
+5623 las decenas
+5626 y las unidades
+562D salta los ceros de delante
+5631 todo ceros: un cero
+563D a letra
+5657 cuantas veces cabe
+5661 (semilla / 2) con los bits al reves
+566B el resto que queda, de 0 a A - 1
+5674 sobraba uno
+5689 empieza antes de la casilla?
+568E y no ha acabado
+56D8 pinta en la otra pagina
+570E de la que se ve a la que se pinta
+5763 que cambie de pagina en la interrupcion
+5794 cuatro bytes por sitio y el de mas
+57A6 0xFF en los dos: libre
+57D0 a la vista?
+57DB volando, o cayendo
+57E4 los que no caen al suelo
+57F2 los demas se quedan en el suelo
+5836 0x80, recien muerto
+584C los ocho cuerpos
+5862 en la sala, donde cayo
+588A ya esta aturdido?
+589B lo que mira `quita_vida`
+58B8 nueve de cada diez
+58C8 el dibujo de aturdido
+58EB ya no cuenta otra vez
+58F8 lo fijo y la tirada
+58FA al que va delante
+5907 cincuenta de cien
+5910 un punto
+591F otra tirada
+5935 y otra
+593E y al cuarto
+5961 su vida
+596F nunca menos de cero
+5A17 el valor
+5A21 por diez
+5A28 en 16 bits
+5A3C siete bytes por objeto
+5A44 en uso
+5A53 el disparo?
+5A69 ESC?
+5A89 0xFF: sigue apretado
+5AD7 es el mismo?
+5AE5 deja de estar puesto
+5AEB y su dueño, sin nada puesto
+5B34 que heroe va en ese puesto
+5B3E columna y linea del retrato
+5B49 como esta
+5B7C el sitio del retrato
+5B7E la barra, seis puntos a la izquierda
+5BA8 x 16
+5BB2 0x1F0: 31 lineas x 16
+5BC6 con poca vida...
+5BCD lo vacio
+5C1E el bit de escribir
+5C36 tres bytes: seis puntos
+5C62 arriba
+5C6C abajo
+5C78 a la derecha
+5C8D x de origen
+5C92 y
+5C9B la pagina
+5C9D lo largo
+5CA9 el color
+5CAC la direccion de la linea
+5CE1 aun no ha llegado
+5CE6 una de margen por detras
+5CF0 a que sala
+5D22 la puerta siguiente
+5D56 la flecha apagada
+5DC2 cada flecha, un cuarto de vuelta mas
+5E1A dos casillas por columna
+5E68 por detras: la brujula, al reves
+5E8E gira a la derecha: sale mirando a la derecha
+5E97 o al contrario
+5EA0 cayendo, no
+5EA3 ni saltando
+5EC0 dentro de la sima?
+5ED5 la siguiente
+5EE7 un paso menos aturdido
+5EEF y dos de espera
+5F01 mira si ha muerto
+5F1E bit 5: a que lado miraba
+5F37 aprieta a la derecha
+5F43 a la izquierda
+5F4D quieto?
+5F63 da la vuelta de espaldas
+5FC2 el estado nuevo, y otra vez
+5FDC miraba al reves?

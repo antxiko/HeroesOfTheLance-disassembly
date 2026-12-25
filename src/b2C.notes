@@ -1,0 +1,5 @@
+B 0x8000 ===== BANCO 0x2C: dibujos rectangulares =====
+# --- DATOS (tools/datos.py) ---
+D 0x8000 0xA000 cuadro_00  Dibujo rectangular 0x00: 240 x 74 puntos
+F 0x8000 24
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
